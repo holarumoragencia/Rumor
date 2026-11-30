@@ -70,9 +70,16 @@ DISSOLVE = 0.7    # transicion pixel de pantalla completa (intro->01, 10->cierre
 TR = 0.7          # transicion entre estilos
 OUTRO = 3.0       # cierre con logo
 
+# Cada clip trae dos webs (corte con fundido a negro en ~3 s). De cada una se
+# toma el mismo tramo, asi las dos tienen el mismo tiempo en pantalla.
+PART = 57         # cuadros por web (1.9 s) -> cada estilo dura 3.8 s
+A_START = 12      # primer cuadro de la web 1
+B_START = 108     # primer cuadro de la web 2 (despues del fundido a negro)
+AB_TR = 10        # cuadros de transicion pixel entre las dos webs
+
 # ---- maquetacion (px, medidas tomadas de la maqueta) -------------------------
 BOX = (0, 892, 1080, 1412)   # x0, y0, x1, y1 del recuadro de video
-BOX_R = 64
+BOX_R = 70                   # la esquina inferior izquierda va recta (como la maqueta)
 VIDEO_TOP_CROP = 24          # el video se escala a 1080x608; se recorta esto arriba
 
 
@@ -221,19 +228,19 @@ def header_cells(t):
     cx = (gx + 0.5) * HEAD_CELL
     cy = (gy + 0.5) * HEAD_CELL
     # la elipse respira y se desplaza un poco de lado a lado
-    ex = 540 + 70 * math.sin(tq * 0.55)
-    rx = 455 + 35 * math.sin(tq * 0.8 + 1.0)
-    ry = 112 + 14 * math.sin(tq * 1.1)
-    e = 1 - ((cx - ex) / rx) ** 2 - ((cy + 8) / ry) ** 2
-    n = (np.sin(cx * 0.012 + tq * 1.6) + np.sin(cy * 0.05 - tq * 2.1 + cx * 0.006)
-         + np.sin((cx - cy) * 0.009 + tq * 1.1)) / 3.0
-    v = e + 0.32 * n
+    # movimiento leve: la elipse respira y se corre apenas
+    ex = 540 + 22 * math.sin(tq * 0.5)
+    rx = 450 + 14 * math.sin(tq * 0.7 + 1.0)
+    ry = 100 + 6 * math.sin(tq * 0.9)
+    e = 1 - ((cx - ex) / rx) ** 2 - ((cy + 4) / ry) ** 2
+    n = (np.sin(cx * 0.012 + tq * 0.9) + np.sin(cy * 0.05 - tq * 1.2 + cx * 0.006)
+         + np.sin((cx - cy) * 0.009 + tq * 0.7)) / 3.0
+    v = e + 0.16 * n
     on = v > 0
-    # pixeles sueltos que aparecen y desaparecen cerca del borde
-    step = math.floor(t * 5)
+    # algun pixel suelto en el borde
+    step = math.floor(t * 3)
     rnd = hash01(gx, gy, step)
-    on |= (v > -0.45) & (rnd > 0.9)
-    on &= ~((v > 0) & (v < 0.18) & (rnd < 0.06))
+    on |= (v > -0.25) & (rnd > 0.94)
     return on.astype(np.float32)
 
 
@@ -299,6 +306,8 @@ class Clip:
         self.proc = None
         self.idx = -1
         self.frame = None
+        self.keep = {A_START + PART - 1, B_START + PART - 1}
+        self.kept = {}
 
     def _open(self):
         vf = f"scale={BOX_W}:-2:flags=lanczos,crop={BOX_W}:{BOX_H}:0:{VIDEO_TOP_CROP}"
@@ -321,7 +330,16 @@ class Clip:
                 break
             self.frame = np.frombuffer(buf, np.uint8).reshape(BOX_H, BOX_W, 3).astype(np.float32)
             self.idx += 1
+            if self.idx in self.keep:
+                self.kept[self.idx] = self.frame
         return self.frame
+
+    def held(self, i):
+        """Cuadro i guardado (para transiciones); lo lee si hace falta."""
+        if i not in self.kept:
+            self.keep.add(i)
+            self.get(i)
+        return self.kept.get(i, self.frame)
 
     def close(self):
         if self.proc:
@@ -329,12 +347,15 @@ class Clip:
             self.proc = None
 
 
-def rounded_mask(w, h, r):
+def rounded_mask(w, h, r, square_bl=False):
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32) + 0.5
     dx = np.maximum(np.maximum(r - xx, xx - (w - r)), 0)
     dy = np.maximum(np.maximum(r - yy, yy - (h - r)), 0)
     d = np.sqrt(dx * dx + dy * dy)
-    return np.clip(r - d + 0.5, 0, 1)
+    m = np.clip(r - d + 0.5, 0, 1)
+    if square_bl:
+        m[h - r:, :r] = 1.0
+    return m
 
 
 # =============================================================================
@@ -364,7 +385,7 @@ def dissolve(a, b, p, cell, order, flash=0.14):
 class Reel:
     def __init__(self):
         self.clips = [Clip(f"{HERE}/clips/{s[3]}") for s in STYLES]
-        self.seg_frames = [c.n for c in self.clips]
+        self.seg_frames = [2 * PART for _ in self.clips]
         self.seg_start = []
         t = round(INTRO * FPS)
         for n in self.seg_frames:
@@ -397,10 +418,14 @@ class Reel:
             self.list_masks.append(text_mask(st[0], f, x, 380 + 44 * row))
 
         # numero grande
+        # alto como la maqueta (206 px) pero sin pasar x=335, para que ninguna
+        # combinacion (08, 09...) se corte ni toque la lista
         s = 10
         while True:
-            l, t, r, b = font(700, s + 2).getbbox("0", anchor="ls")
-            if b - t > 206:
+            f2 = font(700, s + 2)
+            l, t, r, b = f2.getbbox("0", anchor="ls")
+            adv2 = max(f2.getlength(str(d)) for d in range(10))
+            if b - t > 206 or 2 * adv2 > 335 - 28 + 4:
                 break
             s += 2
         self.f_num = font(700, s)
@@ -415,7 +440,7 @@ class Reel:
             for slot in (0, 1):
                 self.digits[(d, slot)] = text_mask(
                     str(d), self.f_num, self.num_x[slot] + (adv - dl) / 2, self.num_base)
-        self.num_clip = (0, 330, 340, 590)
+        self.num_clip = (0, 330, 350, 600)
         self.num_travel = 250
 
         # titulos / subtitulos / bullets
@@ -446,23 +471,32 @@ class Reel:
                               for j, b in enumerate(buls)])
 
         # recuadro
-        self.box_mask = rounded_mask(BOX_W, BOX_H, BOX_R)[..., None]
+        self.box_mask = rounded_mask(BOX_W, BOX_H, BOX_R, square_bl=True)[..., None]
         self.box_cell = 45
         self.box_order = dissolve_order(-(-BOX_W // self.box_cell), -(-BOX_H // self.box_cell), 7)
+        self.box_order2 = dissolve_order(-(-BOX_W // self.box_cell), -(-BOX_H // self.box_cell), 11)
 
         # intro
-        s = fit_size("TRENDS", 900, 984)
-        f = font(900, s)
-        cap = f.getbbox("E", anchor="ls")
-        cap_h = cap[3] - cap[1]
-        lead = cap_h * 1.2
-        block = cap_h + 2 * lead
-        top = 880 - block / 2                     # bloque centrado (zona segura del reel)
-        base0 = top + cap_h
-        self.intro_lines = [text_mask(t, f, 48, base0 + lead * i) for i, t in
-                            enumerate(["WEB", "TRENDS", "2027"])]
+        # cada linea a todo el ancho, jugando con pesos: Black / Light / Regular
+        lines = [("WEB", 900, 0.18), ("TRENDS", 300, 0.08), ("2027", 400, 0.12)]
+        gap = 40
+        specs = []
+        for text, wgt, thr in lines:
+            s = fit_size(text, wgt, 984)
+            f = font(wgt, s)
+            l, t, r, b = f.getbbox(text, anchor="ls")
+            specs.append((text, f, thr, t, b, l, r))
+        block = sum(b - t for (_, _, _, t, b, _, _) in specs) + gap * (len(specs) - 1)
+        top = 960 - block / 2
+        y = top
+        self.intro_lines, self.intro_thr = [], []
+        for (text, f, thr, t, b, l, r) in specs:
+            x = 48 - l                                    # alineado a la izquierda
+            self.intro_lines.append(text_mask(text, f, x, y - t))
+            self.intro_thr.append(thr)
+            y += (b - t) + gap
         sa = logo_alpha(300)
-        self.intro_logo = Mask(sa, 52, round(top - 70 - sa.shape[0]))
+        self.intro_logo = Mask(sa, 52, round(top - 80 - sa.shape[0]))
         self.big_order = dissolve_order(BIG_COLS, BIG_ROWS, 3)
 
         # cierre
@@ -476,10 +510,10 @@ class Reel:
         cells = header_cells(t)
         m = cells_to_px(cells, HEAD_CELL, W, self.head_h)[..., None]
         reg = fr[:self.head_h]
-        # como la maqueta: dentro de la elipse pixelada el fondo se aclara a
-        # blanco y la letra pasa a azul; afuera, crema y negro.
-        reg[:] = CREAM * (1 - m) + WHITE * m
-        color = BLACK * (1 - m) + BLUE * m
+        # como la maqueta: el azul va de fondo; la letra que cae sobre el azul
+        # queda blanca y el resto negra.
+        reg[:] = CREAM * (1 - m) + BLUE * m
+        color = BLACK * (1 - m) + WHITE * m
         lg = self.head_logo
         al = lg.a[-lg.y:, :][..., None]               # parte visible (y>=0)
         hgt = al.shape[0]
@@ -542,6 +576,17 @@ class Reel:
         reg = fr[y0:y1, x0:x1]
         reg[:] = reg * (1 - self.box_mask) + img * self.box_mask
 
+    def clip_frame(self, i, lf):
+        """Web 1 (PART cuadros) y despues web 2 (PART cuadros), con corte pixel."""
+        c = self.clips[i]
+        if lf < PART:
+            return c.get(A_START + lf)
+        b = c.get(B_START + lf - PART)
+        q = (lf - PART) / AB_TR
+        if q < 1:
+            return dissolve(c.held(A_START + PART - 1), b, q, self.box_cell, self.box_order2)
+        return b
+
     # ---------------------------------------------------------------- escenas
     def render_intro(self, t):
         fr = np.empty((H, W, 3), np.float32)
@@ -552,7 +597,7 @@ class Reel:
         fr[:] = CREAM * (1 - m) + BLUE * m
         for k, line in enumerate(self.intro_lines):
             p = (t - 0.25 - 0.14 * k) / 0.85
-            blit_decoded(fr, line, BLACK, p, thr=0.18, cache=self.cache)
+            blit_decoded(fr, line, BLACK, p, thr=self.intro_thr[k], cache=self.cache)
         blit_decoded(fr, self.intro_logo, BLACK, (t - 0.75) / 0.6, thr=0.25, cache=self.cache)
         return fr
 
@@ -570,14 +615,14 @@ class Reel:
             self.draw_number(fr, i, i - 1, p)
             self.draw_list(fr, {i: e, i - 1: 1 - e})
             self.draw_texts(fr, i, out_of=i - 1, p=p)
-            cur = self.clips[i].get(lf)
-            prev = self.clips[i - 1].get(self.clips[i - 1].n - 1)
+            cur = self.clip_frame(i, lf)
+            prev = self.clips[i - 1].held(B_START + PART - 1)
             img = dissolve(prev, cur, p, self.box_cell, self.box_order)
         else:
             self.draw_number(fr, i)
             self.draw_list(fr, {i: 1.0})
             self.draw_texts(fr, i)
-            img = self.clips[i].get(lf)
+            img = self.clip_frame(i, lf)
         self.draw_box(fr, img)
         return fr
 
