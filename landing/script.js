@@ -350,8 +350,8 @@ onScroll();
   const sec = $('.words');
   if (!sec) return;
   const setA = $('.set-a'), setB = $('.set-b'), A = $$('.w', setA), Bw = $$('.w', setB);
-  const phA = $('.ph-a'), phB = $('.ph-b'), end = $('.words-end');
-  const STEPS = 2.6;            // largo total del bloque fijo, en U
+  const phA = $('.ph-a'), phB = $('.ph-b');
+  const STEPS = 2.2;            // largo total del bloque fijo, en U
   let U = 240;                  // px de scroll por set (se ajusta al alto de pantalla)
   const place = (ws, k) => ws.forEach(w => { w.style.transform = `translate3d(${+w.dataset.x * (1 - k)}vw,0,0)`; });
   const render = s => {
@@ -362,13 +362,12 @@ onScroll();
     phB.style.opacity = out;
     phA.style.setProperty('--zoom', 1.06 - kA * .06);
     phB.style.setProperty('--zoom', 1.06 - kB * .06);
-    end.classList.toggle('on', s > 2.2);
   };
   let target = 0, cur = -1, raf = 0, prev = 0;
   const tick = now => {
     const dt = Math.min(.05, (now - (prev || now)) / 1000);
     prev = now;
-    cur = cur < 0 ? target : cur + (target - cur) * (1 - Math.exp(-dt / .14));
+    cur = cur < 0 ? target : cur + (target - cur) * (1 - Math.exp(-dt / .3));
     if (Math.abs(target - cur) < .002) cur = target;
     render(cur);
     raf = cur !== target ? requestAnimationFrame(tick) : (prev = 0, 0);
@@ -414,16 +413,6 @@ onScroll();
   });
   go(0);
 })();
-
-/* ================= Dónde trabajamos =================
-   El video grande solo corre mientras el mouse está encima (ahorra batería). */
-$$('.place').forEach(p => {
-  const v = $('.place-full video', p);
-  const on = () => { v.preload = 'auto'; v.play().catch(() => {}); };
-  const off = () => v.pause();
-  p.addEventListener('mouseenter', on); p.addEventListener('focus', on);
-  p.addEventListener('mouseleave', off); p.addEventListener('blur', off);
-});
 
 /* ================= Acordeón de servicios ================= */
 $$('#acc .acc-item').forEach(item => item.querySelector('button').addEventListener('click', () => {

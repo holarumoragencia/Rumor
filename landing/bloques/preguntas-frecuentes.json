@@ -1,0 +1,38 @@
+[
+  {
+    "pregunta": "¿Trabajan con negocios fuera de Córdoba?",
+    "respuesta": "Sí. Rumor tiene base en Córdoba, Argentina, y trabaja con marcas de Argentina, España y México, incluidas Barcelona y Ciudad de México. Las reuniones son por videollamada."
+  },
+  {
+    "pregunta": "¿Con qué tipo de empresas trabajan?",
+    "respuesta": "Con pymes, startups y negocios que ya tienen un producto o servicio validado y quieren crecer en ventas, no solo en seguidores."
+  },
+  {
+    "pregunta": "¿Cuánto cuesta trabajar con Rumor?",
+    "respuesta": "Depende del pack. Los planes mensuales arrancan desde USD 400 e incluyen gestión de Meta Ads, diseño de anuncios y una reunión mensual. Los proyectos de marca y web se cotizan después del diagnóstico."
+  },
+  {
+    "pregunta": "¿Cuánto tarda una web?",
+    "respuesta": "Un proyecto de marca y web completo (pack Fundacional) lleva entre 60 y 90 días. Una landing page puntual lleva menos; el plazo exacto se define en el diagnóstico."
+  },
+  {
+    "pregunta": "¿Qué incluye la gestión de Meta Ads?",
+    "respuesta": "Estrategia de campaña, diseño de anuncios, configuración, optimización y reporte de resultados, con reunión mensual de seguimiento. Google Ads se suma en los planes avanzados."
+  },
+  {
+    "pregunta": "¿Cómo se mide el resultado?",
+    "respuesta": "Con costo por lead (CPL), costo de adquisición (CAC), tasa de clics (CTR), tasa de conversión y retorno (ROAS). Cada proyecto tiene un dashboard activo. Alcance y likes no son métricas de éxito."
+  },
+  {
+    "pregunta": "¿Tienen garantía?",
+    "respuesta": "Sí. Si en el primer mes de pauta no hay leads calificados, el segundo mes se trabaja sin costo."
+  },
+  {
+    "pregunta": "¿Qué automatizaciones con IA hacen?",
+    "respuesta": "Cotizadores automáticos, implementación de CRM (Kommo), seguimiento de leads y procesos comerciales que hoy se hacen a mano."
+  },
+  {
+    "pregunta": "¿Qué es GEO y por qué importa?",
+    "respuesta": "GEO (Generative Engine Optimization) es lo que hace que una marca aparezca en las respuestas de ChatGPT, Gemini o Perplexity. Es el SEO de los buscadores con IA, y lo trabajamos junto con el SEO tradicional."
+  }
+]
