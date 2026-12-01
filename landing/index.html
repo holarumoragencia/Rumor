@@ -249,7 +249,7 @@
 <!-- Bloque azul que sube y se superpone al hero (el hero queda fijo detrás). A la izquierda el claim chico, a la derecha la definición grande. -->
 <section class="about dark grain" id="nosotros">
   <div class="about-inner wrap">
-    <h2 class="kicker about-kicker rv">No somos una agencia de marketing convencional.</h2>
+    <h2 class="about-kicker rv">No somos una agencia de marketing convencional.</h2>
     <div class="about-main">
       <p class="about-title rv">Somos una agencia de marketing con base en Córdoba, Argentina, que trabaja con marcas de Argentina, España y México.</p>
       <a href="#servicios" class="about-link rv">Ver servicios</a>
@@ -283,7 +283,7 @@
 
 <!-- ================= MARCAS ================= -->
 <section class="brands">
-  <h2 class="kicker brands-title wrap">Marcas que trabajan con Rumor</h2>
+  <h2 class="brands-title">Marcas que trabajan con Rumor</h2>
   <div class="marquee">
     <div class="marquee-track">
       <!-- Logos en assets/clientes/ (oscuros, se ven grises por la opacidad). Texto alternativo: "Logo + nombre".
@@ -298,7 +298,6 @@
 <section class="services light" id="servicios">
   <div class="wrap services-grid">
     <div class="services-head">
-      <p class="kicker rv">Qué hacemos</p>
       <h2 class="h2 services-title rv">Servicios<em>.</em></h2>
       <!-- El CTA aparece recién cuando terminás de recorrer los servicios (script.js) -->
       <a href="#contacto" class="btn btn-blue services-cta">Agendá un diagnóstico gratuito <span class="arr">→</span></a>
@@ -344,8 +343,7 @@
 <section class="packs light" id="packs">
   <div class="wrap packs-head">
     <div>
-      <p class="kicker rv">Packs</p>
-      <h2 class="h2 rv">Tres formas de<br>trabajar <em>con nosotros.</em></h2>
+            <h2 class="h2 rv">Tres formas de<br>trabajar <em>con nosotros.</em></h2>
     </div>
     <p class="lead rv">Cada pack responde a un momento distinto del negocio: construir base, sostener el crecimiento en el tiempo o activar una campaña puntual con objetivo claro.</p>
   </div>
@@ -449,8 +447,7 @@
   <div class="wrap">
     <div class="cs-shell">
       <div class="cs-side">
-        <div><p class="kicker rv">Casos</p>
-        <h2 class="h2 cs-title rv">Lo que construimos<br>junto a <em>nuestros clientes.</em></h2></div>
+        <h2 class="h2 cs-title rv">Lo que construimos<br>junto a <em>nuestros clientes.</em></h2>
         <div class="cs-tabs" role="tablist" aria-label="Clientes">
           <button id="cs-t0" class="on" role="tab" aria-selected="true" aria-controls="cs-p0"><span class="n">01</span>Finteem<span class="pm" aria-hidden="true"></span></button>
           <button id="cs-t1" role="tab" aria-selected="false" aria-controls="cs-p1"><span class="n">02</span>Tourkess Travel<span class="pm" aria-hidden="true"></span></button>
@@ -518,8 +515,7 @@
      Servicios por ciudad: confirmar con el equipo. -->
 <section class="places dark grain" id="donde">
   <div class="wrap">
-    <p class="kicker rv">Dónde trabajamos</p>
-    <h2 class="places-title rv">Trabajamos con marcas en Córdoba, Barcelona, Ciudad de México y Valencia.</h2>
+        <h2 class="sr-only">Trabajamos con marcas en Córdoba, Barcelona, Ciudad de México y Valencia</h2>
   </div>
   <div class="places-grid wrap">
     <article class="place" tabindex="0" style="--d:-0s">
@@ -580,8 +576,7 @@
 <!-- ================= TESTIMONIOS ================= -->
 <section class="testis light" id="testimonios">
   <div class="wrap">
-    <p class="kicker rv">Testimonios</p>
-    <h2 class="h2 rv">Lo que dicen los que<br><em>trabajan con nosotros.</em></h2>
+        <h2 class="h2 rv">Lo que dicen los que<br><em>trabajan con nosotros.</em></h2>
   </div>
   <!-- data-video: ruta al testimonio en video (ej. assets/testimonios/finteem.mp4) -->
   <!-- data-video: ruta al testimonio en video (ej. assets/testimonios/finteem.mp4).
@@ -595,7 +590,8 @@
 </section>
 
 <!-- ================= HABLEMOS ================= -->
-<section class="talk dark grain" id="contacto">
+<section class="talk dark" id="contacto">
+  <canvas class="fx-bg" data-variant="talk"></canvas>
   <div class="talk-inner wrap">
     <h2 class="talk-title rv">Hablemos<em>.</em></h2>
     <p class="talk-sub rv">Contanos qué estás construyendo. Si podemos ayudar, te lo decimos. Si no, también.</p>

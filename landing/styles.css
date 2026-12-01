@@ -42,9 +42,7 @@ em { font-style: italic; font-weight: 300; }
 h1.eyebrow, h2.brands-title { font-weight: 600; }
 /* Variantes Myriad para jugar con grosores y anchos */
 .eyebrow, .glass-tag, .case-cat, .foot-col small { font-family: var(--wide); font-weight: 600; }
-/* Rótulo de cada bloque: chico, en mayúsculas, arriba a la izquierda */
-.kicker { font-family: var(--wide); font-weight: 700; font-size: clamp(13px, 1.05vw, 16px); line-height: 1.2; letter-spacing: .01em; text-transform: uppercase; margin-bottom: 18px; color: var(--muted-l); }
-.dark .kicker { color: rgba(255, 252, 241, .72); }
+.brands-title { font-family: var(--wide); font-weight: 600; }
 
 .wrap { width: min(1280px, 100% - 64px); margin-inline: auto; }
 @media (max-width: 640px) { .wrap { width: calc(100% - 32px); } }
@@ -132,10 +130,10 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 /* Tarjetas del hero (estilo Fuel): sólidas, grandes, en la paleta Rumor */
 .chips { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .chip-slot { position: absolute; }
-.chip-slot.s1 { right: 5%; top: 15%; width: min(480px, 35vw); }
-.chip-slot.s2 { right: 13%; top: 52%; width: min(420px, 31vw); }
+.chip-slot.s1 { right: 6%; top: 17%; width: min(380px, 28vw); }
+.chip-slot.s2 { right: 14%; top: 52%; width: min(330px, 25vw); }
 .chip {
-  position: absolute; top: 0; right: 0; width: 100%; display: grid; gap: 22px; padding: 26px 28px 22px; border-radius: var(--r-l);
+  position: absolute; top: 0; right: 0; width: 100%; display: grid; gap: 16px; padding: 20px 22px 18px; border-radius: var(--r-l);
   box-shadow: 0 30px 70px rgba(0, 30, 140, .2);
   opacity: 0; transform: translateY(18px) scale(.96); filter: blur(8px);
   transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease);
@@ -146,12 +144,12 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 .tone-blue { background: var(--blue); color: var(--cream); }
 /* Sin sombra en las oscuras: sobre el fondo azul se veía como una aureola escalonada */
 .tone-dark, .tone-blue { box-shadow: none; }
-.chip-text { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.16; letter-spacing: -.015em; }
+.chip-text { font-family: var(--display); font-weight: 400; font-size: clamp(18px, 1.65vw, 25px); line-height: 1.16; letter-spacing: -.015em; }
 .chip-text b { display: block; font-weight: 700; }
-.size-sm .chip-text { font-size: clamp(19px, 1.8vw, 27px); }
-.chip-by { display: flex; align-items: center; gap: 14px; font-size: clamp(15px, 1.25vw, 19px); opacity: .62; }
+.size-sm .chip-text { font-size: clamp(16px, 1.35vw, 20px); }
+.chip-by { display: flex; align-items: center; gap: 12px; font-size: clamp(13px, 1vw, 15px); opacity: .62; }
 .tone-dark .chip-by, .tone-blue .chip-by { opacity: .75; }
-.chip-av { flex: none; width: 48px; height: 48px; border-radius: var(--r-s); display: grid; place-items: center; overflow: hidden; background: var(--blue); }
+.chip-av { flex: none; width: 36px; height: 36px; border-radius: var(--r-s); display: grid; place-items: center; overflow: hidden; background: var(--blue); }
 .chip-av img { width: 46%; }
 .tone-blue .chip-av.av-rumor { background: #0d0d0f; }
 .chip-av.av-logo { background: #f5e5d6; } .chip-av.av-logo img { width: 74%; }
@@ -165,7 +163,7 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 .chip:not(.is-typing) .chip-text { animation: textIn .6s var(--ease); }
 @keyframes typing { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
 @keyframes textIn { from { opacity: 0; filter: blur(6px); transform: translateY(6px); } }
-@media (max-width: 1100px) { .chip-slot.s2 { display: none; } .chip-slot.s1 { width: min(420px, 40vw); } }
+@media (max-width: 1100px) { .chip-slot.s2 { display: none; } .chip-slot.s1 { width: min(340px, 34vw); } }
 @media (max-width: 760px) {
   .chip-slot.s1 { right: 16px; top: 78px; width: min(290px, calc(100% - 32px)); }
   .chip { padding: 16px 18px 14px; gap: 12px; border-radius: var(--r-l); }
@@ -176,7 +174,7 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 
 /* ---------- Marcas ---------- */
 .brands { padding: 56px 0; background: var(--cream); border-top: 1px solid var(--line-l); border-bottom: 1px solid var(--line-l); }
-.brands-title { margin-bottom: 30px; }
+.brands-title { text-align: center; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted-l); margin-bottom: 30px; }
 .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .marquee-track { display: flex; align-items: center; gap: 72px; width: max-content; animation: marquee 40s linear infinite; }
 .marquee-track img { height: var(--h, 36px); width: auto; max-width: none; opacity: .45; flex: none; }
@@ -191,7 +189,7 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 .about { position: relative; z-index: 2; background: var(--blue); color: var(--cream);
   padding: clamp(28px, 3vw, 44px) 0 clamp(36px, 4vw, 56px); box-shadow: 0 -24px 60px rgba(0, 20, 90, .18); }
 .about-inner { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(24px, 4vw, 64px); min-height: min(66svh, 660px); }
-.about .about-kicker { color: var(--cream); font-size: clamp(15px, 1.25vw, 19px); max-width: 30ch; margin-bottom: 0; }
+.about-kicker { font-family: var(--wide); font-weight: 700; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.15; letter-spacing: -.005em; text-transform: uppercase; max-width: 30ch; }
 .about-main { display: flex; flex-direction: column; align-items: flex-start; }
 .about-title { font-family: var(--display); font-weight: 900; font-size: clamp(32px, 4.3vw, 68px); line-height: 1.04; letter-spacing: -.02em; }
 .about-text { max-width: 54ch; margin-top: 28px; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; color: rgba(255, 252, 241, .8); }
@@ -651,6 +649,7 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 
 /* ---------- Hablemos ---------- */
 .talk { position: relative; color: var(--cream); min-height: 90svh; display: grid; place-items: center; overflow: hidden; text-align: center; background: var(--blue); }
+.talk::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 50%, rgba(13, 13, 15, .35), transparent 70%); }
 .talk-inner { position: relative; z-index: 2; display: grid; justify-items: center; gap: 22px; padding: 120px 0; }
 .talk-title { font-family: var(--display); font-weight: 900; font-size: clamp(44px, 13vw, 220px); line-height: .9; letter-spacing: -.02em; }
 .talk-sub { max-width: 44ch; font-size: clamp(18px, 1.7vw, 23px); color: rgba(255, 252, 241, .88); margin-bottom: 14px; }
@@ -659,7 +658,7 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 .wa { width: 24px; height: 24px; }
 
 /* ---------- Dónde trabajamos: grilla de ciudades en azul ---------- */
-.places { background: var(--blue); color: var(--cream); padding: clamp(28px, 3vw, 44px) 0 clamp(48px, 6vw, 88px); }
+.places { background: var(--blue); color: var(--cream); padding: clamp(48px, 6vw, 88px) 0; }
 .places-title { font-family: var(--display); font-weight: 900; letter-spacing: -.02em; font-size: clamp(30px, 3.4vw, 54px); line-height: 1.04; max-width: 22ch; margin-bottom: clamp(28px, 3.4vw, 48px); }
 .places-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .place { outline: none; cursor: default; }
