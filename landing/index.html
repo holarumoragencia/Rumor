@@ -285,20 +285,20 @@
   <canvas class="fx-ribbon"></canvas>
   <div class="hero-shade"></div>
 
-  <!-- Mensajes flotantes: logros reales de Rumor. Se editan en la lista #heroMsgs (texto real en el HTML);
-       script.js los toma de ahí y los muestra como tarjetas de vidrio. -->
+  <!-- Tarjetas del hero (estilo Fuel): el texto real está en esta lista y script.js las arma.
+       data-size: lg (tarjeta grande, arriba) · sm (más chica, abajo) — cada tamaño rota en su lugar.
+       data-tone: light · dark · blue (paleta Rumor). data-typing: primero muestra "escribiendo…".
+       data-avatar: "rumor" (isotipo) o la ruta de un logo/foto; data-by: nombre que acompaña al avatar. -->
   <ul class="sr-only" id="heroMsgs">
-    <li data-label="Recomendación" data-sub="Rumor · 2026">70% de los nuevos clientes llegan por recomendación</li>
-    <li data-label="Clientes" data-sub="Turismo · B2B · Inmobiliaria">+60 marcas en Argentina y el exterior</li>
-    <li data-label="Mercados" data-sub="Argentina · España · México">Córdoba · Barcelona · Ciudad de México</li>
-    <li data-label="Caso Ebert Prop" data-sub="Inmobiliaria · Villa Carlos Paz">Departamento vendido en 30 días</li>
-    <li data-label="Medición" data-sub="Métricas reales, no de vanidad">100% de proyectos con dashboard activo</li>
+    <li data-size="lg" data-tone="light" data-avatar="rumor" data-by="Rumor"><b>70% de los nuevos clientes</b> llegan por recomendación.</li>
+    <li data-size="sm" data-tone="dark" data-avatar="rumor" data-by="Rumor" data-typing><b>+60 marcas</b> en Argentina y el exterior.</li>
+    <li data-size="lg" data-tone="blue" data-avatar="rumor" data-by="Rumor"><b>Córdoba · Barcelona</b> · Ciudad de México.</li>
+    <li data-size="sm" data-tone="dark" data-avatar="rumor" data-by="Rumor" data-typing><b>100% de los proyectos</b> con dashboard activo.</li>
+    <li data-size="lg" data-tone="light" data-avatar="assets/casos/ebert-isologo.png" data-by="Ebert Prop"><b>Departamento vendido</b> en 30 días.</li>
   </ul>
   <div class="chips" aria-hidden="true">
     <div class="chip-slot s1"></div>
     <div class="chip-slot s2"></div>
-    <div class="chip-slot s3"></div>
-    <div class="chip-slot s4"></div>
   </div>
 
   <div class="hero-inner wrap">
@@ -411,7 +411,7 @@
 
 <!-- ================= PACKS ================= -->
 <section class="packs light" id="packs">
-  <!-- Fondo gaussiano en claro, fijo mientras se apilan las cards -->
+  <!-- Fondo gaussiano en claro detrás de los bloques -->
   <div class="packs-bg" aria-hidden="true"><div class="packs-bg-in blobs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div></div>
   <div class="wrap packs-head">
     <div>
@@ -421,7 +421,7 @@
   </div>
 
   <div class="stack">
-    <article class="pack lg p-cream">
+    <article class="pack p-cream">
       <div class="pack-copy">
         <h3>Fundacional</h3>
         <p class="pack-lead">Para negocios que necesitan construir base antes de escalar.</p>
@@ -463,7 +463,7 @@
       </div>
     </article>
 
-    <article class="pack lg p-blue">
+    <article class="pack p-blue">
       <div class="pack-copy">
         <h3>Estrategia 360</h3>
         <p class="pack-lead">El sistema completo, sostenido en el tiempo.</p>
@@ -481,7 +481,7 @@
       </div>
     </article>
 
-    <article class="pack lg p-black">
+    <article class="pack p-black">
       <div class="pack-copy">
         <h3>Acelerador</h3>
         <p class="pack-lead">Para campañas con objetivo y plazo definidos.</p>

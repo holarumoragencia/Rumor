@@ -11,7 +11,7 @@ Orden pensado para conversión: primero quién somos y qué hacemos, después c�
 4. **Reel** – marco que se expande al scrollear, con el claim "Lo que hacemos, en movimiento." encima. Video: `assets/reel-trabajos.mp4` (1920×1080, 24,6 s en loop, sin audio, ~7 MB) con portada `assets/reel-trabajos-poster.jpg`. Si el video no carga, se ve un placeholder animado.
 5. **Cómo trabajamos (de ruido a estructura)** – sección fija: sobre la mujer se ordenan DIAGNÓSTICO · ESTRATEGIA · DATOS, funde al hombre y se ordenan MARCA · WEB · PAUTA · CRM; cierra con "De ruido a estructura." + botón de vidrio. Las palabras se editan en el HTML (`data-x` = cuánto arrancan desplazadas, en vw).
    - El bloque anterior (claim + animación de pasos) quedó guardado en `bloques/como-trabajamos.html` para la futura página "Cómo trabajamos / Nosotros".
-6. **Packs** – 3 cards en liquid glass que se apilan sobre un fondo gaussiano claro (Fundacional / Estrategia 360 / Acelerador, con la curva de lanzamiento animada).
+6. **Packs** – 3 bloques estilo Fuel: Fundacional a todo el ancho (texto + animación del caso Ebert) y abajo Estrategia 360 y Acelerador lado a lado.
 7. **Servicios** – acordeón de 9 servicios; a la izquierda claim + botón "Agendá un diagnóstico gratuito".
 8. **Casos** – carrusel con 3 casos (Finteem, Tourkess Travel, Ebert Prop): pestañas, flechas, puntos y deslizar con el dedo. Los datos pendientes están marcados en amarillo con `class="falta"`: buscar "falta" en `index.html` para completarlos.
 9. **Testimonios** – cards de video; completar `data-video="assets/testimonios/x.mp4"` en cada `.t-card`.
@@ -19,7 +19,7 @@ Orden pensado para conversión: primero quién somos y qué hacemos, después c�
 11. **Hablemos** – bloque CTA con botón a WhatsApp (+54 9 3541 54-9822).
 
 ## Editar
-- Mensajes del hero: lista `#heroMsgs` en `index.html` (texto real en el HTML; `script.js` los muestra como tarjetas).
+- Tarjetas del hero: lista `#heroMsgs` en `index.html` (texto real en el HTML). Cada una define tamaño (`data-size` lg/sm), color (`data-tone` light/dark/blue), si muestra "escribiendo…" (`data-typing`) y el avatar (`data-avatar` + `data-by`).
 - Colores: variables en `:root` de `styles.css`.
 - Tipografías: **Myriad Pro** para títulos y claims (Black; acentos en SemiExtended Light Italic; números y servicios en SemiExtended; Condensed Black en el bloque "de ruido a estructura") y **Arial** para párrafos.
   - Para que la vean todos los visitantes: en fonts.adobe.com crear un *Web Project* con Myriad Pro (Light, Regular, Semibold, Bold, Black y sus SemiExtended) y pegar el `<link>` del kit en `index.html` donde indica el comentario. Agregar el dominio al proyecto.

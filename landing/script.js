@@ -5,8 +5,6 @@ const ease = x => 1 - Math.pow(1 - x, 3);
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-/* Mensajes flotantes del hero: se leen de la lista #heroMsgs del HTML (así el texto existe para Google y lectores de pantalla). */
-const HERO_MESSAGES = $$('#heroMsgs li').map(li => ({ label: li.dataset.label, text: li.textContent.trim(), sub: li.dataset.sub }));
 
 /* ================= Fondo vivo (WebGL) =================
    Misma niebla del video vertical de servicios, adaptada a horizontal y sin textos. */
@@ -187,29 +185,40 @@ addEventListener('pointermove', e => {
 $$('.fx-bg').forEach(fxBg);
 $$('.fx-ribbon').forEach(fxRibbon);
 
-/* ================= Mensajes flotantes ================= */
+/* ================= Tarjetas del hero =================
+   Se arman con la lista #heroMsgs del HTML. Las grandes rotan arriba (s1) y las chicas abajo (s2), desfasadas. */
 (function chips() {
-  const slots = $$('.chip-slot');
-  let next = 0;
+  const msgs = $$('#heroMsgs li').map(li => ({ html: li.innerHTML.trim(), ...li.dataset }));
+  const lanes = [
+    { slot: $('.chip-slot.s1'), list: msgs.filter(m => m.size !== 'sm'), i: 0 },
+    { slot: $('.chip-slot.s2'), list: msgs.filter(m => m.size === 'sm'), i: 0 },
+  ];
+  const avatar = m => m.avatar === 'rumor'
+    ? '<span class="chip-av av-rumor"><img src="assets/isotipo-blanco.svg" alt=""></span>'
+    : `<span class="chip-av av-logo"><img src="${m.avatar}" alt=""></span>`;
   const make = m => {
     const el = document.createElement('div');
-    el.className = 'chip lg';
-    el.innerHTML = `<span class="chip-ico"><img src="assets/isotipo-blanco.svg" alt=""></span>
-      <div><small>${m.label}</small><b>${m.text}</b><span class="sub">${m.sub}</span></div>`;
+    el.className = `chip tone-${m.tone || 'light'} size-${m.size || 'lg'}`;
+    el.innerHTML = `<span class="chip-typing"><i></i><i></i><i></i></span><p class="chip-text">${m.html}</p>
+      <div class="chip-by">${avatar(m)}<span>${m.by || 'Rumor'}</span></div>`;
+    if ('typing' in m && !reduce) {
+      el.classList.add('is-typing');
+      setTimeout(() => el.classList.remove('is-typing'), 1500);
+    }
     return el;
   };
-  const show = slot => {
-    const old = slot.firstElementChild;
+  const show = lane => {
+    if (!lane.list.length || lane.slot.offsetParent === null) return;
+    const old = lane.slot.firstElementChild;
     if (old) { old.classList.remove('on'); setTimeout(() => old.remove(), 900); }
-    const el = make(HERO_MESSAGES[next++ % HERO_MESSAGES.length]);
-    slot.appendChild(el);
+    const el = make(lane.list[lane.i++ % lane.list.length]);
+    lane.slot.appendChild(el);
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
   };
-  const visible = () => slots.filter(s => s.offsetParent !== null);
-  visible().forEach((s, i) => setTimeout(() => show(s), 900 + i * 700));
-  if (reduce) return;
-  let k = 0;
-  setInterval(() => { const v = visible(); if (v.length) show(v[k++ % v.length]); }, 2600);
+  lanes.forEach((lane, k) => setTimeout(() => {
+    show(lane);
+    if (!reduce) setInterval(() => show(lane), 6000);
+  }, 900 + k * 3000));
 })();
 
 /* ================= Reveal al hacer scroll ================= */
@@ -223,7 +232,6 @@ requestAnimationFrame(() => $$('.hero .rv').forEach((el, i) => setTimeout(() => 
 const nav = $('#nav');
 const about = $('.about'), glass = $$('.glass');
 const reelFrame = $('#reelFrame');
-const packs = $$('.pack');
 
 function onScroll() {
   const vh = innerHeight;
@@ -241,15 +249,6 @@ function onScroll() {
   reelFrame.style.width = (innerWidth < 760 ? 92 : 82) + k * (innerWidth < 760 ? 8 : 18) + '%';
   reelFrame.style.borderRadius = 32 - k * 32 + 'px';
 
-  // Packs: la card de atrás se achica cuando la siguiente se apila encima
-  packs.forEach((pk, i) => {
-    const nx = packs[i + 1];
-    const cs = getComputedStyle(pk);
-    if (!nx || cs.position !== 'sticky') { pk.style.transform = ''; return; }
-    const top = parseFloat(cs.top);
-    const d = clamp01(1 - (nx.getBoundingClientRect().top - top) / vh);
-    pk.style.transform = `scale(${1 - d * .06})`;
-  });
 }
 addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
 addEventListener('resize', onScroll);
