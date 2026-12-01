@@ -256,7 +256,7 @@ function onScroll() {
   const rr = reelFrame.getBoundingClientRect();
   const k = ease(clamp01((vh - rr.top) / (vh * .9)));
   reelFrame.style.width = (innerWidth < 760 ? 92 : 82) + k * (innerWidth < 760 ? 8 : 18) + '%';
-  reelFrame.style.borderRadius = 32 - k * 32 + 'px';
+  reelFrame.style.borderRadius = 18 - k * 18 + 'px';
 
 }
 addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
