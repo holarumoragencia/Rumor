@@ -279,6 +279,9 @@
 
 <main id="top">
 
+<!-- Hero + Nosotros: el hero queda fijo y el bloque azul se le superpone al scrollear -->
+<div class="intro">
+
 <!-- ================= HERO ================= -->
 <section class="hero">
   <canvas class="fx-bg" data-variant="hero"></canvas>
@@ -308,7 +311,6 @@
       publicidad e IA<br>
       <em>en un solo lugar.</em>
     </h2>
-    <p class="hero-sub rv">Branding, web, contenido, pauta y automatizaciones con IA trabajando como un solo sistema. Medido en leads y ventas, no en likes.</p>
     <div class="hero-cta rv">
       <a href="#contacto" class="btn btn-blue">Agendar una reunión <span class="arr">→</span></a>
       <a href="#como" class="btn btn-ghost">Cómo trabajamos</a>
@@ -316,6 +318,36 @@
   </div>
 
 </section>
+
+<!-- ================= NOSOTROS ================= -->
+<!-- Bloque azul que sube y se superpone al hero (el hero queda fijo detrás). A la izquierda el claim chico, a la derecha la definición grande. -->
+<section class="about dark" id="nosotros">
+  <div class="about-inner wrap">
+    <h2 class="about-kicker rv">No somos una agencia de marketing convencional.</h2>
+    <div class="about-main">
+      <p class="about-title rv">Somos una agencia de marketing con base en Córdoba, Argentina, que trabaja con marcas de Argentina, España y México.</p>
+      <p class="about-text rv">Branding, diseño web, contenido para redes, Meta Ads y Google Ads, inbound marketing y automatizaciones con IA para pymes y startups.</p>
+      <a href="#servicios" class="about-link rv">Ver servicios</a>
+    </div>
+  </div>
+
+  <div class="glass-row wrap">
+    <div class="glass" data-step="0">
+      <span class="glass-num">+3</span>
+      <span class="glass-label">años en el mercado</span>
+    </div>
+    <div class="glass" data-step="1">
+      <span class="glass-num">+60</span>
+      <span class="glass-label">marcas en Argentina y el exterior</span>
+    </div>
+    <div class="glass" data-step="2">
+      <span class="glass-num">70%</span>
+      <span class="glass-label">de nuestros nuevos clientes llegan por recomendación</span>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.intro -->
 
 <!-- ================= MARCAS ================= -->
 <section class="brands">
@@ -330,45 +362,13 @@
   </div>
 </section>
 
-<!-- ================= NOSOTROS ================= -->
-<section class="about" id="nosotros">
-  <div class="about-sticky">
-    <div class="blobs" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
-    <div class="about-inner wrap">
-      <div class="about-head">
-        <h2 class="about-title">No somos una agencia<br>de marketing <em>convencional.</em></h2>
-        <p class="about-text">Somos una agencia de marketing con base en Córdoba, Argentina, que trabaja con marcas de Argentina, España y México. Hacemos branding, diseño web, contenido para redes, Meta Ads y Google Ads, inbound marketing y automatizaciones con IA para pymes y startups.</p>
-      </div>
-
-      <div class="glass-row">
-        <div class="glass lg" data-step="0">
-          <span class="glass-num">+3</span>
-          <span class="glass-label">años en el mercado</span>
-          <span class="glass-tag">Trayectoria</span>
-        </div>
-        <div class="glass lg" data-step="1">
-          <span class="glass-num">+60</span>
-          <span class="glass-label">marcas en Argentina y el exterior</span>
-          <span class="glass-tag">Alcance</span>
-        </div>
-        <div class="glass lg" data-step="2">
-          <span class="glass-num">70%</span>
-          <span class="glass-label">de nuestros nuevos clientes llegan por recomendación</span>
-          <span class="glass-tag">Confianza</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
 <!-- ================= SERVICIOS ================= -->
 <section class="services light" id="servicios">
   <div class="wrap services-grid">
     <div class="services-head">
-      <p class="eyebrow rv">Servicios</p>
-      <h2 class="h2 rv">Servicios de marketing, branding, publicidad digital <em>y automatizaciones con IA</em></h2>
-      <a href="#contacto" class="btn btn-blue rv">Agendá un diagnóstico gratuito <span class="arr">→</span></a>
+      <h2 class="h2 services-title rv">Servicios<em>.</em></h2>
+      <!-- El CTA aparece recién cuando terminás de recorrer los servicios (script.js) -->
+      <a href="#contacto" class="btn btn-blue services-cta">Agendá un diagnóstico gratuito <span class="arr">→</span></a>
     </div>
     <div class="acc" id="acc">
       <div class="acc-item open"><h3 class="acc-h"><button aria-expanded="true"><span class="n">01</span>Estrategia de marca<span class="pm"></span></button></h3><div class="acc-body"><div><p>Definimos qué es tu marca, a quién le habla y cómo se ve. Branding, naming y consultoría para que todo lo que venga después tenga una base.</p><div class="acc-tags"><span>Branding</span><span>Identidad visual</span><span>Naming</span><span>Consultoría de marca</span></div></div></div></div>
@@ -384,7 +384,7 @@
 <!-- ================= CÓMO TRABAJAMOS ================= -->
 <!-- Sección fija: las palabras llegan dispersas y se ordenan con el scroll. Fotos: assets/nosotros.webp y assets/servicios.webp -->
 <section class="words" id="como">
-  <h2 class="sr-only">Cómo trabajamos: diagnóstico, estrategia y ejecución</h2>
+  <h2 class="sr-only">Cómo trabajamos: diagnóstico, estrategia y datos para branding, web, contenido, pauta y automatizaciones con IA</h2>
   <div class="words-sticky">
     <div class="words-photo ph-a" aria-hidden="true"></div>
     <div class="words-photo ph-b" aria-hidden="true"></div>
@@ -397,10 +397,11 @@
       <span class="w" data-x="-18">Datos</span>
     </p>
     <p class="words-set set-b">
-      <span class="w" data-x="28">Marca</span>
+      <span class="w" data-x="28">Branding</span>
       <span class="w" data-x="-26">Web</span>
-      <span class="w dot" data-x="20">Pauta</span>
-      <span class="w" data-x="-32">CRM</span>
+      <span class="w" data-x="22">Contenido</span>
+      <span class="w dot" data-x="-20">Pauta</span>
+      <span class="w w-sub" data-x="32">Automatizaciones con IA</span>
     </p>
 
     <div class="words-end wrap">
@@ -662,6 +663,15 @@
       Escribinos por WhatsApp
     </a>
     <p class="talk-alt rv">30 minutos, sin costo y sin compromiso · o escribinos a <a href="mailto:hola@rumoragencia.com">hola@rumoragencia.com</a></p>
+  </div>
+</section>
+
+<!-- ================= PASARELA ================= -->
+<!-- Texto en loop de sangre a sangre. La primera tira es la que se lee; la segunda solo completa el loop. -->
+<section class="band" aria-label="Servicios de Rumor">
+  <div class="band-track">
+    <p class="band-row">Servicios de marketing<i class="band-ico"><img src="assets/isotipo-blanco.svg" alt=""></i>Branding<i class="band-ico"><img src="assets/isotipo-blanco.svg" alt=""></i>Publicidad digital<i class="band-ico"><img src="assets/isotipo-blanco.svg" alt=""></i>Automatizaciones con IA<i class="band-ico"><img src="assets/isotipo-blanco.svg" alt=""></i></p>
+    <p class="band-row" aria-hidden="true">Servicios de marketing<i class="band-ico"><img src="assets/isotipo-blanco.svg" alt=""></i>Branding<i class="band-ico"><img src="assets/isotipo-blanco.svg" alt=""></i>Publicidad digital<i class="band-ico"><img src="assets/isotipo-blanco.svg" alt=""></i>Automatizaciones con IA<i class="band-ico"><img src="assets/isotipo-blanco.svg" alt=""></i></p>
   </div>
 </section>
 

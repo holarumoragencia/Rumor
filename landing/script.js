@@ -230,7 +230,9 @@ requestAnimationFrame(() => $$('.hero .rv').forEach((el, i) => setTimeout(() => 
 
 /* ================= Scroll: nav, nosotros, reel, packs ================= */
 const nav = $('#nav');
-const about = $('.about'), glass = $$('.glass');
+const glassRow = $('.glass-row'), glass = $$('.glass');
+const heroFade = $$('.hero-inner, .chips');
+const acc = $('#acc'), servicesCta = $('.services-cta');
 const reelFrame = $('#reelFrame');
 
 function onScroll() {
@@ -239,9 +241,16 @@ function onScroll() {
   const under = document.elementsFromPoint(innerWidth / 2, nav.offsetHeight / 2).find(el => !nav.contains(el));
   nav.classList.toggle('on-dark', !!under?.closest('.dark'));
 
-  // Nosotros: las tres cards aparecen juntas cuando la sección entra en pantalla
-  const on = about.getBoundingClientRect().top < vh * .45;
+  // Hero: mientras el bloque azul lo tapa, el contenido se aleja un poco
+  const hk = reduce ? 0 : clamp01(scrollY / vh);
+  heroFade.forEach(el => { el.style.opacity = 1 - hk * .7; el.style.transform = `translate3d(0,${-hk * 8}vh,0) scale(${1 - hk * .06})`; });
+
+  // Nosotros: las tres cifras aparecen juntas cuando entran en pantalla
+  const on = glassRow.getBoundingClientRect().top < vh * .9;
   glass.forEach(g => g.classList.toggle('on', on));
+
+  // Servicios: el CTA aparece cuando ya se recorrió la lista completa
+  servicesCta.classList.toggle('on', acc.getBoundingClientRect().bottom < vh * .92);
 
   // Reel: el marco se expande al entrar en pantalla
   const rr = reelFrame.getBoundingClientRect();
