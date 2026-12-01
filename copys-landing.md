@@ -20,6 +20,7 @@ Referencias: **[PENDIENTE]** = dato que falta completar · **[REVISAR]** = texto
 - Pie: From noise *to structure* · Scroll
 
 **Mensajes flotantes** (rotan sobre el fondo):
+
 | Etiqueta | Texto | Contexto |
 |---|---|---|
 | Caso Finteem | Escalado 4x en 12 meses | Fintech · Finance partner |
