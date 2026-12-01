@@ -5,16 +5,8 @@ const ease = x => 1 - Math.pow(1 - x, 3);
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-/* Mensajes flotantes del hero: logros reales de Rumor y sus clientes.
-   Editar / sumar acá (label = encabezado chico, text = dato, sub = contexto). */
-const HERO_MESSAGES = [
-  { label: 'Caso Finteem', text: 'Escalado 4x en 12 meses', sub: 'Fintech · Finance partner' },
-  { label: 'Recomendación', text: '82% de los nuevos clientes llegan por referidos', sub: 'Rumor · 2026' },
-  { label: 'Caso Finteem', text: '+15M€ en flujo financiero analizado', sub: 'Dashboard activo' },
-  { label: 'Clientes', text: '+60 marcas en Argentina y el exterior', sub: 'Turismo · B2B · Inmobiliaria' },
-  { label: 'Caso Finteem', text: '+40 negocios acompañados', sub: 'Fintech · Finance partner' },
-  { label: 'Medición', text: '100% de proyectos con dashboard activo', sub: 'Métricas reales, no de vanidad' },
-];
+/* Mensajes flotantes del hero: se leen de la lista #heroMsgs del HTML (así el texto existe para Google y lectores de pantalla). */
+const HERO_MESSAGES = $$('#heroMsgs li').map(li => ({ label: li.dataset.label, text: li.textContent.trim(), sub: li.dataset.sub }));
 
 /* ================= Fondo vivo (WebGL) =================
    Misma niebla del video vertical de servicios, adaptada a horizontal y sin textos. */
@@ -420,8 +412,8 @@ onScroll();
 /* ================= Acordeón de servicios ================= */
 $$('#acc .acc-item').forEach(item => item.querySelector('button').addEventListener('click', () => {
   const open = item.classList.contains('open');
-  $$('#acc .acc-item').forEach(x => x.classList.remove('open'));
-  if (!open) item.classList.add('open');
+  $$('#acc .acc-item').forEach(x => { x.classList.remove('open'); x.querySelector('button').setAttribute('aria-expanded', 'false'); });
+  if (!open) { item.classList.add('open'); item.querySelector('button').setAttribute('aria-expanded', 'true'); }
 }));
 
 /* ================= Contadores del caso ================= */

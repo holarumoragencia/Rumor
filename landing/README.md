@@ -15,10 +15,11 @@ Orden pensado para conversión: primero quién somos y qué hacemos, después c�
 7. **Servicios** – acordeón de 9 servicios; a la izquierda claim + botón "Agendá un diagnóstico gratuito".
 8. **Casos** – carrusel con 3 casos (Finteem, Tourkess Travel, Ebert Prop): pestañas, flechas, puntos y deslizar con el dedo. Los datos pendientes están marcados en amarillo con `class="falta"`: buscar "falta" en `index.html` para completarlos.
 9. **Testimonios** – cards de video; completar `data-video="assets/testimonios/x.mp4"` en cada `.t-card`.
-10. **Hablemos** – bloque CTA con botón a WhatsApp (+54 9 3541 54-9822).
+10. **Preguntas frecuentes** – acordeón cerrado por defecto (`<details>`). Las respuestas tienen que coincidir con el schema FAQPage del `<head>`.
+11. **Hablemos** – bloque CTA con botón a WhatsApp (+54 9 3541 54-9822).
 
 ## Editar
-- Mensajes del hero: `HERO_MESSAGES` en `script.js`.
+- Mensajes del hero: lista `#heroMsgs` en `index.html` (texto real en el HTML; `script.js` los muestra como tarjetas).
 - Colores: variables en `:root` de `styles.css`.
 - Tipografías: **Myriad Pro** para títulos y claims (Black; acentos en SemiExtended Light Italic; números y servicios en SemiExtended; Condensed Black en el bloque "de ruido a estructura") y **Arial** para párrafos.
   - Para que la vean todos los visitantes: en fonts.adobe.com crear un *Web Project* con Myriad Pro (Light, Regular, Semibold, Bold, Black y sus SemiExtended) y pegar el `<link>` del kit en `index.html` donde indica el comentario. Agregar el dominio al proyecto.
@@ -37,3 +38,7 @@ Clase `.lg` en `styles.css`: desenfoque + tinte + brillo que sigue al mouse + bo
 la curvatura del fondo: `#lg-lens` (lente tipo Apple, el mapa lo genera `script.js`) en cards y botones, y `#lg-distort-soft`
 en la barra y los packs. Cada elemento ajusta `--lg-tint`, `--lg-blur`, `--lg-filter` y `--lg-inset`.
 El texto dentro de un `.lg` tiene que ir dentro de una etiqueta (ej. `<span>`) para quedar por encima del vidrio.
+
+## Copy
+Versión 2 (dic 2026, con SEO y GEO). Palabras que no se usan en la landing: ruido, orden (y variantes), criterio.
+No publicar datos [PENDIENTE] ni imágenes ilustrativas como si fueran reales.
