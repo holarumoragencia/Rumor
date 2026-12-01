@@ -326,28 +326,34 @@
     <h2 class="about-kicker rv">No somos una agencia de marketing convencional.</h2>
     <div class="about-main">
       <p class="about-title rv">Somos una agencia de marketing con base en Córdoba, Argentina, que trabaja con marcas de Argentina, España y México.</p>
-      <p class="about-text rv">Branding, diseño web, contenido para redes, Meta Ads y Google Ads, inbound marketing y automatizaciones con IA para pymes y startups.</p>
       <a href="#servicios" class="about-link rv">Ver servicios</a>
     </div>
   </div>
 
+  <!-- Solo para buscadores y lectores de pantalla -->
+  <p class="sr-only">Hacemos branding, diseño web, contenido para redes, Meta Ads y Google Ads, inbound marketing y automatizaciones con IA para pymes y startups.</p>
+</section>
+
+</div><!-- /.intro -->
+
+<!-- ================= CIFRAS ================= -->
+<section class="stats" aria-label="Rumor en números">
+  <div class="blobs" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
   <div class="glass-row wrap">
-    <div class="glass" data-step="0">
-      <span class="glass-num">+3</span>
+    <div class="glass lg">
+      <span class="glass-num" data-count="3" data-prefix="+">+3</span>
       <span class="glass-label">años en el mercado</span>
     </div>
-    <div class="glass" data-step="1">
-      <span class="glass-num">+60</span>
+    <div class="glass lg">
+      <span class="glass-num" data-count="60" data-prefix="+">+60</span>
       <span class="glass-label">marcas en Argentina y el exterior</span>
     </div>
-    <div class="glass" data-step="2">
-      <span class="glass-num">70%</span>
+    <div class="glass lg">
+      <span class="glass-num" data-count="70" data-suffix="%">70%</span>
       <span class="glass-label">de nuestros nuevos clientes llegan por recomendación</span>
     </div>
   </div>
 </section>
-
-</div><!-- /.intro -->
 
 <!-- ================= MARCAS ================= -->
 <section class="brands">
@@ -515,32 +521,24 @@
 </section>
 
 <!-- ================= CASOS ================= -->
+<!-- Título arriba; abajo los clientes a la izquierda y el caso elegido en el panel azul (script.js cambia de panel). -->
 <section class="cases light" id="casos">
-  <div class="wrap packs-head">
-    <div>
-      <h2 class="h2 rv">Lo que construimos<br>junto a <em>nuestros clientes.</em></h2>
-    </div>
-    <p class="lead rv">Trabajos reales, con números reales. Sin promesas, sin métricas de vanidad.</p>
-  </div>
+  <div class="wrap">
+    <div class="cs-shell">
+      <div class="cs-head">
+        <h2 class="h2 rv">Lo que construimos junto a <em>nuestros clientes.</em></h2>
+        <p class="lead rv">Trabajos reales, con números reales. Sin promesas, sin métricas de vanidad.</p>
+      </div>
 
-  <!-- Carrusel de casos. Los datos pendientes (números, capturas) se suman cuando estén confirmados: ver copys-landing. -->
-  <div class="wrap cases-wrap rv">
-    <div class="case-tabs" role="tablist" aria-label="Casos">
-      <button class="on" data-i="0" role="tab">Finteem</button>
-      <button data-i="1" role="tab">Tourkess Travel</button>
-      <button data-i="2" role="tab">Ebert Prop</button>
-      <span class="case-nav"><button class="case-prev" aria-label="Caso anterior">←</button><button class="case-next" aria-label="Caso siguiente">→</button></span>
-    </div>
-
-    <div class="case-track" id="caseTrack">
-      <!-- ===== Caso 1 · Finteem ===== -->
-      <article class="case">
-        <div class="case-copy">
-          <small class="case-cat">Fintech · Finance partner</small>
-          <h3>Neo-Structure:<br><em>marca y contenido para un finance partner.</em></h3>
-          <p>Finteem es un equipo de dirección financiera externa que acompaña a startups y negocios digitales en la toma de decisiones estratégicas. Desde control de burn rate hasta planificación de crecimiento, integra datos, proyección y visión financiera en un solo sistema.</p>
-          <a href="#contacto" class="link">Ver caso en detalle <span class="arr">→</span></a>
+      <div class="cs-body">
+        <div class="cs-tabs" role="tablist" aria-label="Clientes">
+          <button id="cs-t0" class="on" role="tab" aria-selected="true" aria-controls="cs-p0">Finteem</button>
+          <button id="cs-t1" role="tab" aria-selected="false" aria-controls="cs-p1">Tourkess Travel</button>
+          <button id="cs-t2" role="tab" aria-selected="false" aria-controls="cs-p2">Ebert Prop</button>
         </div>
+
+        <div class="cs-panels">
+      <article class="cs-panel on" id="cs-p0" role="tabpanel" aria-labelledby="cs-t0">
         <div class="case-visual">
           <div class="browser">
             <div class="browser-bar"><i></i><i></i><i></i><span>finteem.com</span></div>
@@ -551,34 +549,27 @@
             </div>
           </div>
         </div>
-      </article>
-
-      <!-- ===== Caso 2 · Tourkess Travel ===== -->
-      <article class="case">
-        <div class="case-copy">
-          <small class="case-cat">Turismo · IA y automatización</small>
-          <h3>De la reunión de café<br><em>al cotizador con IA.</em></h3>
-          <p>Tourkess Travel es una agencia de turismo que vendía como siempre: por referidos y en reuniones cara a cara. La estamos llevando al mundo digital con IA: un cotizador que arma presupuestos de forma automática y procesos que antes se hacían a mano, hoy automatizados.</p>
-          <div class="case-tags"><span>IA</span><span>Automatizaciones</span><span>Cotizador</span><span>Meta Ads</span></div>
+        <div class="cs-copy">
+          <small class="case-cat">Fintech · Finance partner</small>
+          <h3>Neo-Structure: marca y contenido para un finance partner.</h3>
+          <p>Finteem es un equipo de dirección financiera externa que acompaña a startups y negocios digitales en la toma de decisiones estratégicas. Desde control de burn rate hasta planificación de crecimiento, integra datos, proyección y visión financiera en un solo sistema.</p>
+          <ol class="cs-list"><li><span>Estrategia de marca</span><small>01</small></li><li><span>Identidad visual Neo-Structure</span><small>02</small></li><li><span>Contenido para redes</span><small>03</small></li></ol>
           <a href="#contacto" class="link">Ver caso en detalle <span class="arr">→</span></a>
         </div>
+      </article>
+      <article class="cs-panel" id="cs-p1" role="tabpanel" aria-labelledby="cs-t1" hidden>
         <div class="case-visual cv-tour">
           <img class="tour-logo" src="assets/clientes/tourkess-travel.png" alt="Logo Tourkess Travel" loading="lazy">
         </div>
-      </article>
-
-      <!-- ===== Caso 3 · Ebert Prop ===== -->
-      <article class="case">
-        <div class="case-copy">
-          <small class="case-cat">Inmobiliaria · Villa Carlos Paz</small>
-          <h3>Un mes para vender.<br><em>Vendido en ese mes.</em></h3>
-          <p>Ebert Prop es una inmobiliaria de Villa Carlos Paz que acompañamos desde cero: branding, web e Instagram. Cuando nos dieron un ultimátum para vender un departamento en un mes, lo vendimos dentro del plazo. Hoy cada casa de lujo tiene su propia landing y una estrategia en Meta pensada para venderla.</p>
-          <div class="case-stats">
-            <div><b>30 días</b><small>plazo para vender un departamento: cumplido</small></div>
-          </div>
-          <div class="case-tags"><span>Branding</span><span>Web</span><span>Instagram</span><span>Landings</span><span>Meta Ads</span></div>
+        <div class="cs-copy">
+          <small class="case-cat">Turismo · IA y automatización</small>
+          <h3>De la reunión de café al cotizador con IA.</h3>
+          <p>Tourkess Travel es una agencia de turismo que vendía como siempre: por referidos y en reuniones cara a cara. La estamos llevando al mundo digital con IA: un cotizador que arma presupuestos de forma automática y procesos que antes se hacían a mano, hoy automatizados.</p>
+          <ol class="cs-list"><li><span>Cotizador con IA que arma presupuestos</span><small>01</small></li><li><span>Procesos comerciales automatizados</span><small>02</small></li><li><span>Campañas en Meta Ads</span><small>03</small></li></ol>
           <a href="#contacto" class="link">Ver caso en detalle <span class="arr">→</span></a>
         </div>
+      </article>
+      <article class="cs-panel" id="cs-p2" role="tabpanel" aria-labelledby="cs-t2" hidden>
         <div class="case-visual cv-ebert">
           <div class="browser">
             <div class="browser-bar"><i></i><i></i><i></i><span>ebertprop.com.ar/casa-de-categoria-villa-del-lago</span></div>
@@ -586,10 +577,18 @@
           </div>
           <div class="eb-ad"><span class="eb-meta">Meta</span>Anuncio → landing de la casa</div>
         </div>
+        <div class="cs-copy">
+          <small class="case-cat">Inmobiliaria · Villa Carlos Paz</small>
+          <h3>Un mes para vender. Vendido en ese mes.</h3>
+          <p>Ebert Prop es una inmobiliaria de Villa Carlos Paz que acompañamos desde cero: branding, web e Instagram. Cuando nos dieron un ultimátum para vender un departamento en un mes, lo vendimos dentro del plazo. Hoy cada casa de lujo tiene su propia landing y una estrategia en Meta pensada para venderla.</p>
+          <div class="cs-stat"><b>30 días</b><small>plazo para vender un departamento: cumplido</small></div>
+          <ol class="cs-list"><li><span>Branding y web</span><small>01</small></li><li><span>Instagram</span><small>02</small></li><li><span>Landing por propiedad</span><small>03</small></li><li><span>Campañas en Meta Ads</span><small>04</small></li></ol>
+          <a href="#contacto" class="link">Ver caso en detalle <span class="arr">→</span></a>
+        </div>
       </article>
+        </div>
+      </div>
     </div>
-
-    <div class="case-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   </div>
 </section>
 

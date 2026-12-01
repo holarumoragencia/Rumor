@@ -393,28 +393,26 @@ onScroll();
   size(); fit(); update();
 })();
 
-/* ================= Carrusel de casos =================
-   Desliza con el dedo (scroll-snap) o con pestañas, flechas y puntos. */
+/* ================= Casos: pestañas de clientes =================
+   Cada botón muestra su panel; con flechas del teclado se pasa de cliente. */
 (function cases() {
-  const track = $('#caseTrack');
-  if (!track) return;
-  const slides = $$('.case', track), tabs = $$('.case-tabs > button'), dots = $$('.case-dots i');
-  let cur = 0;
+  const tabs = $$('.cs-tabs [role="tab"]'), panels = $$('.cs-panel');
+  if (!tabs.length) return;
   const go = i => {
-    i = (i + slides.length) % slides.length;
-    track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+    panels.forEach((p, k) => { p.hidden = k !== i; p.classList.toggle('on', k === i); });
   };
-  const mark = () => {
-    const i = Math.round(track.scrollLeft / (slides[1].offsetLeft - slides[0].offsetLeft));
-    if (i === cur) return;
-    cur = i;
-    tabs.forEach((t, j) => { t.classList.toggle('on', j === i); t.setAttribute('aria-selected', j === i); });
-    dots.forEach((d, j) => d.classList.toggle('on', j === i));
-  };
-  tabs.forEach(t => t.addEventListener('click', () => go(+t.dataset.i)));
-  $('.case-prev').addEventListener('click', () => go(cur - 1));
-  $('.case-next').addEventListener('click', () => go(cur + 1));
-  track.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => go(i));
+    t.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const n = (i + d + tabs.length) % tabs.length;
+      go(n); tabs[n].focus();
+    });
+  });
+  go(0);
 })();
 
 /* ================= Acordeón de servicios ================= */
