@@ -415,6 +415,16 @@ onScroll();
   go(0);
 })();
 
+/* ================= Dónde trabajamos =================
+   El video grande solo corre mientras el mouse está encima (ahorra batería). */
+$$('.place').forEach(p => {
+  const v = $('.place-full video', p);
+  const on = () => { v.preload = 'auto'; v.play().catch(() => {}); };
+  const off = () => v.pause();
+  p.addEventListener('mouseenter', on); p.addEventListener('focus', on);
+  p.addEventListener('mouseleave', off); p.addEventListener('blur', off);
+});
+
 /* ================= Acordeón de servicios ================= */
 $$('#acc .acc-item').forEach(item => item.querySelector('button').addEventListener('click', () => {
   const open = item.classList.contains('open');

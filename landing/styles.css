@@ -527,18 +527,17 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 .fin-h { font-family: var(--display); font-weight: 900; font-size: clamp(18px, 2.2vw, 28px); line-height: 1.1; letter-spacing: -.01em; color: #fff; }
 .fin-h span { color: #c6ff3d; }
 .fin-btn { font-size: 12px; padding: 8px 14px; border-radius: 8px; background: #c6ff3d; color: #0c1222; font-weight: 600; }
-/* Bloque de casos: contenedor negro, título arriba, clientes a la izquierda y panel azul a la derecha */
-.cs-shell { background: #0d0d0f; color: var(--cream); border-radius: 12px; padding: clamp(28px, 4vw, 56px); }
-.cs-head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; margin-bottom: clamp(36px, 4vw, 56px); }
-.cs-head .h2 { font-size: clamp(32px, 3.8vw, 58px); max-width: 16ch; }
-.cs-head .h2 em { color: #6f8fff; }
-.cs-head .lead { color: rgba(255, 252, 241, .62); }
-.cs-body { display: grid; grid-template-columns: minmax(220px, .62fr) 2fr; gap: clamp(20px, 2.4vw, 36px); align-items: start; }
-.cs-tabs { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; }
-.cs-tabs button { padding: 13px 18px; border-radius: 7px; background: #1c1c20; color: rgba(255, 252, 241, .55); font-family: var(--wide); font-weight: 600; font-size: 16px; transition: background .3s, color .3s; }
-.cs-tabs button:hover { color: var(--cream); background: #26262c; }
-.cs-tabs button.on { background: var(--blue); color: var(--cream); }
-.cs-panel { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 2.4vw, 32px); padding: clamp(18px, 2vw, 28px); border-radius: 10px; background: var(--blue); color: var(--cream); min-height: 540px; }
+/* Bloque de casos (maqueta): contenedor negro; izquierda título arriba y clientes abajo; derecha panel azul */
+.cs-shell { display: grid; grid-template-columns: minmax(240px, .8fr) 2.2fr; gap: clamp(24px, 3vw, 48px); background: #0d0d0f; color: var(--cream); border-radius: 22px; padding: clamp(24px, 3vw, 44px); }
+.cs-side { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 8px 0 4px; }
+.cs-title { font-family: var(--wide); font-weight: 400; text-transform: uppercase; font-size: clamp(22px, 2.1vw, 32px); line-height: 1.12; letter-spacing: -.005em; max-width: 14ch; }
+.cs-tabs { display: grid; justify-items: start; gap: 6px; }
+.cs-tabs button { font-family: var(--wide); font-weight: 400; text-transform: uppercase; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.2; padding: 4px 0;
+  color: rgba(255, 252, 241, .4); transition: color .3s, transform .4s var(--ease); }
+.cs-tabs button:hover { color: rgba(255, 252, 241, .8); transform: translateX(6px); }
+.cs-tabs button.on { color: var(--cream); }
+.cs-tabs button.on::before { content: ""; display: inline-block; width: .32em; height: .32em; margin-right: .4em; vertical-align: .22em; background: var(--blue); border-radius: 2px; }
+.cs-panel { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2vw, 28px); padding: clamp(18px, 2vw, 26px); border-radius: 22px; background: var(--blue); color: var(--cream); min-height: 520px; }
 .cs-panel[hidden] { display: none; }
 .cs-panel.on { animation: csIn .7s var(--ease); }
 @keyframes csIn { from { opacity: 0; transform: translateY(14px); } }
@@ -554,15 +553,17 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 .cs-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 11px 0; border-bottom: 1px solid rgba(255, 252, 241, .22); font-size: 15px; }
 .cs-list small { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; opacity: .7; }
 .cs-copy .link { color: var(--cream); }
-@media (max-width: 1100px) { .cs-panel { grid-template-columns: 1fr; min-height: 0; } .cs-panel .case-visual { min-height: 300px; } }
+@media (max-width: 1200px) { .cs-panel { grid-template-columns: 1fr; min-height: 0; } .cs-panel .case-visual { min-height: 300px; } }
 @media (max-width: 860px) {
-  .cs-head { grid-template-columns: 1fr; gap: 16px; }
-  .cs-body { grid-template-columns: 1fr; }
-  .cs-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding-inline: 4px; }
+  .cs-shell { grid-template-columns: 1fr; }
+  .cs-side { gap: 24px; }
+  .cs-title { max-width: none; }
+  .cs-tabs { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; }
   .cs-tabs::-webkit-scrollbar { display: none; }
-  .cs-tabs button { flex: none; font-size: 14px; padding: 11px 14px; }
+  .cs-tabs button { flex: none; font-size: 18px; }
+  .cs-tabs button:hover { transform: none; }
 }
-@media (max-width: 640px) { .cs-shell { padding: 22px 16px; border-radius: 10px; } .cs-panel { padding: 12px; } }
+@media (max-width: 640px) { .cs-shell { padding: 22px 14px 14px; border-radius: 16px; } .cs-panel { padding: 12px; border-radius: 14px; } }
 
 /* Datos pendientes: bien visibles para completar (buscar class="falta") */
 .falta { display: inline-block; font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: 0; line-height: 1.3; color: #8a5a00;
@@ -646,6 +647,38 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 .talk-alt { font-size: 14px; color: rgba(255, 252, 241, .75); }
 .talk-alt a { text-decoration: underline; text-underline-offset: 3px; }
 .wa { width: 24px; height: 24px; }
+
+/* ---------- Dónde trabajamos: grilla de ciudades en azul ---------- */
+.places { background: var(--blue); color: var(--cream); padding: clamp(28px, 3vw, 44px) 0 clamp(48px, 6vw, 88px); }
+.places-title { font-family: var(--wide); font-weight: 700; text-transform: uppercase; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.15; max-width: 42ch; margin-bottom: clamp(22px, 2.6vw, 36px); }
+.places-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.place { outline: none; cursor: default; }
+.place-cell { position: relative; aspect-ratio: 1; border: 1px solid rgba(255, 252, 241, .22); overflow: hidden; }
+.place:nth-child(2) .place-cell::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255, 252, 241, .22); }
+.place video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Forma que gira y se transforma (cuadrado → hexágono → R → rombo) */
+.place-spin { position: absolute; inset: 0; animation: placeSpin 14s ease-in-out infinite; animation-delay: var(--d, 0s); transition: opacity .5s var(--ease), transform .7s var(--ease); }
+.place-shape { position: absolute; inset: 0; clip-path: polygon(22% 22%, 41% 22%, 60% 22%, 78% 22%, 78% 40%, 78% 60%, 78% 78%, 64% 78%, 50% 78%, 36% 78%, 22% 78%, 22% 64%, 22% 50%, 22% 36%, 22% 29%); animation: placeShape 14s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes placeShape {
+  0%, 12% { clip-path: polygon(22% 22%, 41% 22%, 60% 22%, 78% 22%, 78% 40%, 78% 60%, 78% 78%, 64% 78%, 50% 78%, 36% 78%, 22% 78%, 22% 64%, 22% 50%, 22% 36%, 22% 29%); }
+  28%, 36% { clip-path: polygon(34% 16%, 50% 16%, 66% 16%, 84% 34%, 84% 50%, 84% 66%, 66% 84%, 58% 84%, 50% 84%, 34% 84%, 16% 66%, 16% 58%, 16% 50%, 16% 42%, 16% 34%); }
+  52%, 66% { clip-path: polygon(25% 18%, 60.75% 18%, 75% 33.36%, 70% 44.56%, 50% 61.84%, 63% 61.84%, 75% 80.72%, 57.5% 82%, 48% 64.08%, 25% 82%, 25% 65.36%, 39.5% 50%, 52% 39.12%, 50.5% 34%, 25% 34%); }
+  80%, 88% { clip-path: polygon(50% 14%, 62% 26%, 74% 38%, 86% 50%, 74% 62%, 62% 74%, 50% 86%, 41% 77%, 32% 68%, 23% 59%, 14% 50%, 23% 41%, 32% 32%, 41% 23%, 46% 18%); }
+  100% { clip-path: polygon(22% 22%, 41% 22%, 60% 22%, 78% 22%, 78% 40%, 78% 60%, 78% 78%, 64% 78%, 50% 78%, 36% 78%, 22% 78%, 22% 64%, 22% 50%, 22% 36%, 22% 29%); }
+}
+@keyframes placeSpin { 0% { transform: rotate(-6deg); } 30% { transform: rotate(10deg); } 55%, 66% { transform: rotate(0deg); } 82% { transform: rotate(45deg); } 100% { transform: rotate(-6deg); } }
+/* Al pasar el mouse: la imagen se expande a todo el recuadro */
+.place-full { position: absolute; inset: 0; opacity: 0; clip-path: inset(22%); transition: clip-path .8s var(--ease), opacity .3s; }
+.place:hover .place-full, .place:focus-visible .place-full { opacity: 1; clip-path: inset(0); }
+.place:hover .place-spin, .place:focus-visible .place-spin { opacity: 0; transform: scale(1.25); }
+.place-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; }
+.place-label h3 { font-family: var(--wide); font-weight: 700; text-transform: uppercase; font-size: clamp(16px, 1.45vw, 21px); line-height: 1.1; }
+.place-label span { font-family: var(--wide); font-weight: 600; font-size: clamp(14px, 1.2vw, 18px); color: rgba(255, 252, 241, .55); }
+.place-more { max-height: 0; overflow: hidden; opacity: 0; margin-top: 4px; font-size: 15px; line-height: 1.4; color: rgba(255, 252, 241, .82); transition: max-height .6s var(--ease), opacity .4s; }
+.place:hover .place-more, .place:focus-visible .place-more { max-height: 4em; opacity: 1; }
+@media (hover: none) { .place-more { max-height: 4em; opacity: 1; } }
+@media (max-width: 900px) { .places-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 14px; } }
+@media (prefers-reduced-motion: reduce) { .place-spin, .place-shape { animation: none; } }
 
 /* ---------- Pasarela (antes del footer) ---------- */
 .band { overflow: hidden; background: #0d0d0f; color: var(--cream); padding: clamp(14px, 1.6vw, 26px) 0; }

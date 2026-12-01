@@ -59,6 +59,10 @@
         },
         {
           "@type": "City",
+          "name": "Valencia"
+        },
+        {
+          "@type": "City",
           "name": "Ciudad de México"
         },
         {
@@ -521,21 +525,18 @@
 </section>
 
 <!-- ================= CASOS ================= -->
-<!-- Título arriba; abajo los clientes a la izquierda y el caso elegido en el panel azul (script.js cambia de panel). -->
+<!-- Columna izquierda: título arriba y clientes abajo. Derecha: el caso elegido en el panel azul (script.js cambia de panel). -->
 <section class="cases light" id="casos">
   <div class="wrap">
     <div class="cs-shell">
-      <div class="cs-head">
-        <h2 class="h2 rv">Lo que construimos junto a <em>nuestros clientes.</em></h2>
-        <p class="lead rv">Trabajos reales, con números reales. Sin promesas, sin métricas de vanidad.</p>
-      </div>
-
-      <div class="cs-body">
+      <div class="cs-side">
+        <h2 class="cs-title rv">Lo que construimos junto a nuestros clientes.</h2>
         <div class="cs-tabs" role="tablist" aria-label="Clientes">
           <button id="cs-t0" class="on" role="tab" aria-selected="true" aria-controls="cs-p0">Finteem</button>
           <button id="cs-t1" role="tab" aria-selected="false" aria-controls="cs-p1">Tourkess Travel</button>
           <button id="cs-t2" role="tab" aria-selected="false" aria-controls="cs-p2">Ebert Prop</button>
         </div>
+      </div>
 
         <div class="cs-panels">
       <article class="cs-panel on" id="cs-p0" role="tabpanel" aria-labelledby="cs-t0">
@@ -587,8 +588,51 @@
         </div>
       </article>
         </div>
-      </div>
     </div>
+  </div>
+</section>
+
+<!-- ================= DÓNDE TRABAJAMOS ================= -->
+<!-- Grilla de ciudades: cada imagen gira dentro de una forma que pasa de cuadrado a R; al pasar el mouse se expande y aparece qué hacemos ahí.
+     Videos provisorios (tomas del reel) en assets/ciudades/: reemplazar por foto o video de cada ciudad con el mismo nombre (.mp4 + .jpg).
+     Servicios por ciudad: confirmar con el equipo. -->
+<section class="places dark" id="donde">
+  <div class="wrap">
+    <h2 class="places-title rv">Trabajamos con marcas en Córdoba, Barcelona, Ciudad de México y Valencia.</h2>
+  </div>
+  <div class="places-grid wrap">
+    <article class="place" tabindex="0" style="--d:-0s">
+      <div class="place-cell" aria-hidden="true">
+        <div class="place-spin"><div class="place-shape"><video muted loop playsinline autoplay preload="metadata" poster="assets/ciudades/cordoba.jpg"><source src="assets/ciudades/cordoba.mp4" type="video/mp4"></video></div></div>
+        <div class="place-full"><video muted loop playsinline preload="none" poster="assets/ciudades/cordoba.jpg"><source src="assets/ciudades/cordoba.mp4" type="video/mp4"></video></div>
+      </div>
+      <div class="place-label"><h3>Córdoba</h3><span>(AR)</span></div>
+      <p class="place-more">Base · Branding · Web · Meta Ads · IA</p>
+    </article>
+    <article class="place" tabindex="0" style="--d:-3s">
+      <div class="place-cell" aria-hidden="true">
+        <div class="place-spin"><div class="place-shape"><video muted loop playsinline autoplay preload="metadata" poster="assets/ciudades/barcelona.jpg"><source src="assets/ciudades/barcelona.mp4" type="video/mp4"></video></div></div>
+        <div class="place-full"><video muted loop playsinline preload="none" poster="assets/ciudades/barcelona.jpg"><source src="assets/ciudades/barcelona.mp4" type="video/mp4"></video></div>
+      </div>
+      <div class="place-label"><h3>Barcelona</h3><span>(ES)</span></div>
+      <p class="place-more">Web · Redes sociales · Meta Ads</p>
+    </article>
+    <article class="place" tabindex="0" style="--d:-6s">
+      <div class="place-cell" aria-hidden="true">
+        <div class="place-spin"><div class="place-shape"><video muted loop playsinline autoplay preload="metadata" poster="assets/ciudades/cdmx.jpg"><source src="assets/ciudades/cdmx.mp4" type="video/mp4"></video></div></div>
+        <div class="place-full"><video muted loop playsinline preload="none" poster="assets/ciudades/cdmx.jpg"><source src="assets/ciudades/cdmx.mp4" type="video/mp4"></video></div>
+      </div>
+      <div class="place-label"><h3>Ciudad de México</h3><span>(MX)</span></div>
+      <p class="place-more">Branding · Contenido · Pauta</p>
+    </article>
+    <article class="place" tabindex="0" style="--d:-9s">
+      <div class="place-cell" aria-hidden="true">
+        <div class="place-spin"><div class="place-shape"><video muted loop playsinline autoplay preload="metadata" poster="assets/ciudades/valencia.jpg"><source src="assets/ciudades/valencia.mp4" type="video/mp4"></video></div></div>
+        <div class="place-full"><video muted loop playsinline preload="none" poster="assets/ciudades/valencia.jpg"><source src="assets/ciudades/valencia.mp4" type="video/mp4"></video></div>
+      </div>
+      <div class="place-label"><h3>Valencia</h3><span>(ES)</span></div>
+      <p class="place-more">Web · SEO · Automatizaciones con IA</p>
+    </article>
   </div>
 </section>
 
