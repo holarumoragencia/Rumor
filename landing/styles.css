@@ -659,7 +659,8 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 
 /* ---------- Dónde trabajamos: grilla de ciudades en azul ---------- */
 .places { background: var(--blue); color: var(--cream); padding: clamp(48px, 6vw, 88px) 0; }
-.places-title { font-family: var(--display); font-weight: 900; letter-spacing: -.02em; font-size: clamp(30px, 3.4vw, 54px); line-height: 1.04; max-width: 22ch; margin-bottom: clamp(28px, 3.4vw, 48px); }
+.places-title { max-width: 20ch; margin-bottom: clamp(32px, 4vw, 56px); }
+.places-title em { color: inherit; opacity: .85; }
 .places-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .place { outline: none; cursor: default; }
 .place-cell { position: relative; aspect-ratio: 1; border: 1px solid rgba(255, 252, 241, .22); overflow: hidden; }
