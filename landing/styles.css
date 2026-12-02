@@ -491,18 +491,21 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 .services-title.h2 { font-size: clamp(40px, 4.8vw, 78px); line-height: .95; letter-spacing: -.03em; }
 /* El CTA aparece al terminar de recorrer los servicios */
 /* Visual de servicios: forma que gira y cambia (como las ciudades); se expande al pasar por un servicio */
-.svc-media { position: relative; width: min(100%, 440px, 48vh); aspect-ratio: 1; margin-top: clamp(24px, 3vw, 40px); border: 1px solid var(--line-l); overflow: hidden; }
-.svc-media::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--line-l); transition: opacity .5s; }
-.svc-media img, .svc-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s var(--ease); }
-.svc-media .on { opacity: 1; }
-.svc-spin { position: absolute; inset: 0; animation: placeSpin 14s ease-in-out infinite; transition: opacity .5s var(--ease), transform .7s var(--ease); }
-.svc-shape { position: absolute; inset: 0; animation: placeShape 14s ease-in-out infinite; clip-path: inset(22%); }
-.svc-full { position: absolute; inset: 0; opacity: 0; clip-path: inset(22%); transition: clip-path .8s var(--ease), opacity .3s; }
-.svc-media.open .svc-full { opacity: 1; clip-path: inset(0); }
-.svc-media.open .svc-spin { opacity: 0; transform: scale(1.25); }
-.svc-media.open::before { opacity: 0; }
+.svc-media { position: relative; width: min(100%, 60vh); aspect-ratio: 1; margin-top: clamp(24px, 3vw, 40px); overflow: hidden; background: var(--black); border-radius: var(--r-s); }
+.svc-full > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .6s var(--ease), transform 3.2s linear, filter .8s var(--ease); }
+.svc-full > .on { opacity: 1; transform: scale(1); }
+/* Al pasar por un servicio: la forma de Rumor tapa el centro de la pieza */
+.svc-cover { position: absolute; inset: 0; pointer-events: none; opacity: 0; transform: scale(.35) rotate(-40deg); transition: opacity .45s var(--ease), transform .8s var(--ease); }
+.svc-cover-spin { position: absolute; inset: 0; animation: placeSpin 14s ease-in-out infinite; }
+.svc-cover-shape { position: absolute; inset: -6%; background: var(--blue); animation: placeShape 14s ease-in-out infinite; clip-path: polygon(22% 22%, 41% 22%, 60% 22%, 78% 22%, 78% 40%, 78% 60%, 78% 78%, 64% 78%, 50% 78%, 36% 78%, 22% 78%, 22% 64%, 22% 50%, 22% 36%, 22% 29%); }
+.svc-media.open .svc-cover { opacity: 1; transform: none; }
+.svc-media.open .svc-full > .on { filter: blur(3px) saturate(.8); }
+.svc-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 252, 241, .18); transition: opacity .3s; }
+.svc-bar i { display: block; height: 100%; width: 0; background: var(--cream); }
+.svc-bar i.run { width: 100%; transition: width var(--t, 2.6s) linear; }
+.svc-media.open .svc-bar { opacity: 0; }
 .services-head .services-cta { margin-top: 28px; }
-@media (prefers-reduced-motion: reduce) { .svc-spin, .svc-shape { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .svc-cover-spin, .svc-cover-shape { animation: none; } .svc-full > * { transform: none; } }
 .btn-glass { position: relative; color: var(--black); font-weight: 700; --lg-tint: rgba(255, 255, 255, .28); --lg-blur: 4px;
   box-shadow: 0 12px 34px rgba(30, 60, 120, .2); }
 .btn-glass:hover { --lg-tint: rgba(255, 255, 255, .42); }
@@ -526,7 +529,7 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 .acc-body > div { overflow: hidden; }
 .acc-item.open .acc-body { grid-template-rows: 1fr; }
 .acc-body p { padding: 0 60px 28px 66px; color: var(--muted-l); max-width: 62ch; }
-@media (max-width: 960px) { .services-grid { grid-template-columns: 1fr; gap: 32px; } .services-head { display: contents; } .services-cta { order: 3; justify-self: start; margin-top: 8px !important; } .svc-media { width: min(100%, 320px); justify-self: center; margin-top: 0; } .acc-body p { padding: 0 16px 24px 66px; } .services { padding: 96px 0; } }
+@media (max-width: 960px) { .services-grid { grid-template-columns: 1fr; gap: 32px; } .services-head { display: contents; } .services-cta { order: 3; justify-self: start; margin-top: 8px !important; } .svc-media { width: 100%; justify-self: stretch; margin-top: 0; } .acc-body p { padding: 0 16px 24px 66px; } .services { padding: 96px 0; } }
 
 /* ---------- Casos ---------- */
 .cases { padding: 90px 0; }

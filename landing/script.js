@@ -422,29 +422,40 @@ onScroll();
 })();
 
 /* ================= Visual de servicios =================
-   Sin mouse: pasa una pieza por vez dentro de la forma. Al pasar por un servicio: se expande y muestra la suya. */
+   Sin mouse: las piezas pasan solas, siempre visibles. Al pasar por un servicio: su pieza, tapada en parte por la forma. */
 (function svcMedia() {
   const box = $('.svc-media');
   if (!box) return;
-  const shapes = $$('.svc-shape img', box), fulls = $$('.svc-full > *', box), items = $$('#acc .acc-item');
-  let cur = 0, timer = 0;
+  const fulls = $$('.svc-full > *', box), items = $$('#acc .acc-item'), bar = $('.svc-bar i', box);
+  const STEP = 2600;
+  let cur = 0, timer = 0, visible = false;
   const show = i => {
-    cur = (i + shapes.length) % shapes.length;
-    shapes.forEach((el, k) => el.classList.toggle('on', k === cur));
+    cur = (i + fulls.length) % fulls.length;
     fulls.forEach((el, k) => {
       el.classList.toggle('on', k === cur);
-      if (el.tagName === 'VIDEO') { if (k === cur && box.classList.contains('open')) { el.preload = 'auto'; el.play().catch(() => {}); } else el.pause(); }
+      if (el.tagName === 'VIDEO') { if (k === cur && visible) { el.preload = 'auto'; el.play().catch(() => {}); } else el.pause(); }
     });
   };
-  const cycle = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show(cur + 1), 2800); };
-  const open = i => { clearInterval(timer); box.classList.add('open'); show(i); };
-  const close = () => { box.classList.remove('open'); show(cur); cycle(); };
+  const runBar = () => {
+    if (!bar) return;
+    bar.classList.remove('run'); void bar.offsetWidth;
+    bar.style.setProperty('--t', STEP + 'ms'); bar.classList.add('run');
+  };
+  const stop = () => { clearInterval(timer); timer = 0; if (bar) bar.classList.remove('run'); };
+  const cycle = () => {
+    stop();
+    if (reduce || !visible || box.classList.contains('open')) return;
+    runBar();
+    timer = setInterval(() => { show(cur + 1); runBar(); }, STEP);
+  };
+  const open = i => { stop(); box.classList.add('open'); show(i); };
+  const close = () => { box.classList.remove('open'); show(cur + 1); cycle(); };
   items.forEach((it, i) => {
     it.addEventListener('mouseenter', () => open(i));
     it.querySelector('button').addEventListener('focus', () => open(i));
   });
   $('#acc').addEventListener('mouseleave', close);
-  cycle();
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; show(cur); if (visible) cycle(); else stop(); }).observe(box);
 })();
 
 /* ================= Acordeón de servicios ================= */
