@@ -299,7 +299,13 @@
   <div class="wrap services-grid">
     <div class="services-head">
       <h2 class="h2 services-title rv">Servicios<em>.</em></h2>
-      <!-- El CTA aparece recién cuando terminás de recorrer los servicios (script.js) -->
+      <!-- Visual de servicios: mismo recurso que las ciudades. Sin mouse va pasando piezas dentro de la forma (cuadrado → R…);
+           al pasar por un servicio se expande y muestra la pieza de ese servicio (script.js).
+           Piezas en assets/servicios/ (marca, web, social, paid, ia, inbound): .jpg cuadrado y .mp4 opcional. Provisorias: tomas del reel y capturas de Ebert Prop. -->
+      <div class="svc-media" aria-hidden="true">
+        <div class="svc-spin"><div class="svc-shape"><img src="assets/servicios/marca.jpg" alt="" loading="lazy" class="on"><img src="assets/servicios/web.jpg" alt="" loading="lazy"><img src="assets/servicios/social.jpg" alt="" loading="lazy"><img src="assets/servicios/paid.jpg" alt="" loading="lazy"><img src="assets/servicios/ia.jpg" alt="" loading="lazy"><img src="assets/servicios/inbound.jpg" alt="" loading="lazy"></div></div>
+        <div class="svc-full"><video class="on" muted loop playsinline preload="none" poster="assets/servicios/marca.jpg"><source src="assets/servicios/marca.mp4" type="video/mp4"></video><img src="assets/servicios/web.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" poster="assets/servicios/social.jpg"><source src="assets/servicios/social.mp4" type="video/mp4"></video><video muted loop playsinline preload="none" poster="assets/servicios/paid.jpg"><source src="assets/servicios/paid.mp4" type="video/mp4"></video><video muted loop playsinline preload="none" poster="assets/servicios/ia.jpg"><source src="assets/servicios/ia.mp4" type="video/mp4"></video><img src="assets/servicios/inbound.jpg" alt="" loading="lazy"></div>
+      </div>
       <a href="#contacto" class="btn btn-blue services-cta">Agendá un diagnóstico gratuito <span class="arr">→</span></a>
     </div>
     <div class="acc" id="acc">
