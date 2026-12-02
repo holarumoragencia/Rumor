@@ -234,6 +234,7 @@ const glassRow = $('.glass-row'), glass = $$('.glass');
 const heroFade = $$('.hero-inner, .chips');
 const acc = $('#acc'), servicesCta = $('.services-cta');
 const reelFrame = $('#reelFrame');
+const packs = $$('.pack');
 
 function onScroll() {
   const vh = innerHeight;
@@ -257,6 +258,15 @@ function onScroll() {
   const k = ease(clamp01((vh - rr.top) / (vh * .9)));
   reelFrame.style.width = (innerWidth < 760 ? 92 : 82) + k * (innerWidth < 760 ? 8 : 18) + '%';
   reelFrame.style.borderRadius = 18 - k * 18 + 'px';
+
+  // Packs: la card de atrás se achica cuando la siguiente se apila encima
+  packs.forEach((pk, i) => {
+    const nx = packs[i + 1];
+    const cs = getComputedStyle(pk);
+    if (!nx || cs.position !== 'sticky') { pk.style.transform = ''; return; }
+    const d = clamp01(1 - (nx.getBoundingClientRect().top - parseFloat(cs.top)) / vh);
+    pk.style.transform = `scale(${1 - d * .06})`;
+  });
 
 }
 addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
