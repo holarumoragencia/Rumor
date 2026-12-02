@@ -232,6 +232,7 @@ requestAnimationFrame(() => $$('.hero .rv').forEach((el, i) => setTimeout(() => 
 const nav = $('#nav');
 const glassRow = $('.glass-row'), glass = $$('.glass');
 const heroFade = $$('.hero-inner, .chips');
+
 const reelFrame = $('#reelFrame');
 const packs = $$('.pack');
 
@@ -419,47 +420,6 @@ onScroll();
     });
   });
   go(0);
-})();
-
-/* ================= Visual de servicios =================
-   Sin mouse: las piezas pasan solas, siempre visibles. Al pasar por un servicio: el crema se cierra y la pieza queda dentro de la forma. */
-(function svcMedia() {
-  const box = $('.svc-media');
-  if (!box) return;
-  const fulls = $$('.svc-full > *', box), items = $$('#acc .acc-item'), bar = $('.svc-bar i', box);
-  const STEP = 2600;
-  let cur = 0, timer = 0, visible = false;
-  const show = i => {
-    cur = (i + fulls.length) % fulls.length;
-    fulls.forEach((el, k) => {
-      el.classList.toggle('on', k === cur);
-      if (el.tagName === 'VIDEO') { if (k === cur && visible) { el.preload = 'auto'; el.play().catch(() => {}); } else el.pause(); }
-    });
-  };
-  const runBar = () => {
-    if (!bar) return;
-    bar.classList.remove('run'); void bar.offsetWidth;
-    bar.style.setProperty('--t', STEP + 'ms'); bar.classList.add('run');
-  };
-  const stop = () => { clearInterval(timer); timer = 0; if (bar) bar.classList.remove('run'); };
-  const cycle = () => {
-    stop();
-    if (reduce || !visible || box.classList.contains('open')) return;
-    runBar();
-    timer = setInterval(() => { show(cur + 1); runBar(); }, STEP);
-  };
-  const open = i => { stop(); clearTimeout(box._t); box.classList.remove('opening'); box.classList.add('open'); show(i); };
-  const close = () => {
-    if (!box.classList.contains('open')) return;
-    box.classList.remove('open'); box.classList.add('opening');
-    clearTimeout(box._t); box._t = setTimeout(() => { box.classList.remove('opening'); show(cur + 1); cycle(); }, 600);
-  };
-  items.forEach((it, i) => {
-    it.addEventListener('mouseenter', () => open(i));
-    it.querySelector('button').addEventListener('focus', () => open(i));
-  });
-  $('#acc').addEventListener('mouseleave', close);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; show(cur); if (visible) cycle(); else stop(); }).observe(box);
 })();
 
 /* ================= Acordeón de servicios ================= */
