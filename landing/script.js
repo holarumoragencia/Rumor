@@ -422,7 +422,7 @@ onScroll();
 })();
 
 /* ================= Visual de servicios =================
-   Sin mouse: las piezas pasan solas, siempre visibles. Al pasar por un servicio: su pieza, tapada en parte por la forma. */
+   Sin mouse: las piezas pasan solas, siempre visibles. Al pasar por un servicio: el crema se cierra y la pieza queda dentro de la forma. */
 (function svcMedia() {
   const box = $('.svc-media');
   if (!box) return;
@@ -448,8 +448,12 @@ onScroll();
     runBar();
     timer = setInterval(() => { show(cur + 1); runBar(); }, STEP);
   };
-  const open = i => { stop(); box.classList.add('open'); show(i); };
-  const close = () => { box.classList.remove('open'); show(cur + 1); cycle(); };
+  const open = i => { stop(); clearTimeout(box._t); box.classList.remove('opening'); box.classList.add('open'); show(i); };
+  const close = () => {
+    if (!box.classList.contains('open')) return;
+    box.classList.remove('open'); box.classList.add('opening');
+    clearTimeout(box._t); box._t = setTimeout(() => { box.classList.remove('opening'); show(cur + 1); cycle(); }, 600);
+  };
   items.forEach((it, i) => {
     it.addEventListener('mouseenter', () => open(i));
     it.querySelector('button').addEventListener('focus', () => open(i));
