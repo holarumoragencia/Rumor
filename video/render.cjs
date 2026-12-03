@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Renderiza video/index.html cuadro a cuadro y arma un MP4 vertical 1080x1920.
-// Uso: node video/render.cjs [--fps 30] [--out video/out/rumor-servicios.mp4] [--still 7]
+// Uso: node video/render.cjs [--theme oscura|clara|azul] [--fps 30] [--out archivo.mp4] [--still 7]
 const path = require('path');
 const fs = require('fs');
 const { spawnSync } = require('child_process');
@@ -12,8 +12,9 @@ catch { ({ chromium } = require('/opt/node22/lib/node_modules/playwright')); }
 const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, arr) =>
   a.startsWith('--') ? [...acc, [a.slice(2), arr[i + 1]]] : acc, []));
 const FPS = Number(args.fps || 30);
-const OUT = path.resolve(args.out || path.join(__dirname, 'out', 'rumor-servicios.mp4'));
-const FRAMES_DIR = path.join(__dirname, 'out', 'frames');
+const THEME = args.theme || 'oscura';   // oscura | clara | azul
+const OUT = path.resolve(args.out || path.join(__dirname, 'out', `rumor-servicios-${THEME}.mp4`));
+const FRAMES_DIR = path.join(__dirname, 'out', `frames-${args.theme || 'oscura'}`);
 
 (async () => {
   const browser = await chromium.launch({
@@ -21,7 +22,7 @@ const FRAMES_DIR = path.join(__dirname, 'out', 'frames');
   });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => { console.error('page error:', e); process.exit(1); });
-  await page.goto('file://' + path.join(__dirname, 'index.html') + '?capture');
+  await page.goto('file://' + path.join(__dirname, 'index.html') + `?capture&theme=${THEME}`);
   await page.evaluate(() => document.fonts.ready);
   const stage = await page.$('#stage');
 

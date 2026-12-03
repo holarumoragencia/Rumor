@@ -10,11 +10,21 @@ Guion (15 s):
 - 5.8–9.6 s: botón "Hablemos" debajo de los servicios.
 - 10–15 s: cierre con el isotipo R, "No vendemos servicios sueltos. Vendemos un sistema." y logo.
 
+## Versiones
+
+| Versión | Fondo | Textos | Archivo |
+|---|---|---|---|
+| Oscura (original) | niebla gris arriba, humo negro, azul abajo | crema | `out/rumor-servicios-oscura.mp4` |
+| Clara | crema dominante con niebla azul que sube desde abajo | azul (+ negro en textos chicos) | `out/rumor-servicios-clara.mp4` |
+| Azul | campo azul con humo negro y destellos crema | crema | `out/rumor-servicios-azul.mp4` |
+
+Los fondos clara y azul son los mismos que usa la landing (hero y contacto).
+
 ## Uso
 
-- **Vista previa:** abrir `video/index.html` en Chrome (corre en loop).
-- **Exportar MP4:** `node video/render.cjs` → `video/out/rumor-servicios.mp4` (requiere Playwright + ffmpeg).
-- **Un cuadro suelto:** `node video/render.cjs --still 7` → PNG del segundo 7.
+- **Vista previa:** abrir `video/index.html` en Chrome (corre en loop). Para otra versión: `index.html?theme=clara` o `?theme=azul`.
+- **Exportar MP4:** `node video/render.cjs --theme oscura|clara|azul` → `video/out/rumor-servicios-<versión>.mp4` (requiere Playwright + ffmpeg).
+- **Un cuadro suelto:** `node video/render.cjs --theme clara --still 7` → PNG del segundo 7.
 
 ## Editar
 
