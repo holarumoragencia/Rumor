@@ -421,32 +421,6 @@ onScroll();
   go(0);
 })();
 
-/* ================= Visual de servicios =================
-   Sin mouse: pasa una pieza por vez dentro de la forma. Al pasar por un servicio: se expande y muestra la suya. */
-(function svcMedia() {
-  const box = $('.svc-media');
-  if (!box) return;
-  const shapes = $$('.svc-shape img', box), fulls = $$('.svc-full > *', box), items = $$('#acc .acc-item');
-  let cur = 0, timer = 0;
-  const show = i => {
-    cur = (i + shapes.length) % shapes.length;
-    shapes.forEach((el, k) => el.classList.toggle('on', k === cur));
-    fulls.forEach((el, k) => {
-      el.classList.toggle('on', k === cur);
-      if (el.tagName === 'VIDEO') { if (k === cur && box.classList.contains('open')) { el.preload = 'auto'; el.play().catch(() => {}); } else el.pause(); }
-    });
-  };
-  const cycle = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => show(cur + 1), 2800); };
-  const open = i => { clearInterval(timer); box.classList.add('open'); show(i); };
-  const close = () => { box.classList.remove('open'); show(cur); cycle(); };
-  items.forEach((it, i) => {
-    it.addEventListener('mouseenter', () => open(i));
-    it.querySelector('button').addEventListener('focus', () => open(i));
-  });
-  $('#acc').addEventListener('mouseleave', close);
-  cycle();
-})();
-
 /* ================= Trabajos =================
    Los videos de la grilla corren solo mientras están en pantalla. */
 (function work() {
