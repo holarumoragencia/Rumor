@@ -196,7 +196,7 @@
   <nav class="nav-links" aria-label="Secciones">
     <a href="#nosotros">Nosotros</a>
     <a href="#servicios">Servicios</a>
-    <a href="#como">Cómo trabajamos</a>
+    <a href="#trabajos">Trabajos</a>
     <a href="#packs">Packs</a>
     <a href="#casos">Casos</a>
   </nav>
@@ -239,7 +239,7 @@
     </h2>
     <div class="hero-cta rv">
       <a href="#contacto" class="btn btn-blue">Agendar una reunión <span class="arr">→</span></a>
-      <a href="#como" class="btn btn-ghost">Cómo trabajamos</a>
+      <a href="#trabajos" class="btn btn-ghost">Ver trabajos</a>
     </div>
   </div>
 
@@ -319,29 +319,45 @@
   </div>
 </section>
 
-<!-- ================= CÓMO TRABAJAMOS ================= -->
-<!-- Sección fija: las palabras llegan dispersas y se ordenan con el scroll. Fotos: assets/nosotros.webp y assets/servicios.webp -->
-<section class="words" id="como">
-  <h2 class="sr-only">Cómo trabajamos: diagnóstico, estrategia y datos para branding, web, pauta y automatizaciones con IA</h2>
-  <div class="words-sticky">
-    <div class="words-photo ph-a" aria-hidden="true"></div>
-    <div class="words-photo ph-b" aria-hidden="true"></div>
-    <div class="words-veil" aria-hidden="true"></div>
-
-
-    <p class="words-set set-a">
-      <span class="w" data-x="-16">Diagnóstico</span>
-      <span class="w dot" data-x="14">Estrategia</span>
-      <span class="w" data-x="-10">Datos</span>
-    </p>
-    <p class="words-set set-b">
-      <span class="w" data-x="16">Branding</span>
-      <span class="w" data-x="-14">Web</span>
-      <span class="w dot" data-x="12">Pauta</span>
-      <span class="w" data-x="-16">Automatizaciones</span>
-      <span class="w" data-x="14">con IA</span>
-    </p>
-
+<!-- ================= TRABAJOS ================= -->
+<!-- Grilla de trabajos por servicio. Piezas en assets/servicios/ (provisorias: tomas del reel y capturas de Ebert Prop).
+     Para cambiar una pieza: reemplazar el .jpg/.mp4 con el mismo nombre. --tone: tono de azul que aparece al pasar el mouse. -->
+<section class="work dark grain" id="trabajos">
+  <div class="wrap work-head">
+    <h2 class="work-title rv">Trabajos<em>.</em></h2>
+    <a class="work-link" href="https://www.instagram.com/rumoragencia" target="_blank" rel="noopener">Ver más en Instagram</a>
+  </div>
+  <div class="wrap work-grid">
+    <article class="wk wk-m wk-a" tabindex="0" style="--tone:#0022a8">
+      <div class="wk-media" aria-hidden="true"><div class="wk-spin"><div class="wk-clip"><div class="wk-shape"><video muted loop playsinline preload="none" poster="assets/servicios/marca.jpg"><source src="assets/servicios/marca.mp4" type="video/mp4"></video></div></div></div></div>
+      <h3 class="wk-title">Estrategia de marca</h3><span class="wk-tag">(01)</span>
+      <p class="wk-desc">Mensaje y posicionamiento pensados para vender</p>
+    </article>
+    <article class="wk wk-s wk-a" tabindex="0" style="--tone:#6f8fff">
+      <div class="wk-media" aria-hidden="true"><div class="wk-spin"><div class="wk-clip"><div class="wk-shape"><video muted loop playsinline preload="none" poster="assets/servicios/social.jpg"><source src="assets/servicios/social.mp4" type="video/mp4"></video></div></div></div></div>
+      <h3 class="wk-title">Social Media</h3><span class="wk-tag">(02)</span>
+      <p class="wk-desc">Contenido con un objetivo comercial detrás</p>
+    </article>
+    <article class="wk wk-l wk-a" tabindex="0" style="--tone:#003afe">
+      <div class="wk-media" aria-hidden="true"><div class="wk-spin"><div class="wk-clip"><div class="wk-shape"><video muted loop playsinline preload="none" poster="assets/servicios/paid-l.jpg"><source src="assets/servicios/paid-l.mp4" type="video/mp4"></video></div></div></div></div>
+      <h3 class="wk-title">Paid Media</h3><span class="wk-tag">(03)</span>
+      <p class="wk-desc">Campañas en Meta Ads y Google Ads</p>
+    </article>
+    <article class="wk wk-s wk-b" tabindex="0" style="--tone:#0057ff">
+      <div class="wk-media" aria-hidden="true"><div class="wk-spin"><div class="wk-clip"><div class="wk-shape"><img src="assets/servicios/web.jpg" alt="" loading="lazy"></div></div></div></div>
+      <h3 class="wk-title">Diseño y desarrollo web</h3><span class="wk-tag">(04)</span>
+      <p class="wk-desc">Sitios hechos para convertir</p>
+    </article>
+    <article class="wk wk-l wk-b" tabindex="0" style="--tone:#0a1a5c">
+      <div class="wk-media" aria-hidden="true"><div class="wk-spin"><div class="wk-clip"><div class="wk-shape"><video muted loop playsinline preload="none" poster="assets/servicios/ia-l.jpg"><source src="assets/servicios/ia-l.mp4" type="video/mp4"></video></div></div></div></div>
+      <h3 class="wk-title">Automatizaciones con IA</h3><span class="wk-tag">(05)</span>
+      <p class="wk-desc">Procesos manuales, resueltos con IA</p>
+    </article>
+    <article class="wk wk-m wk-b" tabindex="0" style="--tone:#2f6bff">
+      <div class="wk-media" aria-hidden="true"><div class="wk-spin"><div class="wk-clip"><div class="wk-shape"><img src="assets/servicios/inbound.jpg" alt="" loading="lazy"></div></div></div></div>
+      <h3 class="wk-title">Inbound marketing</h3><span class="wk-tag">(06)</span>
+      <p class="wk-desc">Landings, SEO y GEO que atraen clientes</p>
+    </article>
   </div>
 </section>
 

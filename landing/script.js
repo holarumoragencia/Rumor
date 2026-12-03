@@ -447,6 +447,18 @@ onScroll();
   cycle();
 })();
 
+/* ================= Trabajos =================
+   Los videos de la grilla corren solo mientras están en pantalla. */
+(function work() {
+  const vids = $$('.wk video');
+  if (!vids.length) return;
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { v.preload = 'auto'; if (!reduce) v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: '200px 0px' });
+  vids.forEach(v => vio.observe(v));
+})();
+
 /* ================= Acordeón de servicios ================= */
 $$('#acc .acc-item').forEach(item => item.querySelector('button').addEventListener('click', () => {
   const open = item.classList.contains('open');
