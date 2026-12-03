@@ -38,19 +38,14 @@
 
   /* --- Servicios --- */
   #services { left: 0; right: 0; top: 760px; text-align: center; }
-  .svc { display: block; font-size: 92px; line-height: 1.12; letter-spacing: -.015em; white-space: nowrap; }
-  .svc sup { font-size: 30px; font-style: normal; font-weight: 400; vertical-align: 52px; margin-right: 10px; letter-spacing: 0; opacity: .85; }
+  .svc { display: block; font-size: 64px; line-height: 1.2; letter-spacing: -.015em; white-space: nowrap; }
   .svc.it { font-style: italic; font-weight: 400; }
   .svc.bd { font-weight: 700; letter-spacing: -.035em; }
 
   /* --- Pie --- */
-  .foot { top: 1610px; font-size: 46px; letter-spacing: -.01em; }
-  .foot sup { font-size: 24px; vertical-align: 22px; }
-  #footL { left: 90px; }
-  #footR { right: 90px; text-align: right; }
   #pill {
-    left: 50%; top: 1700px; transform: translateX(-50%);
-    background: var(--cream); color: var(--blue); border-radius: 40px;
+    left: 50%; top: 1330px; transform: translateX(-50%);
+    background: var(--cream); color: var(--blue); border-radius: 12px;
     font-size: 48px; font-weight: 700; padding: 22px 54px; letter-spacing: -.02em;
     box-shadow: 0 10px 40px rgba(0,58,254,.35);
   }
@@ -58,10 +53,10 @@
   /* --- Cierre --- */
   #endIso { left: 50%; top: 610px; width: 300px; margin-left: -150px; }
   #endIso img { width: 100%; display: block; filter: drop-shadow(0 0 30px rgba(255,252,241,.45)); }
-  #endLine { left: 0; right: 0; top: 1060px; text-align: center; font-size: 76px; line-height: 1.1; letter-spacing: -.02em; }
+  #endLine { left: 140px; right: 140px; top: 1060px; text-align: center; font-size: 54px; line-height: 1.1; letter-spacing: -.02em; }
   #endLine i { font-weight: 400; }
   #endLine b { display: block; font-weight: 700; }
-  #endSub { left: 0; right: 0; top: 1300px; text-align: center; font-size: 34px; opacity: .9; }
+  #endSub { left: 0; right: 0; top: 1220px; text-align: center; font-size: 30px; opacity: .9; }
   #endLogo { left: 50%; top: 1600px; width: 360px; margin-left: -180px; }
   #endLogo img { width: 100%; display: block; }
 
@@ -79,15 +74,14 @@
   <div id="tagR" class="layer tag glow">an agency</div>
 
   <div id="services" class="layer glow">
-    <span class="svc it"><sup>01</sup>Paid Media</span>
-    <span class="svc bd"><sup>02</sup>Web</span>
-    <span class="svc it"><sup>03</sup>Diseño &amp; Social Media</span>
-    <span class="svc bd"><sup>04</sup>Consultoría de negocio</span>
-    <span class="svc it"><sup>05</sup>Estrategia de marca</span>
+    <span class="svc it">Estrategia de marca</span>
+    <span class="svc bd">Diseño y desarrollo web</span>
+    <span class="svc it">Social Media</span>
+    <span class="svc bd">Paid Media</span>
+    <span class="svc it">Automatizaciones con IA</span>
+    <span class="svc bd">Inbound marketing</span>
   </div>
 
-  <div id="footL" class="layer foot glow">From noise</div>
-  <div id="footR" class="layer foot glow">to structure</div>
   <div id="pill" class="layer">Hablemos</div>
 
   <div id="endIso" class="layer"><img src="assets/isotipo-blanco.svg" alt="R"></div>
@@ -225,15 +219,13 @@ function render(t){
   apply($('tagR'), env(t, 1.55, .9, OUT - .1, .7), {dy: 16});
 
   svcs.forEach((el, i) => {
-    const k = env(t, 2.1 + i*.55, 1.1, OUT - .4 + i*.08, .8);
+    const k = env(t, 2.0 + i*.5, 1.1, OUT - .4 + i*.08, .8);
     apply(el, k, {dy: 50, blur: 22});
     // respiración sutil de tracking mientras está en pantalla
     el.style.letterSpacing = (el.classList.contains('bd') ? -.035 : -.015) + (1-k)*.08 + 'em';
   });
 
-  apply($('footL'), env(t, 5.2, .9, OUT, .7), {dy: 20});
-  apply($('footR'), env(t, 5.35, .9, OUT, .7), {dy: 20});
-  apply($('pill'), env(t, 5.9, .9, OUT, .7), {dy: 24, base: 'translateX(-50%)'});
+  apply($('pill'), env(t, 5.8, .9, OUT, .7), {dy: 24, base: 'translateX(-50%)'});
 
   // Cierre
   const iso = env(t, 10.3, 1.2);

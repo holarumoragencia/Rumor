@@ -6,8 +6,8 @@ grano y texto con entrada por desenfoque. Inspirado en la estética de flyers de
 
 Guion (15 s):
 - 0–2 s: aparece el fondo, se dibuja la cinta, entra el logo `rumor agencia` + "Not just / an agency".
-- 2–5 s: entran los servicios: Paid Media · Web · Diseño & Social Media · Consultoría de negocio · Estrategia de marca.
-- 5–9.6 s: "From noise / to structure" + botón "Hablemos".
+- 2–5.5 s: entran los servicios de la web: Estrategia de marca · Diseño y desarrollo web · Social Media · Paid Media · Automatizaciones con IA · Inbound marketing.
+- 5.8–9.6 s: botón "Hablemos" debajo de los servicios.
 - 10–15 s: cierre con el isotipo R, "No vendemos servicios sueltos. Vendemos un sistema." y logo.
 
 ## Uso
@@ -19,7 +19,7 @@ Guion (15 s):
 ## Editar
 
 Todo está en `video/index.html`:
-- Textos: bloque HTML `#services`, `.tag`, `.foot`, `#endLine`.
+- Textos: bloque HTML `#services`, `.tag`, `#pill`, `#endLine`.
 - Tiempos: función `render(t)` (cada `env(t, entrada, duración, salida)`); duración total en `DURATION`.
 - Colores del difuminado: shader `FS` (`mist`, `black`, `blue`, `blue2`, `deep`).
 
