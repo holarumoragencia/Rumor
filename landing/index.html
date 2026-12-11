@@ -55,7 +55,19 @@
         },
         {
           "@type": "City",
+          "name": "Buenos Aires"
+        },
+        {
+          "@type": "City",
+          "name": "Mendoza"
+        },
+        {
+          "@type": "City",
           "name": "Barcelona"
+        },
+        {
+          "@type": "City",
+          "name": "Madrid"
         },
         {
           "@type": "City",
@@ -64,6 +76,10 @@
         {
           "@type": "City",
           "name": "Ciudad de México"
+        },
+        {
+          "@type": "City",
+          "name": "Miami"
         },
         {
           "@type": "Country",
@@ -76,6 +92,10 @@
         {
           "@type": "Country",
           "name": "México"
+        },
+        {
+          "@type": "Country",
+          "name": "Estados Unidos"
         }
       ],
       "sameAs": [
@@ -529,45 +549,45 @@
 
 <!-- ================= DÓNDE TRABAJAMOS ================= -->
 <!-- Grilla de ciudades: cada imagen gira dentro de una forma que pasa de cuadrado a R; al pasar el mouse se expande y aparece qué hacemos ahí.
-     Fotos en assets/ciudades/ (cuadradas, 720 px, .webp).
-     Servicios por ciudad: confirmar con el equipo. -->
+     Un cuadro por país; si tiene varias ciudades, sus fotos se van alternando (script.js). Al pasar el mouse aparecen las ciudades.
+     Fotos en assets/ciudades/ (cuadradas, 720 px, .webp). -->
 <section class="places dark grain" id="donde">
   <div class="wrap">
         <h2 class="h2 places-title rv">Trabajamos con marcas<br>de los dos lados <em>del océano.</em></h2>
-    <p class="sr-only">Rumor trabaja con marcas en Córdoba, Barcelona, Ciudad de México y Valencia.</p>
+    <p class="sr-only">Rumor trabaja con marcas de Argentina (Córdoba, Buenos Aires y Mendoza), España (Barcelona, Madrid y Valencia), México (Ciudad de México) y Estados Unidos (Miami).</p>
   </div>
   <div class="places-grid wrap">
     <article class="place" tabindex="0" style="--d:-0s">
       <div class="place-cell" aria-hidden="true">
-        <div class="place-spin"><div class="place-shape"><img src="assets/ciudades/cordoba.webp" alt="" loading="lazy"></div></div>
-        <div class="place-full"><img src="assets/ciudades/cordoba.webp" alt="" loading="lazy"></div>
+        <div class="place-spin"><div class="place-shape"><img src="assets/ciudades/cordoba.webp" alt="" class="on" loading="lazy"><img src="assets/ciudades/buenos-aires.webp" alt="" loading="lazy"><img src="assets/ciudades/mendoza.webp" alt="" loading="lazy"></div></div>
+        <div class="place-full"><img src="assets/ciudades/cordoba.webp" alt="" class="on" loading="lazy"><img src="assets/ciudades/buenos-aires.webp" alt="" loading="lazy"><img src="assets/ciudades/mendoza.webp" alt="" loading="lazy"></div>
       </div>
-      <div class="place-label"><h3>Córdoba</h3><span>(AR)</span></div>
-      <p class="place-more">Base · Branding · Web · Meta Ads · IA</p>
+      <div class="place-label"><h3>Argentina</h3><span>(AR)</span></div>
+      <p class="place-more">Córdoba · Buenos Aires · Mendoza</p>
     </article>
     <article class="place" tabindex="0" style="--d:-3s">
       <div class="place-cell" aria-hidden="true">
-        <div class="place-spin"><div class="place-shape"><img src="assets/ciudades/barcelona.webp" alt="" loading="lazy"></div></div>
-        <div class="place-full"><img src="assets/ciudades/barcelona.webp" alt="" loading="lazy"></div>
+        <div class="place-spin"><div class="place-shape"><img src="assets/ciudades/barcelona.webp" alt="" class="on" loading="lazy"><img src="assets/ciudades/madrid.webp" alt="" loading="lazy"><img src="assets/ciudades/valencia.webp" alt="" loading="lazy"></div></div>
+        <div class="place-full"><img src="assets/ciudades/barcelona.webp" alt="" class="on" loading="lazy"><img src="assets/ciudades/madrid.webp" alt="" loading="lazy"><img src="assets/ciudades/valencia.webp" alt="" loading="lazy"></div>
       </div>
-      <div class="place-label"><h3>Barcelona</h3><span>(ES)</span></div>
-      <p class="place-more">Web · Redes sociales · Meta Ads</p>
+      <div class="place-label"><h3>España</h3><span>(ES)</span></div>
+      <p class="place-more">Barcelona · Madrid · Valencia</p>
     </article>
     <article class="place" tabindex="0" style="--d:-6s">
       <div class="place-cell" aria-hidden="true">
-        <div class="place-spin"><div class="place-shape"><img src="assets/ciudades/cdmx.webp" alt="" loading="lazy"></div></div>
-        <div class="place-full"><img src="assets/ciudades/cdmx.webp" alt="" loading="lazy"></div>
+        <div class="place-spin"><div class="place-shape"><img src="assets/ciudades/cdmx.webp" alt="" class="on" loading="lazy"></div></div>
+        <div class="place-full"><img src="assets/ciudades/cdmx.webp" alt="" class="on" loading="lazy"></div>
       </div>
-      <div class="place-label"><h3>Ciudad de México</h3><span>(MX)</span></div>
-      <p class="place-more">Branding · Contenido · Pauta</p>
+      <div class="place-label"><h3>México</h3><span>(MX)</span></div>
+      <p class="place-more">Ciudad de México</p>
     </article>
     <article class="place" tabindex="0" style="--d:-9s">
       <div class="place-cell" aria-hidden="true">
-        <div class="place-spin"><div class="place-shape"><img src="assets/ciudades/valencia.webp" alt="" loading="lazy"></div></div>
-        <div class="place-full"><img src="assets/ciudades/valencia.webp" alt="" loading="lazy"></div>
+        <div class="place-spin"><div class="place-shape"><img src="assets/ciudades/miami.webp" alt="" class="on" loading="lazy"></div></div>
+        <div class="place-full"><img src="assets/ciudades/miami.webp" alt="" class="on" loading="lazy"></div>
       </div>
-      <div class="place-label"><h3>Valencia</h3><span>(ES)</span></div>
-      <p class="place-more">Web · SEO · Automatizaciones con IA</p>
+      <div class="place-label"><h3>Estados Unidos</h3><span>(US)</span></div>
+      <p class="place-more">Miami</p>
     </article>
   </div>
 </section>

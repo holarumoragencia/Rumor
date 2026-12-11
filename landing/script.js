@@ -433,6 +433,19 @@ onScroll();
   vids.forEach(v => vio.observe(v));
 })();
 
+/* ================= Dónde trabajamos =================
+   Países con varias ciudades: sus fotos se van alternando (cada país a su ritmo). */
+$$('.place').forEach((p, k) => {
+  const sets = ['.place-shape', '.place-full'].map(s => $$(s + ' img', p));
+  const n = sets[0].length;
+  if (n < 2 || reduce) return;
+  let i = 0;
+  setTimeout(() => setInterval(() => {
+    i = (i + 1) % n;
+    sets.forEach(imgs => imgs.forEach((im, j) => im.classList.toggle('on', j === i)));
+  }, 3000), k * 700);
+});
+
 /* ================= Acordeón de servicios ================= */
 $$('#acc .acc-item').forEach(item => item.querySelector('button').addEventListener('click', () => {
   const open = item.classList.contains('open');
