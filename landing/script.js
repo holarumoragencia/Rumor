@@ -195,7 +195,7 @@ $$('.fx-ribbon').forEach(fxRibbon);
   ];
   const avatar = m => m.avatar === 'rumor'
     ? '<span class="chip-av av-rumor"><img src="assets/isotipo-blanco.svg" alt=""></span>'
-    : `<span class="chip-av av-logo"><img src="${m.avatar}" alt=""></span>`;
+    : `<span class="chip-av av-logo"${m.avatarBg ? ` style="background:${m.avatarBg}"` : ''}><img src="${m.avatar}" alt=""></span>`;
   const make = m => {
     const el = document.createElement('div');
     el.className = `chip tone-${m.tone || 'light'} size-${m.size || 'lg'}`;
