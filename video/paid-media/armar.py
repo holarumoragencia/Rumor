@@ -1,6 +1,6 @@
 """Arma el video de "Paid Media" para la grilla de Trabajos (cuadro grande, apaisado 1120x800).
 
-Una tira de anuncios reales que se desliza en loop: placas enteras y reels que se reproducen adentro,
+Una tira de anuncios reales (Gemini Travel, Ebert Prop, ML Reprosport, Rodados Córdoba) que se desliza en loop: placas enteras y reels que se reproducen adentro,
 sobre fondo negro Rumor. Los reels originales pesan mucho y no están en el repo: van por variables de entorno.
 Salida: landing/assets/servicios/paid-l.mp4 y paid-l.jpg (portada).
 """
@@ -13,16 +13,17 @@ AQUI = Path(__file__).parent
 SALIDA = AQUI.parents[1] / 'landing' / 'assets' / 'servicios'
 W, H, FPS = 1120, 800, 30
 ALTO, GAP, RADIO = 600, 26, 12      # alto de cada anuncio, separación y esquinas
-DUR = 26                            # segundos que tarda la tira en dar una vuelta completa
+DUR = 29                            # segundos que tarda la tira en dar una vuelta completa
 FONDO = (13, 13, 15)                # #0d0d0f
 
 REELS = {
     'ebert-cabalango': (os.environ.get('V_EBERT_CABALANGO', ''), 3.0),   # (archivo, desde qué segundo)
     'ml-amarok': (os.environ.get('V_ML_AMAROK', ''), 0.5),
     'ml-hilux': (os.environ.get('V_ML_HILUX', ''), 0.5),
+    'rodados-consignacion': (os.environ.get('V_RODADOS_CONSIGNACION', ''), 1.5),
 }
 SECUENCIA = ['gemini-jericoacoara', 'reel:ml-amarok', 'ebert-casa-venta', 'gemini-aruba', 'reel:ebert-cabalango',
-             'ml-amarok', 'ebert-depto-alquiler', 'reel:ml-hilux', 'ml-luz-tablero']
+             'ml-amarok', 'reel:rodados-consignacion', 'ebert-depto-alquiler', 'reel:ml-hilux', 'ml-luz-tablero']
 SEG_REEL = 8                        # segundos de cada reel (después vuelve a empezar)
 
 
