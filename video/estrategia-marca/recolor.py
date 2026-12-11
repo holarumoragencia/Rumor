@@ -34,6 +34,7 @@ CLARO = {'06-plan-contenidos.png'}
 # archivo -> lista de rectángulos (x0, y0, x1, y1) que no se recolorean (logos de clientes)
 PROTEGER = {
     '02-propiedades-ebert.png': [(92, 148, 160, 216)],
+    '04b-umami-hoja-ruta.png': [(120, 10, 210, 50), (55, 95, 165, 145)],
 }
 
 
