@@ -1,6 +1,7 @@
 """Arma el video cuadrado de "Estrategia de marca" para la grilla de Trabajos.
 
-Toma todas las capturas ya pasadas a la paleta Rumor (rumor/*.png, en orden de nombre),
+Toma las capturas de los sistemas ya pasadas a la paleta Rumor (rumor/*.png) y las piezas de marca
+de los clientes con sus colores originales (marcas/*.png), todas en orden de nombre (01-, 02-…),
 recorre cada una con un paneo suave dentro de un cuadrado y las encadena con fundido.
 Salida: landing/assets/servicios/marca.mp4 y marca.jpg (portada).
 
@@ -14,7 +15,7 @@ from PIL import Image
 AQUI = Path(__file__).parent
 SALIDA = AQUI.parents[1] / 'landing' / 'assets' / 'servicios'
 LADO, FPS = 720, 30
-DUR, FUNDIDO = 3.4, 0.5          # segundos por captura y de cada fundido
+DUR, FUNDIDO = 2.3, 0.45          # segundos por captura y de cada fundido
 
 
 def ease(x):
@@ -35,7 +36,7 @@ def cuadros(img):
 
 
 def main():
-    fotos = sorted((AQUI / 'rumor').glob('*.png'))
+    fotos = sorted([*(AQUI / 'rumor').glob('*.png'), *(AQUI / 'marcas').glob('*.png')], key=lambda f: f.name)
     clips = [list(cuadros(Image.open(f))) for f in fotos]
     fade = int(FUNDIDO * FPS)
     salida = []
@@ -54,7 +55,7 @@ def main():
 
     SALIDA.mkdir(parents=True, exist_ok=True)
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{LADO}x{LADO}',
-                           '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '26', '-preset', 'slow',
+                           '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '27', '-preset', 'slow',
                            '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(SALIDA / 'marca.mp4')], stdin=subprocess.PIPE)
     for fr in salida:
         ff.stdin.write(fr.tobytes())

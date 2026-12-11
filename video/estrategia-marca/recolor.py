@@ -29,11 +29,11 @@ CREAM = np.array([255, 252, 241], float)    # #fffcf1
 INK = np.array([25, 25, 25], float)         # #191919
 
 # capturas oscuras que pasan a fondo claro
-CLARO = {'02-plan-contenidos.png'}
+CLARO = {'06-plan-contenidos.png'}
 
 # archivo -> lista de rectángulos (x0, y0, x1, y1) que no se recolorean (logos de clientes)
 PROTEGER = {
-    '01-propiedades-ebert.png': [(92, 148, 160, 216)],
+    '02-propiedades-ebert.png': [(92, 148, 160, 216)],
 }
 
 
