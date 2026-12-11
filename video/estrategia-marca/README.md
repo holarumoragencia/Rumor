@@ -3,7 +3,7 @@
 Capturas de los sistemas de gestión que compartimos con los clientes, pasadas a la paleta Rumor y encadenadas en un video cuadrado.
 
 1. Poner la captura original en `originales/` (el orden lo da el nombre: `01-…`, `02-…`).
-2. Si tiene el logo de un cliente, sumar su recuadro en `PROTEGER` dentro de `recolor.py` para no recolorearlo.
+2. Para que quede en fondo claro, sumarla a `CLARO` en `recolor.py` (conviene alternar oscuras y claras). Si tiene el logo de un cliente, sumar su recuadro en `PROTEGER` dentro de `recolor.py` para no recolorearlo.
 3. Correr:
 
 ```
