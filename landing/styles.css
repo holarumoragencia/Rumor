@@ -154,6 +154,10 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 .chip-av img { width: 46%; }
 .tone-blue .chip-av.av-rumor { background: #0d0d0f; }
 .chip-av.av-logo { background: #f5e5d6; } .chip-av.av-logo img { width: 74%; }
+/* Logos anchos (logotipo con nombre): avatar rectangular del ancho del logo */
+.chip-av.av-wide { width: auto; padding: 0 12px; display: flex; align-items: center; } .chip-av.av-wide img { width: auto; height: 20px; max-width: none; }
+@media (max-width: 760px) { .chip-av.av-wide img { height: 15px; } }
+.chip-by:has(.av-wide) { opacity: .85; }
 /* "escribiendo…" */
 .chip-typing { display: none; align-items: center; justify-content: center; gap: 6px; width: 72px; height: 32px; border-radius: var(--r-l); background: rgba(255, 255, 255, .14); }
 .tone-light .chip-typing { background: rgba(25, 25, 25, .07); }
