@@ -12,14 +12,18 @@ Resultado: `out/reel-claude-duet.mp4`.
   (centro a 1110 px). El zoom se ancla en el mentón, así la cara nunca baja hasta los subtítulos.
   La palabra que se dice va en una pastilla azul Rumor.
 - Zona segura: el contenido de las animaciones queda arriba de 1580 px (abajo lo tapa la interfaz de Instagram).
-- Animaciones: tarjetas tipo app sobre crema Rumor, acentos en azul Rumor, notas a mano (Caveat) en negro
-  con subrayados azules; las cruces y tachados en rojo.
+- Animaciones: fondo crema Rumor liso con esferas azules difuminadas detrás; tarjetas en vidrio (glass de la landing),
+  radios de 6 y 18 px como la web. Notas en Arial Black + Arial Italic azul (como "con nosotros" de la landing).
+  El logo de Duet queda en el naranja original. Cruces y tachados en rojo.
+- "Claude Duet" al inicio: más grande (96 px) y entra letra por letra.
+- Cierre: el cuadro se achica, se transforma en la R de Rumor (mismo polígono que las cards de la landing)
+  y se cierra todo en azul, sin texto.
 - Audio: voz normalizada a -14 LUFS; música de fondo baja que se reduce sola cuando él habla; cierre con logo Rumor.
 
 ## Rehacer
 1. Poner en `work/`: `source.mp4` (video original), `music.mp3`, los cuadros del video
    (`ffmpeg -i work/source.mp4 -q:v 3 work/f%05d.jpg`) y `words.json` (transcripción Whisper con tiempos por palabra).
-2. Poner `AriBlk.TTF` (Arial Black, no se versiona por licencia) en `fonts/`.
+2. Poner `AriBlk.TTF`, `Arial.TTF` y `Ariali.TTF` (Arial, no se versiona por licencia) en `fonts/`.
 3. `python3 build_subs.py` → `work/subs.js` (las correcciones de la transcripción están en ese archivo).
 4. `node render.cjs` (o `--still 20` para un cuadro, `--sheet` para una hoja de contactos).
 

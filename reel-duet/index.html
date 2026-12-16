@@ -7,7 +7,7 @@
 <style>
 :root{
   --paper:#FFFCF1; --card:#FFFFFF; --ink:#191919; --muted:#77746C; --line:#E6E2D6;
-  --coral:#0057FF; --marker:#0057FF; --red:#E0392B; --green:#2E8B57; --blue:#003afe;
+  --coral:#0057FF; --claude:#D97757; --marker:#0057FF; --red:#E0392B; --green:#2E8B57; --blue:#003afe;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#000}
@@ -24,32 +24,34 @@ html,body{background:#000}
 
 /* ---------- Papel (animaciones) ---------- */
 #paper{position:absolute;left:0;width:1080px;height:1920px;background:var(--paper);
-  border-radius:54px 54px 0 0;box-shadow:0 -18px 60px rgba(0,0,0,.35);overflow:hidden;transform-origin:540px 700px}
-#paper::before{content:"";position:absolute;inset:0;
-  background-image:radial-gradient(rgba(0,58,254,.16) 2px,transparent 2.4px);background-size:40px 40px;background-position:20px 20px}
+  border-radius:18px 18px 0 0;box-shadow:0 -18px 60px rgba(0,0,0,.35);overflow:hidden;transform-origin:540px 700px}
+/* esferas azules difuminadas (como la landing) detrás del vidrio */
+.orb{position:absolute;border-radius:50%;pointer-events:none}
 .scene{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
 .label{position:absolute;left:70px;top:120px;display:flex;align-items:center;gap:16px;
   font:600 34px Inter;color:var(--muted);letter-spacing:.5px}
 .label i{width:16px;height:16px;border-radius:50%;background:var(--coral);display:block}
 .serif{font-family:'Source Serif 4',Georgia,serif;font-weight:600;letter-spacing:-1px}
-.hand{font-family:Caveat,cursive;font-weight:700;color:var(--ink)}
+.note{font-family:'Arial Black',Arial,sans-serif;color:var(--ink);letter-spacing:-.5px;line-height:1.05}
+.note em,.em{font-family:'Arial R',Arial,sans-serif;font-style:italic;font-weight:400;color:var(--blue);letter-spacing:-1px}
 .x{stroke:var(--red)!important}
-.card{position:absolute;background:var(--card);border:2px solid var(--line);border-radius:34px;
-  box-shadow:0 14px 40px rgba(60,50,30,.10)}
+.card{position:absolute;background:rgba(255,255,255,.52);border:1.5px solid rgba(255,255,255,.85);border-radius:18px;
+  backdrop-filter:blur(22px) saturate(1.35);-webkit-backdrop-filter:blur(22px) saturate(1.35);
+  box-shadow:0 30px 70px rgba(30,60,120,.16), inset 0 1px 0 rgba(255,255,255,.9)}
 .row{display:flex;align-items:center;gap:30px}
-.ico{width:96px;height:96px;border-radius:26px;background:#EAF0FF;display:flex;align-items:center;justify-content:center;flex:none}
+.ico{width:96px;height:96px;border-radius:6px;background:rgba(0,87,255,.10);display:flex;align-items:center;justify-content:center;flex:none}
 .ico svg{width:58px;height:58px}
 .t1{font:700 50px Inter;letter-spacing:-1px}
 .t2{font:500 36px Inter;color:var(--muted)}
-.chip{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:999px;font:600 32px Inter}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:6px;font:600 32px Inter}
 svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
 .mk{fill:none;stroke:var(--marker);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 .ink{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.num{position:absolute;left:70px;top:210px;width:120px;height:120px;border-radius:32px;background:var(--ink);color:#fff;
+.num{position:absolute;left:70px;top:210px;width:120px;height:120px;border-radius:6px;background:var(--ink);color:#fff;
   font:700 72px 'Source Serif 4';display:flex;align-items:center;justify-content:center}
 .toggle{width:120px;height:68px;border-radius:999px;background:#D6D1C4;position:relative;flex:none}
 .toggle b{position:absolute;left:6px;top:6px;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.2)}
-.btn{flex:1;height:110px;border-radius:24px;display:flex;align-items:center;justify-content:center;font:700 40px Inter}
+.btn{flex:1;height:110px;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 40px Inter}
 
 /* ---------- Subtítulos (posición fija) ---------- */
 #subs{position:absolute;left:50px;right:50px;top:1110px;transform:translateY(-50%);text-align:center;z-index:50;
@@ -57,34 +59,39 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
   -webkit-text-stroke:9px #191919;paint-order:stroke fill;
   text-shadow:0 5px 14px rgba(0,0,0,.3)}
 #subs span{display:inline-block;padding:0 .16em;border-radius:12px}
+#subs.hero{font-size:96px}
+#subs.hero span{padding:0;margin:0}
+#subs.hero i{display:inline-block;font-style:normal}
 #subs span.on{background:var(--blue);-webkit-text-stroke:0;text-shadow:none;box-shadow:0 6px 16px rgba(0,58,254,.35)}
 
 /* ---------- Cierre ---------- */
-#outro{position:absolute;inset:0;background:var(--blue);opacity:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:46px;z-index:60}
-#outro img{width:640px}
-#outro p{font:600 40px Inter;color:#fffcf1;opacity:.9}
+#comp{position:absolute;inset:0}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:70;pointer-events:none}
 </style>
 </head>
 <body>
 <div id="stage">
+  <div id="comp">
   <div id="spk"><img id="frame" src="work/f00001.jpg"><div id="vig"></div></div>
   <div id="spkShade"></div>
 
   <div id="paper">
+  <div class="orb" id="orb1" style="width:900px;height:900px;background:radial-gradient(closest-side,rgba(0,87,255,.32),rgba(0,87,255,0))"></div>
+  <div class="orb" id="orb2" style="width:760px;height:760px;background:radial-gradient(closest-side,rgba(0,58,254,.26),rgba(0,58,254,0))"></div>
+  <div class="orb" id="orb3" style="width:700px;height:700px;background:radial-gradient(closest-side,rgba(143,166,255,.42),rgba(143,166,255,0))"></div>
   <!-- ================= P2 · te escribe primero (split) ================= -->
   <div class="scene" id="s_primero" data-mode="P" data-start="4.30" data-end="7.75">
     <div class="card" style="left:90px;top:235px;width:900px;height:116px;display:flex;align-items:center;padding:0 36px;gap:22px" data-t="4.35" data-a="up">
       <div style="font:500 36px Inter;color:#A9A498">Escribí un mensaje…</div>
       <div style="width:4px;height:46px;background:var(--ink)" data-blink></div>
-      <div style="margin-left:auto;width:70px;height:70px;border-radius:50%;background:#E8E4D8"></div>
+      <div style="margin-left:auto;width:70px;height:70px;border-radius:6px;background:var(--blue)"></div>
     </div>
     <svg class="draw-layer" width="1080" height="1000"><path class="mk x" pathLength="1" data-t="5.45" data-a="draw" data-d=".35" d="M115 268 C 400 285, 700 305, 965 330"/></svg>
     <div class="card" style="left:90px;top:380px;width:900px;padding:26px 36px" data-t="6.30" data-a="pop">
       <div class="row" style="gap:20px;margin-bottom:14px">
-        <div class="ico" style="width:68px;height:68px;border-radius:20px;background:var(--coral)">%SPARK_W%</div>
+        <div class="ico" style="width:68px;height:68px;border-radius:18px;background:var(--claude)">%SPARK_W%</div>
         <div style="font:700 34px Inter">Duet <span style="color:var(--muted);font-weight:500">· ahora</span></div>
-        <div style="margin-left:auto;width:18px;height:18px;border-radius:50%;background:var(--coral)"></div>
+        <div style="margin-left:auto;width:18px;height:18px;border-radius:50%;background:var(--claude)"></div>
       </div>
       <div style="font:500 37px/1.28 Inter">Buen día. Ya revisé tus mails, ¿te paso el resumen?</div>
     </div>
@@ -101,7 +108,7 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
       <div class="row" style="height:100%"><div class="ico">%I_VIDEO%</div><div class="t1">Prepara tus meetings</div><div style="margin-left:auto">%CHECK:9.6%</div></div></div>
     <div class="card" style="left:70px;top:790px;width:940px;height:160px;padding:0 40px" data-t="10.38" data-a="up">
       <div class="row" style="height:100%"><div class="ico">%I_CAL%</div><div class="t1">Ordena tu calendario</div><div style="margin-left:auto">%CHECK:11.0%</div></div></div>
-    <div class="abs hand" style="left:0;width:1080px;top:1250px;text-align:center;font-size:84px" data-t="9.6" data-a="up">en piloto automático</div>
+    <div class="abs note" style="left:0;width:1080px;top:1250px;text-align:center;font-size:64px" data-t="9.6" data-a="up">En piloto <em>automático.</em></div>
     <svg class="draw-layer" width="1080" height="1920"><path class="mk" pathLength="1" data-t="10.0" data-a="draw" data-d=".5" d="M300 1362 C 450 1347, 640 1344, 790 1360"/></svg>
   </div>
 
@@ -115,8 +122,8 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
       </g>
       <g data-t="13.05" data-a="pop">
         <path d="M640 255 a70 70 0 1 0 52 114 a56 56 0 1 1 -52 -114z" fill="#191919"/>
-        <text x="700" y="262" font-family="Caveat" font-weight="700" font-size="46" fill="#191919">z</text>
-        <text x="728" y="226" font-family="Caveat" font-weight="700" font-size="34" fill="#191919">z</text>
+        <text x="700" y="262" font-family="Arial R" font-style="italic" font-size="46" fill="#191919">z</text>
+        <text x="728" y="226" font-family="Arial R" font-style="italic" font-size="34" fill="#191919">z</text>
       </g>
     </svg>
     <div class="chip" style="position:absolute;left:560px;top:430px;background:var(--blue);color:#fff" data-t="12.0" data-a="up">
@@ -151,7 +158,7 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
       <div class="row" style="margin-bottom:34px" data-t="20.0" data-a="up"><div class="ico">%I_MAIL%</div><div class="t1" style="font-weight:600">12 mails nuevos</div></div>
       <div class="row" data-t="20.5" data-a="up"><div class="ico">%I_CHECK%</div><div class="t1" style="font-weight:600">2 pendientes urgentes</div></div>
     </div>
-    <div class="abs hand" style="left:0;width:1080px;top:1250px;text-align:center;font-size:80px" data-t="20.4" data-a="up">listo antes del primer mate</div>
+    <div class="abs note" style="left:0;width:1080px;top:1250px;text-align:center;font-size:64px" data-t="20.4" data-a="up">Listo antes del <em>primer mate.</em></div>
   </div>
 
   <!-- ================= A7 · 2 tareas ================= -->
@@ -175,8 +182,8 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
           <path d="M55 140 Q 105 128 155 140 L 150 160 Q 105 150 60 160 Z" fill="#6E8B3D"/>
         </svg>
         <div>
-          <div class="hand" style="font-size:78px;line-height:1" data-t="24.2" data-a="up">y vos, haciendo</div>
-          <div class="hand" style="font-size:78px;line-height:1.1" data-t="24.6" data-a="up">otra cosa</div>
+          <div class="note" style="font-size:62px;line-height:1.1" data-t="24.2" data-a="up">Y vos, <em>haciendo</em></div>
+          <div class="note" style="font-size:62px;line-height:1.1" data-t="24.6" data-a="up"><em>otra cosa.</em></div>
         </div>
       </div>
     </div>
@@ -196,14 +203,14 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
         <div style="flex:1"><div class="t1" style="font-size:44px">“Publicá en este canal sin preguntarme”</div></div></div>
       <div class="row" style="justify-content:space-between;margin-top:26px"><div class="t2">Sin pedir permiso</div><div class="toggle" data-toggle="31.4"><b></b></div></div>
     </div>
-    <div class="abs hand" style="left:0;width:1080px;top:1250px;text-align:center;font-size:84px" data-t="31.5" data-a="up">vos decidís qué hace solo</div>
+    <div class="abs note" style="left:0;width:1080px;top:1250px;text-align:center;font-size:64px" data-t="31.5" data-a="up">Vos decidís <em>qué hace solo.</em></div>
   </div>
 
   <!-- ================= A9 · pagos ================= -->
   <div class="scene" id="s_pago" data-mode="A" data-start="32.40" data-end="36.67">
     <div class="card" style="left:70px;top:300px;width:940px;padding:48px 48px" data-t="33.6" data-a="pop">
       <div class="row" style="gap:22px;margin-bottom:30px">
-        <div class="ico" style="width:78px;height:78px;border-radius:22px;background:var(--coral)">%SPARK_W%</div>
+        <div class="ico" style="width:78px;height:78px;border-radius:18px;background:var(--claude)">%SPARK_W%</div>
         <div style="font:700 38px Inter">Duet necesita tu aprobación</div></div>
       <div class="t2" style="margin-bottom:10px">Pago a proveedor</div>
       <div class="serif" style="font-size:110px;margin-bottom:40px">US$ 1.250</div>
@@ -215,7 +222,7 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
       <path class="mk" pathLength="1" data-t="35.1" data-a="draw" data-d=".55" d="M560 735 C 860 700, 1050 760, 1020 850 C 990 950, 600 950, 540 870 C 500 800, 640 745, 800 742"/>
       <g data-cursor="35.3,36.0"><path d="M0 0 L0 64 L17 48 L29 76 L41 70 L29 44 L52 44 Z" fill="#1A1917" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
     </svg>
-    <div class="abs hand" style="left:0;width:1080px;top:1250px;text-align:center;font-size:84px" data-t="35.2" data-a="up">te consulta antes</div>
+    <div class="abs note" style="left:0;width:1080px;top:1250px;text-align:center;font-size:64px" data-t="35.2" data-a="up">Te consulta <em>antes.</em></div>
   </div>
 
   <!-- ================= P11 · skills / memoria / conexiones (split) ================= -->
@@ -225,7 +232,7 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
       <path class="ink" pathLength="1" data-t="41.66" data-a="draw" data-d=".35" d="M540 345 C 544 370, 537 395, 540 425"/>
       <path class="ink" pathLength="1" data-t="43.1" data-a="draw" data-d=".35" d="M602 300 C 700 320, 820 350, 870 425"/>
     </svg>
-    <div class="abs" style="left:480px;top:225px;width:120px;height:120px;border-radius:36px;background:var(--coral);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,87,255,.35)" data-t="39.95" data-a="pop">%SPARK_W_BIG%</div>
+    <div class="abs" style="left:480px;top:225px;width:120px;height:120px;border-radius:18px;background:var(--claude);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(217,119,87,.4)" data-t="39.95" data-a="pop">%SPARK_W_BIG%</div>
     <div class="card" style="left:60px;top:425px;width:300px;padding:20px 0;text-align:center" data-t="40.4" data-a="pop"><div class="ico" style="margin:0 auto 10px">%I_BOLT%</div><div style="font:700 38px Inter">Skills</div></div>
     <div class="card" style="left:390px;top:425px;width:300px;padding:20px 0;text-align:center" data-t="41.75" data-a="pop"><div class="ico" style="margin:0 auto 10px">%I_BRAIN%</div><div style="font:700 38px Inter">Memoria</div></div>
     <div class="card" style="left:720px;top:425px;width:300px;padding:20px 0;text-align:center" data-t="43.2" data-a="pop"><div class="ico" style="margin:0 auto 10px">%I_PLUG%</div><div style="font:700 38px Inter">Conexiones</div></div>
@@ -247,7 +254,7 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
 
   <!-- ================= P14 · créditos (split) ================= -->
   <div class="scene" id="s_creditos" data-mode="P" data-start="52.80" data-end="59.45">
-    <div class="abs" style="left:70px;top:240px;width:560px;height:360px;border-radius:36px;background:var(--ink);color:#fff;padding:40px;overflow:hidden" data-t="55.8" data-a="pop">
+    <div class="abs" style="left:70px;top:240px;width:560px;height:360px;border-radius:18px;background:var(--ink);color:#fff;padding:40px;overflow:hidden" data-t="55.8" data-a="pop">
       <div style="position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:var(--blue)"></div>
       <div style="font:600 30px Inter;opacity:.7;margin-bottom:14px;position:relative">Perfiles seleccionados</div>
       <div class="serif" style="font-size:66px;line-height:1.02;position:relative">Créditos<br>promocionales</div>
@@ -269,8 +276,8 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
       <path class="mk" pathLength="1" data-t="63.4" data-a="draw" data-d="1.1" d="M160 930 C 380 920, 520 870, 640 730 C 740 610, 820 510, 930 460" stroke-width="12"/>
       <circle cx="930" cy="460" r="18" fill="var(--marker)" data-t="64.4" data-a="pop"/>
     </svg>
-    <div class="abs hand" style="left:80px;top:400px;font-size:52px;color:var(--ink);transform:rotate(-90deg);transform-origin:0 0;top:930px" data-t="63.0" data-a="fade">rendimiento</div>
-    <div class="abs hand" style="left:0;width:1080px;top:1250px;text-align:center;font-size:76px;color:var(--ink)" data-t="64.0" data-a="up">lo que sabe de vos →</div>
+    <div class="abs note" style="left:80px;top:400px;font-size:44px;color:var(--ink);font-family:'Arial R';font-style:italic;transform:rotate(-90deg);transform-origin:0 0;top:930px" data-t="63.0" data-a="fade">rendimiento</div>
+    <div class="abs note" style="left:0;width:1080px;top:1250px;text-align:center;font-size:64px;color:var(--ink)" data-t="64.0" data-a="up">Lo que sabe <em>de vos →</em></div>
   </div>
 
   <!-- ================= A18 · dirección equivocada ================= -->
@@ -286,17 +293,17 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
       <path class="mk x" pathLength="1" data-t="71.9" data-a="draw" data-d=".2" d="M190 300 L290 400"/>
       <path class="mk x" pathLength="1" data-t="72.05" data-a="draw" data-d=".2" d="M290 300 L190 400"/>
     </svg>
-    <div class="abs hand" style="left:0;width:1080px;top:1250px;text-align:center;font-size:96px" data-t="71.8" data-a="up">en la dirección equivocada</div>
+    <div class="abs note" style="left:0;width:1080px;top:1250px;text-align:center;font-size:64px" data-t="71.8" data-a="up">En la dirección <em>equivocada.</em></div>
   </div>
 
   <!-- ================= P19 · riesgos (split) ================= -->
   <div class="scene" id="s_riesgos" data-mode="P" data-start="72.90" data-end="83.90">
     <div class="card" style="left:70px;top:235px;width:940px;height:115px;padding:0 30px" data-t="73.2" data-a="up">
-      <div class="row" style="height:100%;gap:24px"><div class="ico" style="width:76px;height:76px;border-radius:22px">%I_CHAT%</div><div class="t1" style="font-size:38px;line-height:1.15">Responde sin saber qué vendés</div></div></div>
+      <div class="row" style="height:100%;gap:24px"><div class="ico" style="width:76px;height:76px;border-radius:6px">%I_CHAT%</div><div class="t1" style="font-size:38px;line-height:1.15">Responde sin saber qué vendés</div></div></div>
     <div class="card" style="left:70px;top:365px;width:940px;height:115px;padding:0 30px" data-t="76.5" data-a="up">
-      <div class="row" style="height:100%;gap:24px"><div class="ico" style="width:76px;height:76px;border-radius:22px">%I_MEGA%</div><div class="t1" style="font-size:38px;line-height:1.15">Comunica cosas que no<br>son de tu negocio</div></div></div>
+      <div class="row" style="height:100%;gap:24px"><div class="ico" style="width:76px;height:76px;border-radius:6px">%I_MEGA%</div><div class="t1" style="font-size:38px;line-height:1.15">Comunica cosas que no<br>son de tu negocio</div></div></div>
     <div class="card" style="left:70px;top:495px;width:940px;height:115px;padding:0 30px" data-t="80.6" data-a="up">
-      <div class="row" style="height:100%;gap:24px"><div class="ico" style="width:76px;height:76px;border-radius:22px">%I_FUNNEL%</div><div class="t1" style="font-size:38px;line-height:1.15">Sigue leads sin filtro claro</div></div></div>
+      <div class="row" style="height:100%;gap:24px"><div class="ico" style="width:76px;height:76px;border-radius:6px">%I_FUNNEL%</div><div class="t1" style="font-size:38px;line-height:1.15">Sigue leads sin filtro claro</div></div></div>
     <svg class="draw-layer" width="1080" height="1000">
       <path class="mk x" pathLength="1" data-t="75.1" data-a="draw" data-d=".18" d="M910 268 L962 320"/><path class="mk x" pathLength="1" data-t="75.25" data-a="draw" data-d=".18" d="M962 268 L910 320"/>
       <path class="mk x" pathLength="1" data-t="79.0" data-a="draw" data-d=".18" d="M910 398 L962 450"/><path class="mk x" pathLength="1" data-t="79.15" data-a="draw" data-d=".18" d="M962 398 L910 450"/>
@@ -305,20 +312,20 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
   </div>
 
   <!-- ================= A21 · ordenar / delegar ================= -->
-  <div class="scene" id="s_final" data-mode="A" data-start="86.05" data-end="88.67">
-    <div class="abs row" style="left:70px;top:300px;gap:34px" data-t="86.2" data-a="up"><div class="num" style="position:static;background:var(--coral)">1</div><div class="serif" style="font-size:128px">Ordenar</div></div>
-    <svg class="draw-layer" width="1080" height="1920">
-      <path class="mk" pathLength="1" data-t="86.6" data-a="draw" data-d=".45" d="M250 470 C 450 455, 620 462, 760 478"/>
-      <path class="ink" pathLength="1" data-t="87.0" data-a="draw" data-d=".4" stroke-width="7" d="M150 560 C 130 650, 140 720, 160 800"/>
-      <path class="ink" pathLength="1" data-t="87.35" data-a="draw" data-d=".15" stroke-width="7" d="M125 765 L160 805 L192 762"/>
+  <div class="scene" id="s_final" data-mode="P" data-start="86.05" data-end="88.20">
+    <div class="abs row" style="left:80px;top:235px;gap:28px" data-t="86.2" data-a="up"><div class="num" style="position:static;width:100px;height:100px;font-size:60px;background:var(--blue)">1</div><div class="serif" style="font-size:96px">Ordenar</div></div>
+    <svg class="draw-layer" width="1080" height="1000">
+      <path class="mk" pathLength="1" data-t="86.6" data-a="draw" data-d=".45" d="M210 352 C 360 340, 500 344, 612 356"/>
+      <path class="ink" pathLength="1" data-t="87.05" data-a="draw" data-d=".3" stroke-width="7" d="M130 360 C 124 380, 126 395, 130 412"/>
+      <path class="ink" pathLength="1" data-t="87.3" data-a="draw" data-d=".12" stroke-width="7" d="M112 394 L130 416 L148 394"/>
     </svg>
-    <div class="abs row" style="left:70px;top:840px;gap:34px" data-t="87.6" data-a="up"><div class="num" style="position:static">2</div><div class="serif" style="font-size:128px">Delegar</div></div>
-    <div class="abs hand" style="left:0;width:1080px;top:1250px;text-align:center;font-size:84px;color:var(--ink)" data-t="88.1" data-a="up">a la IA</div>
+    <div class="abs row" style="left:80px;top:430px;gap:28px" data-t="87.55" data-a="up"><div class="num" style="position:static;width:100px;height:100px;font-size:60px">2</div><div class="serif" style="font-size:96px">Delegar</div>
+      <div class="em" style="font-size:80px;margin-left:6px" data-t="88.0" data-a="up">a la IA.</div></div>
   </div>
   </div><!-- /paper -->
+  </div><!-- /comp -->
 
   <div id="subs"></div>
-  <div id="outro"><img src="assets/logotipo-agencia-blanco.svg"><p>Ordenamos antes de automatizar.</p></div>
   <div id="flash"></div>
 </div>
 
@@ -359,7 +366,8 @@ const eBack = k => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3*Math.pow(k-1
 const prog = (t, a, d) => clamp((t - a) / d);
 
 const SRC_END = 88.667;           // fin del video original
-const DURATION = 90.9;            // + cierre con logo
+const DURATION = 90.9;            // + cierre con la R de Rumor
+const OUT0 = 88.55;               // arranca el cierre
 window.DURATION = DURATION;
 
 // ---------- timeline de layouts ----------
@@ -381,8 +389,8 @@ const SEG = [
   {s:68.35, m:'A'},
   {s:72.90, m:'P'},
   {s:83.90, m:'S', z:[[83.9,1.04],[84.95,1.07],[85.05,1.27],[86.05,1.24]]},
-  {s:86.05, m:'A'},
-  {s:SRC_END, m:'O'},
+  {s:86.05, m:'P'},
+  {s:88.20, m:'S', z:[[88.2,1.06],[90.9,1.14]]},
 ];
 const TR = 0.4;   // duración de las transiciones
 const paperTopFor = m => m === 'A' ? 0 : m === 'P' ? 960 : 1920;
@@ -477,19 +485,54 @@ function renderSubs(t) {
   let idx = -1;
   for (let i = 0; i < SUBS.length; i++) if (t >= SUBS[i].s && t < SUBS[i].e) { idx = i; break; }
   if (t >= SRC_END) idx = -1;
+  const hero = idx >= 0 && /Duet/.test(SUBS[idx].w.map(w => w.w).join(' ')) && SUBS[idx].s < 3;
   if (idx !== lastChunk) {
-    subsEl.innerHTML = idx < 0 ? '' : SUBS[idx].w.map(w => `<span>${w.w}</span>`).join(' ');
+    subsEl.className = hero ? 'hero' : '';
+    subsEl.innerHTML = idx < 0 ? '' : hero
+      ? [...SUBS[idx].w.map(w => w.w).join(' ').replace(/[,.]$/, '')].map(ch => ch === ' ' ? '<i>&nbsp;</i>' : `<i>${ch}</i>`).join('')
+      : SUBS[idx].w.map(w => `<span>${w.w}</span>`).join(' ');
     lastChunk = idx;
   }
   if (idx < 0) return;
-  const c = SUBS[idx], k = eBack(prog(t, c.s, .14));
+  const c = SUBS[idx];
+  if (hero) {                                       // letra por letra, cada una con un "pop"
+    subsEl.style.transform = 'translateY(-50%)';
+    [...subsEl.children].forEach((ch, i) => {
+      const k = prog(t, c.s + i * .045, .2);
+      ch.style.opacity = k > 0 ? 1 : 0;
+      ch.style.transform = `translateY(${(1 - eOut(k)) * 26}px) scale(${k <= 0 ? .3 : lerp(.3, 1, eBack(k))})`;
+    });
+    return;
+  }
+  const k = eBack(prog(t, c.s, .14));
   subsEl.style.transform = `translateY(-50%) scale(${lerp(.86, 1, k)})`;
   [...subsEl.children].forEach((sp, i) => sp.classList.toggle('on', t >= c.w[i].s && (i === c.w.length - 1 || t < c.w[i+1].s)));
 }
 
 // ---------- render de un cuadro ----------
 const spk = document.getElementById('spk'), frame = document.getElementById('frame'), shade = document.getElementById('spkShade');
-const outro = document.getElementById('outro'), flash = document.getElementById('flash');
+const flash = document.getElementById('flash'), comp = document.getElementById('comp'), stage = document.getElementById('stage');
+const orbs = ['orb1', 'orb2', 'orb3'].map(id => document.getElementById(id));
+
+// Cierre: el cuadro se achica, se transforma en la R de Rumor (como las cards de la landing) y se cierra en azul.
+// Polígonos de 15 puntos en % de un cuadrado (mismos que .place-shape de la landing).
+const P_SQ = [[22,22],[41,22],[60,22],[78,22],[78,40],[78,60],[78,78],[64,78],[50,78],[36,78],[22,78],[22,64],[22,50],[22,36],[22,29]];
+const P_R  = [[25,18],[60.75,18],[75,33.36],[70,44.56],[50,61.84],[63,61.84],[75,80.72],[57.5,82],[48,64.08],[25,82],[25,65.36],[39.5,50],[52,39.12],[50.5,34],[25,34]];
+const BOX = { x: 0, y: 380, s: 1080 };            // cuadrado de referencia, centrado en la cara
+const toPx = ([x, y]) => [BOX.x + x / 100 * BOX.s, BOX.y + y / 100 * BOX.s];
+const FULL = P_SQ.map(([x, y]) => [ (x - 22) / 56 * 1080, (y - 22) / 56 * 1920 ]);   // mismo cuadrado estirado a toda la pantalla
+function rot([x, y], a, cx, cy) { const c = Math.cos(a), s = Math.sin(a); return [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]; }
+function outroClip(t) {
+  if (t < OUT0) return null;
+  const u = t - OUT0, cx = 540, cy = BOX.y + 540;
+  let pts, ang = 0, sc = 1;
+  const SQ = P_SQ.map(toPx), RR = P_R.map(toPx);
+  if (u < .55) { const k = eInOut(u / .55); pts = FULL.map((p, i) => [lerp(p[0], SQ[i][0], k), lerp(p[1], SQ[i][1], k)]); ang = lerp(0, -6, k); }
+  else if (u < 1.2) { const k = eInOut((u - .55) / .65); pts = SQ.map((p, i) => [lerp(p[0], RR[i][0], k), lerp(p[1], RR[i][1], k)]); ang = lerp(-6, 0, k); }
+  else { pts = RR; const k = eInOut(prog(u, 1.5, .45)); sc = 1 - k; }
+  pts = pts.map(([x, y]) => rot([cx + (x - cx) * sc, cy + (y - cy) * sc], ang * Math.PI / 180, cx, cy));
+  return 'polygon(' + pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',') + ')';
+}
 
 function layoutAt(i, t) {
   const seg = SEG[i];
@@ -501,7 +544,7 @@ async function seek(t) {
   const cur = layoutAt(i, t);
   let top = cur.top, y = cur.y, z = cur.z, pScale = 1, pOp = 1, blur = 0;
   const u = t - seg.s;
-  if (i > 0 && u < TR && seg.m !== 'O') {
+  if (i > 0 && u < TR) {
     const from = layoutAt(i - 1, seg.s);
     const k = eInOut(u / TR);
     if (prev.m === 'A' && seg.m === 'S') {            // el papel se agranda y se desvanece; el orador entra enfocándose
@@ -537,12 +580,15 @@ async function seek(t) {
   // flash corto al entrar al bloque sin imagen y al volver
   const fl = [13.97, 36.67].map(x => clamp(1 - Math.abs(t - x) / .12) * .35);
   flash.style.opacity = Math.max(...fl);
-  // cierre
-  const ko = eOut(prog(t, SRC_END, .45));
-  outro.style.opacity = ko;
-  outro.querySelector('img').style.transform = `scale(${lerp(.85, 1, eBack(prog(t, SRC_END + .1, .6)))})`;
-  outro.querySelector('p').style.opacity = eOut(prog(t, SRC_END + .6, .5));
-  outro.querySelector('p').style.transform = `translateY(${(1 - eOut(prog(t, SRC_END + .6, .5))) * 30}px)`;
+  // esferas que flotan detrás del vidrio
+  orbs[0].style.transform = `translate(${-260 + Math.sin(t * .35) * 120}px, ${120 + Math.cos(t * .28) * 90}px)`;
+  orbs[1].style.transform = `translate(${560 + Math.cos(t * .3) * 110}px, ${360 + Math.sin(t * .4) * 120}px)`;
+  orbs[2].style.transform = `translate(${180 + Math.sin(t * .45 + 1) * 140}px, ${620 + Math.cos(t * .33) * 110}px)`;
+  // cierre con la R
+  const clip = outroClip(t);
+  comp.style.clipPath = clip || 'none';
+  stage.style.background = clip ? 'var(--blue)' : '#141413';
+  if (clip) subsEl.innerHTML = '', lastChunk = -2;
 }
 window.seek = seek;
 
