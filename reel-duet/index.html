@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel · Claude Duet · Rumor</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --paper:#F4F1E9; --card:#FFFDF8; --ink:#1A1917; --muted:#7D7A72; --line:#E2DDD1;
+  --coral:#D97757; --marker:#D2452F; --green:#3E8E5E; --blue:#003afe;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#141413;font-family:Inter,sans-serif;color:var(--ink)}
+.abs{position:absolute}
+
+/* ---------- Orador ---------- */
+#spk{position:absolute;inset:0;transform-origin:540px 640px;will-change:transform}
+#spk img{width:1080px;height:1920px;display:block;filter:contrast(1.06) saturate(1.06) brightness(.99)}
+#vig{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 62% 48% at 50% 36%,rgba(0,0,0,0) 45%,rgba(0,0,0,.30) 75%,rgba(0,0,0,.62) 100%)}
+#spkShade{position:absolute;left:0;right:0;height:260px;pointer-events:none;
+  background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.35))}
+
+/* ---------- Papel (animaciones) ---------- */
+#paper{position:absolute;left:0;width:1080px;height:1920px;background:var(--paper);
+  border-radius:54px 54px 0 0;box-shadow:0 -18px 60px rgba(0,0,0,.35);overflow:hidden;transform-origin:540px 700px}
+#paper::before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(rgba(26,25,23,.13) 2px,transparent 2.4px);background-size:40px 40px;background-position:20px 20px}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.label{position:absolute;left:70px;top:120px;display:flex;align-items:center;gap:16px;
+  font:600 34px Inter;color:var(--muted);letter-spacing:.5px}
+.label i{width:16px;height:16px;border-radius:50%;background:var(--coral);display:block}
+.serif{font-family:'Source Serif 4',Georgia,serif;font-weight:600;letter-spacing:-1px}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--marker)}
+.card{position:absolute;background:var(--card);border:2px solid var(--line);border-radius:34px;
+  box-shadow:0 14px 40px rgba(60,50,30,.10)}
+.row{display:flex;align-items:center;gap:30px}
+.ico{width:96px;height:96px;border-radius:26px;background:#F0E9DD;display:flex;align-items:center;justify-content:center;flex:none}
+.ico svg{width:58px;height:58px}
+.t1{font:700 50px Inter;letter-spacing:-1px}
+.t2{font:500 36px Inter;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:999px;font:600 32px Inter}
+svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
+.mk{fill:none;stroke:var(--marker);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.ink{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.num{position:absolute;left:70px;top:210px;width:120px;height:120px;border-radius:32px;background:var(--ink);color:#fff;
+  font:700 72px 'Source Serif 4';display:flex;align-items:center;justify-content:center}
+.toggle{width:120px;height:68px;border-radius:999px;background:#D6D1C4;position:relative;flex:none}
+.toggle b{position:absolute;left:6px;top:6px;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.btn{flex:1;height:110px;border-radius:24px;display:flex;align-items:center;justify-content:center;font:700 40px Inter}
+
+/* ---------- Subtítulos (posición fija) ---------- */
+#subs{position:absolute;left:60px;right:60px;top:1230px;transform:translateY(-50%);text-align:center;z-index:50;
+  font-family:'Arial Black',Arial,sans-serif;font-size:74px;line-height:1.1;text-transform:uppercase;color:#fff;
+  -webkit-text-stroke:14px #141413;paint-order:stroke fill;letter-spacing:.5px;
+  text-shadow:0 6px 18px rgba(0,0,0,.35)}
+#subs span{display:inline-block;margin:0 .14em}
+#subs span.on{color:#FF9466}
+
+/* ---------- Cierre ---------- */
+#outro{position:absolute;inset:0;background:var(--blue);opacity:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:46px;z-index:60}
+#outro img{width:640px}
+#outro p{font:600 40px Inter;color:#fffcf1;opacity:.9}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:70;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="spk"><img id="frame" src="work/f00001.jpg"><div id="vig"></div></div>
+  <div id="spkShade"></div>
+
+  <div id="paper">
+  <!-- ================= P2 · te escribe primero (split) ================= -->
+  <div class="scene" id="s_primero" data-mode="P" data-start="4.30" data-end="7.75">
+    <div class="card" style="left:90px;top:360px;width:900px;height:150px;display:flex;align-items:center;padding:0 40px;gap:24px" data-t="4.35" data-a="up">
+      <div style="font:500 38px Inter;color:#A9A498">Escribí un mensaje…</div>
+      <div style="width:4px;height:52px;background:var(--ink)" data-blink></div>
+      <div style="margin-left:auto;width:84px;height:84px;border-radius:50%;background:#E6E0D3"></div>
+    </div>
+    <svg class="draw-layer" width="1080" height="1000"><path class="mk" pathLength="1" data-t="5.45" data-a="draw" data-d=".35" d="M120 395 C 400 430, 700 470, 960 500"/></svg>
+    <div class="card" style="left:90px;top:580px;width:900px;padding:34px 40px" data-t="6.30" data-a="pop">
+      <div class="row" style="gap:22px;margin-bottom:18px">
+        <div class="ico" style="width:78px;height:78px;border-radius:22px;background:var(--coral)">%SPARK_W%</div>
+        <div style="font:700 36px Inter">Duet <span style="color:var(--muted);font-weight:500">· ahora</span></div>
+        <div style="margin-left:auto;width:18px;height:18px;border-radius:50%;background:var(--coral)"></div>
+      </div>
+      <div style="font:500 40px/1.3 Inter">Buen día. Ya revisé tus mails, ¿te paso el resumen?</div>
+    </div>
+  </div>
+
+  <!-- ================= A3 · lee mails / meetings / calendario ================= -->
+  <div class="scene" id="s_tareas" data-mode="A" data-start="7.75" data-end="11.70">
+    <div class="label"><i></i>Qué hace Duet</div>
+    <div class="abs" style="left:70px;top:210px;width:940px" >
+      <div class="serif" style="font-size:84px;line-height:1.02" data-t="7.80" data-a="up">Trabaja aunque<br>no le escribas</div>
+    </div>
+    <div class="card" style="left:70px;top:470px;width:940px;height:170px;padding:0 40px" data-t="7.90" data-a="up">
+      <div class="row" style="height:100%"><div class="ico">%I_MAIL%</div><div class="t1">Lee tus mails</div><div style="margin-left:auto">%CHECK:8.4%</div></div></div>
+    <div class="card" style="left:70px;top:670px;width:940px;height:170px;padding:0 40px" data-t="9.00" data-a="up">
+      <div class="row" style="height:100%"><div class="ico">%I_VIDEO%</div><div class="t1">Prepara tus meetings</div><div style="margin-left:auto">%CHECK:9.6%</div></div></div>
+    <div class="card" style="left:70px;top:870px;width:940px;height:170px;padding:0 40px" data-t="10.38" data-a="up">
+      <div class="row" style="height:100%"><div class="ico">%I_CAL%</div><div class="t1">Ordena tu calendario</div><div style="margin-left:auto">%CHECK:11.0%</div></div></div>
+    <div class="abs hand" style="left:0;width:1080px;top:1420px;text-align:center;font-size:84px" data-t="9.6" data-a="up">en piloto automático</div>
+    <svg class="draw-layer" width="1080" height="1920"><path class="mk" pathLength="1" data-t="10.0" data-a="draw" data-d=".5" d="M300 1530 C 450 1515, 640 1512, 790 1528"/></svg>
+  </div>
+
+  <!-- ================= P4 · todo apagado (split) ================= -->
+  <div class="scene" id="s_apagado" data-mode="P" data-start="11.70" data-end="13.97">
+    <svg class="draw-layer" width="1080" height="1000" viewBox="0 0 1080 1000">
+      <g transform="translate(150 380)">
+        <rect x="40" y="0" width="420" height="270" rx="22" fill="#2B2A27" data-lid/>
+        <rect x="62" y="22" width="376" height="226" rx="10" fill="#FFF8EC" data-screen/>
+        <rect x="0" y="282" width="500" height="34" rx="14" fill="#3A3935"/>
+      </g>
+      <g data-t="13.05" data-a="pop" style="transform-origin:860px 440px">
+        <path d="M880 380 a80 80 0 1 0 60 130 a64 64 0 1 1 -60 -130z" fill="#2B2A27"/>
+        <text x="935" y="390" font-family="Caveat" font-weight="700" font-size="48" fill="#2B2A27">z</text>
+        <text x="965" y="350" font-family="Caveat" font-weight="700" font-size="36" fill="#2B2A27">z</text>
+      </g>
+    </svg>
+    <div class="chip" style="position:absolute;left:150px;top:770px;background:var(--ink);color:#fff" data-t="12.0" data-a="up">
+      <span style="width:20px;height:20px;border-radius:50%;background:#5BD68A;display:block" data-pulse></span>Duet sigue trabajando</div>
+  </div>
+
+  <!-- ================= A5 · 3 cosas ================= -->
+  <div class="scene" id="s_tres" data-mode="A" data-start="13.97" data-end="16.95">
+    <div class="label"><i></i>Cómo funciona</div>
+    <div class="abs serif" style="left:0;width:1080px;top:180px;text-align:center;font-size:640px;line-height:1;color:var(--ink)" data-t="14.2" data-a="pop">3</div>
+    <svg class="draw-layer" width="1080" height="1920"><path class="mk" pathLength="1" data-t="14.55" data-a="draw" data-d=".6"
+      d="M560 250 C 330 240, 260 420, 300 640 C 340 860, 760 880, 810 640 C 850 440, 760 250, 520 262"/></svg>
+    <div class="abs serif" style="left:0;width:1080px;top:930px;text-align:center;font-size:82px" data-t="14.8" data-a="up">cosas importantes</div>
+    <div class="abs row" style="left:0;width:1080px;top:1420px;justify-content:center;gap:40px">
+      <div class="chip" style="background:var(--card);border:2px solid var(--line)" data-t="15.3" data-a="up">01 · Resumen</div>
+      <div class="chip" style="background:var(--card);border:2px solid var(--line)" data-t="15.5" data-a="up">02 · Tareas</div>
+    </div>
+    <div class="abs row" style="left:0;width:1080px;top:1540px;justify-content:center">
+      <div class="chip" style="background:var(--card);border:2px solid var(--line)" data-t="15.7" data-a="up">03 · Reglas</div>
+    </div>
+  </div>
+
+  <!-- ================= A6 · 1 resumen mañana ================= -->
+  <div class="scene" id="s_resumen" data-mode="A" data-start="16.95" data-end="21.45">
+    <div class="label"><i></i>Cómo funciona · 1/3</div>
+    <div class="num" data-t="17.1" data-a="pop">1</div>
+    <div class="abs serif" style="left:230px;top:212px;font-size:76px;line-height:1.02" data-t="17.3" data-a="up">Resumen de<br>la mañana</div>
+    <div class="card" style="left:70px;top:430px;width:940px;height:640px;padding:44px" data-t="18.4" data-a="up">
+      <div class="row" style="justify-content:space-between;margin-bottom:34px">
+        <div class="row" style="gap:20px"><div class="ico" style="background:#FCE7C8">%I_SUN%</div><div class="t1">Buenos días</div></div>
+        <div style="font:600 40px Inter;color:var(--muted)">08:00</div></div>
+      <div style="height:2px;background:var(--line);margin-bottom:30px"></div>
+      <div class="row" style="margin-bottom:34px" data-t="19.5" data-a="up"><div class="ico">%I_VIDEO%</div><div class="t1" style="font-weight:600">3 reuniones hoy</div></div>
+      <div class="row" style="margin-bottom:34px" data-t="20.0" data-a="up"><div class="ico">%I_MAIL%</div><div class="t1" style="font-weight:600">12 mails nuevos</div></div>
+      <div class="row" data-t="20.5" data-a="up"><div class="ico">%I_CHECK%</div><div class="t1" style="font-weight:600">2 pendientes urgentes</div></div>
+    </div>
+    <div class="abs hand" style="left:0;width:1080px;top:1420px;text-align:center;font-size:80px" data-t="20.4" data-a="up">listo antes del primer mate</div>
+  </div>
+
+  <!-- ================= A7 · 2 tareas ================= -->
+  <div class="scene" id="s_delegar" data-mode="A" data-start="21.45" data-end="25.75">
+    <div class="label"><i></i>Cómo funciona · 2/3</div>
+    <div class="num" data-t="21.6" data-a="pop">2</div>
+    <div class="abs serif" style="left:230px;top:212px;font-size:76px;line-height:1.02" data-t="21.8" data-a="up">Le pasás<br>tareas</div>
+    <div class="card" style="left:70px;top:440px;width:940px;padding:40px 44px" data-t="22.5" data-a="up">
+      <div class="t2" style="margin-bottom:12px">Tarea asignada a Duet</div>
+      <div class="t1" style="margin-bottom:34px">Armar la propuesta para el cliente</div>
+      <div style="height:30px;border-radius:999px;background:#ECE6DA;overflow:hidden"><div style="height:100%;width:0;background:var(--coral);border-radius:999px" data-bar="23.2,25.3"></div></div>
+      <div class="row" style="justify-content:space-between;margin-top:22px">
+        <div style="font:600 34px Inter;color:var(--muted)" data-status>Duet está trabajando…</div>
+        <div style="font:700 34px Inter;color:var(--ink)" data-pct>0%</div></div>
+    </div>
+    <div class="abs" style="left:70px;top:1360px;width:940px">
+      <div class="row" style="gap:40px">
+        <svg width="210" height="300" viewBox="0 0 210 300" data-t="23.9" data-a="up">
+          <path class="ink" d="M40 120 C 30 200, 60 280, 105 285 C 150 280, 180 200, 170 120 Z" fill="#E7D3B0"/>
+          <path class="ink" d="M40 120 Q 105 105 170 120"/>
+          <path class="ink" d="M120 118 L 160 20" stroke-width="7"/><path class="ink" d="M150 22 L 172 30"/>
+          <path d="M55 140 Q 105 128 155 140 L 150 160 Q 105 150 60 160 Z" fill="#6E8B3D"/>
+        </svg>
+        <div>
+          <div class="hand" style="font-size:78px;line-height:1" data-t="24.2" data-a="up">y vos, haciendo</div>
+          <div class="hand" style="font-size:78px;line-height:1.1" data-t="24.6" data-a="up">otra cosa</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= A8 · 3 reglas ================= -->
+  <div class="scene" id="s_reglas" data-mode="A" data-start="25.75" data-end="32.40">
+    <div class="label"><i></i>Cómo funciona · 3/3</div>
+    <div class="num" data-t="25.95" data-a="pop">3</div>
+    <div class="abs serif" style="left:230px;top:212px;font-size:76px;line-height:1.02" data-t="26.7" data-a="up">Vos ponés<br>las reglas</div>
+    <div class="card" style="left:70px;top:460px;width:940px;padding:40px 44px" data-t="28.0" data-a="up">
+      <div class="row"><div class="ico">%I_BELL%</div>
+        <div style="flex:1"><div class="t1" style="font-size:44px">“Avisame si cerramos tal venta”</div></div></div>
+      <div class="row" style="justify-content:space-between;margin-top:26px"><div class="t2">Notificarme</div><div class="toggle" data-toggle="29.3"><b></b></div></div>
+    </div>
+    <div class="card" style="left:70px;top:770px;width:940px;padding:40px 44px" data-t="30.2" data-a="up">
+      <div class="row"><div class="ico">%I_SEND%</div>
+        <div style="flex:1"><div class="t1" style="font-size:44px">“Publicá en este canal sin preguntarme”</div></div></div>
+      <div class="row" style="justify-content:space-between;margin-top:26px"><div class="t2">Sin pedir permiso</div><div class="toggle" data-toggle="31.4"><b></b></div></div>
+    </div>
+    <div class="abs hand" style="left:0;width:1080px;top:1420px;text-align:center;font-size:84px" data-t="31.5" data-a="up">vos decidís qué hace solo</div>
+  </div>
+
+  <!-- ================= A9 · pagos ================= -->
+  <div class="scene" id="s_pago" data-mode="A" data-start="32.40" data-end="36.67">
+    <div class="label"><i></i>Lo importante, primero te pregunta</div>
+    <div class="card" style="left:70px;top:300px;width:940px;padding:48px 48px" data-t="33.6" data-a="pop">
+      <div class="row" style="gap:22px;margin-bottom:30px">
+        <div class="ico" style="width:78px;height:78px;border-radius:22px;background:var(--coral)">%SPARK_W%</div>
+        <div style="font:700 38px Inter">Duet necesita tu aprobación</div></div>
+      <div class="t2" style="margin-bottom:10px">Pago a proveedor</div>
+      <div class="serif" style="font-size:110px;margin-bottom:40px">US$ 1.250</div>
+      <div class="row" style="gap:24px">
+        <div class="btn" style="background:#ECE6DA;color:var(--ink)">Rechazar</div>
+        <div class="btn" style="background:var(--ink);color:#fff" data-approve="36.05">Aprobar</div></div>
+    </div>
+    <svg class="draw-layer" width="1080" height="1920">
+      <path class="mk" pathLength="1" data-t="35.1" data-a="draw" data-d=".55" d="M560 735 C 860 700, 1050 760, 1020 850 C 990 950, 600 950, 540 870 C 500 800, 640 745, 800 742"/>
+      <g data-cursor="35.3,36.0"><path d="M0 0 L0 64 L17 48 L29 76 L41 70 L29 44 L52 44 Z" fill="#1A1917" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
+    </svg>
+    <div class="abs hand" style="left:0;width:1080px;top:1420px;text-align:center;font-size:84px" data-t="35.2" data-a="up">te consulta antes</div>
+  </div>
+
+  <!-- ================= P11 · skills / memoria / conexiones (split) ================= -->
+  <div class="scene" id="s_hub" data-mode="P" data-start="39.85" data-end="44.60">
+    <svg class="draw-layer" width="1080" height="1000">
+      <path class="mk" pathLength="1" data-t="40.3" data-a="draw" data-d=".4" d="M470 470 C 380 540, 300 600, 250 690" style="stroke:var(--ink);stroke-width:6;stroke-dasharray:1"/>
+      <path class="mk" pathLength="1" data-t="41.66" data-a="draw" data-d=".4" d="M540 500 C 545 570, 538 630, 540 690" style="stroke:var(--ink);stroke-width:6"/>
+      <path class="mk" pathLength="1" data-t="43.1" data-a="draw" data-d=".4" d="M610 470 C 700 540, 780 600, 830 690" style="stroke:var(--ink);stroke-width:6"/>
+    </svg>
+    <div class="abs" style="left:465px;top:345px;width:150px;height:150px;border-radius:44px;background:var(--coral);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(217,119,87,.4)" data-t="39.95" data-a="pop">%SPARK_W_BIG%</div>
+    <div class="card" style="left:60px;top:690px;width:300px;padding:26px 0;text-align:center" data-t="40.4" data-a="pop"><div class="ico" style="margin:0 auto 14px">%I_BOLT%</div><div style="font:700 40px Inter">Skills</div></div>
+    <div class="card" style="left:390px;top:690px;width:300px;padding:26px 0;text-align:center" data-t="41.75" data-a="pop"><div class="ico" style="margin:0 auto 14px">%I_BRAIN%</div><div style="font:700 40px Inter">Memoria</div></div>
+    <div class="card" style="left:720px;top:690px;width:300px;padding:26px 0;text-align:center" data-t="43.2" data-a="pop"><div class="ico" style="margin:0 auto 14px">%I_PLUG%</div><div style="font:700 40px Inter">Conexiones</div></div>
+  </div>
+
+  <!-- ================= A13 · Argentina ================= -->
+  <div class="scene" id="s_arg" data-mode="A" data-start="49.05" data-end="52.80">
+    <div class="label"><i></i>Disponibilidad</div>
+    <div class="card" style="left:70px;top:260px;width:940px;padding:60px 50px;text-align:center" data-t="49.3" data-a="up">
+      <svg width="240" height="240" viewBox="0 0 240 240" style="display:block;margin:0 auto 30px" data-t="49.9" data-a="pop">
+        <defs><clipPath id="cc"><circle cx="120" cy="120" r="112"/></clipPath></defs>
+        <g clip-path="url(#cc)"><rect width="240" height="80" fill="#74ACDF"/><rect y="80" width="240" height="80" fill="#fff"/><rect y="160" width="240" height="80" fill="#74ACDF"/>
+        <circle cx="120" cy="120" r="22" fill="#F6B40E"/></g><circle cx="120" cy="120" r="112" fill="none" stroke="#E2DDD1" stroke-width="4"/></svg>
+      <div class="serif" style="font-size:96px;margin-bottom:34px">Argentina</div>
+      <div class="chip" style="background:#DDF0E3;color:var(--green);font-size:44px;padding:18px 36px" data-t="50.9" data-a="pop">✓ Ya disponible</div>
+    </div>
+    <div class="abs" style="left:0;width:1080px;top:1430px;text-align:center;font:600 64px Inter;color:var(--muted)" data-t="51.6" data-a="up">Lista de espera</div>
+    <svg class="draw-layer" width="1080" height="1920"><path class="mk" pathLength="1" data-t="51.95" data-a="draw" data-d=".4" d="M290 1478 C 470 1462, 640 1470, 800 1458"/></svg>
+  </div>
+
+  <!-- ================= P14 · créditos (split) ================= -->
+  <div class="scene" id="s_creditos" data-mode="P" data-start="52.80" data-end="59.45">
+    <div class="abs" style="left:70px;top:380px;width:560px;height:440px;border-radius:36px;background:var(--ink);color:#fff;padding:44px;overflow:hidden" data-t="55.8" data-a="pop">
+      <div style="position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:var(--coral);opacity:.9"></div>
+      <div style="font:600 32px Inter;opacity:.7;margin-bottom:16px;position:relative">Perfiles seleccionados</div>
+      <div class="serif" style="font-size:72px;line-height:1.02;position:relative">Créditos<br>promocionales</div>
+      <div style="position:absolute;left:44px;bottom:40px;font:700 40px Inter;color:var(--coral)">+ gratis</div>
+    </div>
+    <div class="card" style="left:670px;top:400px;width:340px;height:400px;overflow:hidden;text-align:center" data-t="58.3" data-a="pop">
+      <div style="background:var(--marker);color:#fff;font:700 44px Inter;padding:22px 0;letter-spacing:4px">ENE</div>
+      <div class="serif" style="font-size:210px;line-height:1.25">8</div>
+      <div class="t2" style="margin-top:-14px">hasta el</div>
+    </div>
+    <svg class="draw-layer" width="1080" height="1000"><path class="mk" pathLength="1" data-t="58.85" data-a="draw" data-d=".5" d="M840 380 C 1040 380, 1060 600, 1040 760 C 1010 870, 690 870, 660 760 C 630 600, 660 390, 880 372"/></svg>
+  </div>
+
+  <!-- ================= A16 · gráfico ================= -->
+  <div class="scene" id="s_grafico" data-mode="A" data-start="62.60" data-end="65.20">
+    <div class="label"><i></i>La clave</div>
+    <div class="abs serif" style="left:70px;top:200px;width:940px;font-size:76px;line-height:1.04" data-t="62.7" data-a="up">Un agente rinde según lo que sabe de vos</div>
+    <svg class="draw-layer" width="1080" height="1920">
+      <path class="ink" pathLength="1" data-t="62.9" data-a="draw" data-d=".35" d="M150 470 L150 1040 L960 1040" stroke-width="7"/>
+      <path class="mk" pathLength="1" data-t="63.4" data-a="draw" data-d="1.1" d="M160 1010 C 380 1000, 520 950, 640 800 C 740 670, 820 560, 930 500" stroke-width="12"/>
+      <circle cx="930" cy="500" r="18" fill="var(--marker)" data-t="64.4" data-a="pop" style="transform-origin:930px 500px"/>
+    </svg>
+    <div class="abs hand" style="left:80px;top:400px;font-size:52px;color:var(--ink);transform:rotate(-90deg);transform-origin:0 0;top:1000px" data-t="63.0" data-a="fade">rendimiento</div>
+    <div class="abs hand" style="left:0;width:1080px;top:1420px;text-align:center;font-size:76px;color:var(--ink)" data-t="64.0" data-a="up">lo que sabe de vos →</div>
+  </div>
+
+  <!-- ================= A18 · dirección equivocada ================= -->
+  <div class="scene" id="s_direccion" data-mode="A" data-start="68.35" data-end="72.90">
+    <div class="label"><i></i>Sin procesos claros</div>
+    <div class="abs serif" style="left:70px;top:200px;width:940px;font-size:76px;line-height:1.04" data-t="69.7" data-a="up">La IA trabaja por vos…</div>
+    <svg class="draw-layer" width="1080" height="1920">
+      <g data-t="68.6" data-a="pop" style="transform-origin:800px 560px">
+        <circle cx="800" cy="560" r="150" fill="#fff" stroke="var(--ink)" stroke-width="6"/>
+        <circle cx="800" cy="560" r="98" fill="none" stroke="var(--ink)" stroke-width="6"/>
+        <circle cx="800" cy="560" r="46" fill="var(--coral)"/></g>
+      <path class="ink" pathLength="1" data-t="70.3" data-a="draw" data-d="1.2" stroke-width="8" d="M150 1040 C 300 960, 420 820, 520 700 C 560 650, 520 560, 420 540 C 330 520, 250 470, 230 380"/>
+      <path class="ink" pathLength="1" data-t="71.45" data-a="draw" data-d=".2" stroke-width="8" d="M192 420 L230 380 L262 428"/>
+      <path class="mk" pathLength="1" data-t="71.9" data-a="draw" data-d=".2" d="M190 300 L290 400"/>
+      <path class="mk" pathLength="1" data-t="72.05" data-a="draw" data-d=".2" d="M290 300 L190 400"/>
+    </svg>
+    <div class="abs hand" style="left:0;width:1080px;top:1420px;text-align:center;font-size:96px" data-t="71.8" data-a="up">en la dirección equivocada</div>
+  </div>
+
+  <!-- ================= P19 · riesgos (split) ================= -->
+  <div class="scene" id="s_riesgos" data-mode="P" data-start="72.90" data-end="83.90">
+    <div class="card" style="left:70px;top:350px;width:940px;height:160px;padding:0 36px" data-t="73.2" data-a="up">
+      <div class="row" style="height:100%;gap:26px"><div class="ico">%I_CHAT%</div><div class="t1" style="font-size:42px;line-height:1.15">Responde sin saber<br>qué vendés</div></div></div>
+    <div class="card" style="left:70px;top:535px;width:940px;height:160px;padding:0 36px" data-t="76.5" data-a="up">
+      <div class="row" style="height:100%;gap:26px"><div class="ico">%I_MEGA%</div><div class="t1" style="font-size:42px;line-height:1.15">Comunica cosas que no<br>son de tu negocio</div></div></div>
+    <div class="card" style="left:70px;top:720px;width:940px;height:160px;padding:0 36px" data-t="80.6" data-a="up">
+      <div class="row" style="height:100%;gap:26px"><div class="ico">%I_FUNNEL%</div><div class="t1" style="font-size:42px;line-height:1.15">Sigue leads<br>sin filtro claro</div></div></div>
+    <svg class="draw-layer" width="1080" height="1000">
+      <path class="mk" pathLength="1" data-t="75.1" data-a="draw" data-d=".18" d="M900 395 L960 455"/><path class="mk" pathLength="1" data-t="75.25" data-a="draw" data-d=".18" d="M960 395 L900 455"/>
+      <path class="mk" pathLength="1" data-t="79.0" data-a="draw" data-d=".18" d="M900 580 L960 640"/><path class="mk" pathLength="1" data-t="79.15" data-a="draw" data-d=".18" d="M960 580 L900 640"/>
+      <path class="mk" pathLength="1" data-t="83.0" data-a="draw" data-d=".18" d="M900 765 L960 825"/><path class="mk" pathLength="1" data-t="83.15" data-a="draw" data-d=".18" d="M960 765 L900 825"/>
+    </svg>
+  </div>
+
+  <!-- ================= A21 · ordenar / delegar ================= -->
+  <div class="scene" id="s_final" data-mode="A" data-start="86.05" data-end="88.67">
+    <div class="label"><i></i>El orden importa</div>
+    <div class="abs row" style="left:70px;top:300px;gap:34px" data-t="86.2" data-a="up"><div class="num" style="position:static;background:var(--coral)">1</div><div class="serif" style="font-size:128px">Ordenar</div></div>
+    <svg class="draw-layer" width="1080" height="1920">
+      <path class="mk" pathLength="1" data-t="86.6" data-a="draw" data-d=".45" d="M250 470 C 450 455, 620 462, 760 478"/>
+      <path class="ink" pathLength="1" data-t="87.0" data-a="draw" data-d=".4" stroke-width="7" d="M150 560 C 130 650, 140 720, 160 800"/>
+      <path class="ink" pathLength="1" data-t="87.35" data-a="draw" data-d=".15" stroke-width="7" d="M125 765 L160 805 L192 762"/>
+    </svg>
+    <div class="abs row" style="left:70px;top:840px;gap:34px" data-t="87.6" data-a="up"><div class="num" style="position:static">2</div><div class="serif" style="font-size:128px">Delegar</div></div>
+    <div class="abs hand" style="left:0;width:1080px;top:1420px;text-align:center;font-size:84px;color:var(--ink)" data-t="88.1" data-a="up">a la IA</div>
+  </div>
+  </div><!-- /paper -->
+
+  <div id="subs"></div>
+  <div id="outro"><img src="assets/logotipo-agencia-blanco.svg"><p>Ordenamos antes de automatizar.</p></div>
+  <div id="flash"></div>
+</div>
+
+<script src="work/subs.js"></script>
+<script>
+// ---------- iconos ----------
+const S = (d, extra='') => `<svg viewBox="0 0 48 48" fill="none" stroke="#1A1917" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
+const SPARK = c => `<svg viewBox="0 0 48 48" width="48" height="48"><path d="M24 4 C25.5 16 32 22.5 44 24 C32 25.5 25.5 32 24 44 C22.5 32 16 25.5 4 24 C16 22.5 22.5 16 24 4Z" fill="${c}"/></svg>`;
+const ICONS = {
+  SPARK_W: SPARK('#fff'),
+  SPARK_W_BIG: SPARK('#fff').replace('width="48" height="48"','width="96" height="96"'),
+  I_MAIL: S('<rect x="6" y="11" width="36" height="26" rx="4"/><path d="M7 13l17 13 17-13"/>'),
+  I_VIDEO: S('<rect x="5" y="13" width="26" height="22" rx="4"/><path d="M31 21l11-6v18l-11-6z"/>'),
+  I_CAL: S('<rect x="6" y="9" width="36" height="32" rx="4"/><path d="M6 18h36M15 5v8M33 5v8"/><path d="M15 27h4M23 27h4M31 27h4M15 33h4M23 33h4"/>'),
+  I_SUN: S('<circle cx="24" cy="24" r="8"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/>','stroke="#D97757"'),
+  I_CHECK: S('<rect x="6" y="6" width="36" height="36" rx="6"/><path d="M15 24l6 6 12-13"/>'),
+  I_BELL: S('<path d="M12 34V22a12 12 0 0124 0v12l4 4H8z"/><path d="M20 42a4 4 0 008 0"/>'),
+  I_SEND: S('<path d="M42 6L20 28M42 6L28 42l-8-14-14-8z"/>'),
+  I_BOLT: S('<path d="M27 4L9 28h14l-2 16 18-24H25z"/>'),
+  I_BRAIN: S('<path d="M18 8a6 6 0 00-6 6 7 7 0 00-4 12 7 7 0 006 12 6 6 0 0010 2V10a6 6 0 00-6-2zM30 8a6 6 0 016 6 7 7 0 014 12 7 7 0 01-6 12 6 6 0 01-10 2"/>'),
+  I_PLUG: S('<path d="M17 6v10M31 6v10M11 16h26v8a13 13 0 01-26 0z M24 37v7"/>'),
+  I_CHAT: S('<path d="M6 10h36v22H20l-9 8v-8H6z"/>'),
+  I_MEGA: S('<path d="M8 20v8h6l18 10V10L14 20z"/><path d="M14 28l3 12h6l-3-12"/>'),
+  I_FUNNEL: S('<path d="M6 8h36L28 26v14l-8 4V26z"/>'),
+};
+const CHECK = t => `<svg width="86" height="86" viewBox="0 0 86 86" data-t="${t}" data-a="pop"><circle cx="43" cy="43" r="40" fill="#3E8E5E"/><path d="M26 44l11 11 23-24" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const paperEl = document.getElementById('paper');
+paperEl.innerHTML = paperEl.innerHTML
+  .replace(/%CHECK:([\d.]+)%/g, (_, t) => CHECK(t))
+  .replace(/%(\w+)%/g, (m, k) => ICONS[k] || m);
+
+// ---------- utilidades ----------
+const clamp = (x, a=0, b=1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eOut = k => 1 - Math.pow(1 - k, 3);
+const eInOut = k => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2;
+const eBack = k => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3*Math.pow(k-1,3) + c1*Math.pow(k-1,2); };
+const prog = (t, a, d) => clamp((t - a) / d);
+
+const SRC_END = 88.667;           // fin del video original
+const DURATION = 90.9;            // + cierre con logo
+window.DURATION = DURATION;
+
+// ---------- timeline de layouts ----------
+// S: orador pantalla completa · A: animación pantalla completa · P: pantalla dividida (orador arriba)
+const SEG = [
+  {s:0.00,  m:'S', z:[[0,1.0],[0.95,1.05],[1.0,1.24],[4.3,1.18]]},
+  {s:4.30,  m:'P'},
+  {s:7.75,  m:'A'},
+  {s:11.70, m:'P'},
+  {s:13.97, m:'A'},
+  {s:36.67, m:'S', z:[[36.67,1.10],[38.45,1.04],[38.55,1.26],[39.85,1.22]]},
+  {s:39.85, m:'P'},
+  {s:44.60, m:'S', z:[[44.6,1.0],[49.05,1.09]]},
+  {s:49.05, m:'A'},
+  {s:52.80, m:'P'},
+  {s:59.45, m:'S', z:[[59.45,1.16],[62.6,1.08]]},
+  {s:62.60, m:'A'},
+  {s:65.20, m:'S', z:[[65.2,1.02],[65.95,1.05],[66.05,1.25],[68.35,1.2]]},
+  {s:68.35, m:'A'},
+  {s:72.90, m:'P'},
+  {s:83.90, m:'S', z:[[83.9,1.04],[84.95,1.07],[85.05,1.27],[86.05,1.24]]},
+  {s:86.05, m:'A'},
+  {s:SRC_END, m:'O'},
+];
+const TR = 0.38;   // duración de las transiciones
+const paperTopFor = m => m === 'A' ? 0 : m === 'P' ? 990 : 1920;
+const spkYFor = m => m === 'P' ? -230 : 0;
+
+function zoomAt(seg, t) {
+  if (!seg.z) return 1;
+  const z = seg.z;
+  if (t <= z[0][0]) return z[0][1];
+  for (let i = 0; i < z.length - 1; i++) {
+    const [t0, v0] = z[i], [t1, v1] = z[i+1];
+    if (t <= t1) { const k = (t - t0) / (t1 - t0); return lerp(v0, v1, (t1 - t0) < .2 ? eOut(k) : eInOut(k)); }
+  }
+  return z[z.length-1][1];
+}
+function segIndex(t) { let i = 0; while (i + 1 < SEG.length && t >= SEG[i+1].s) i++; return i; }
+
+// ---------- escenas ----------
+const scenes = [...document.querySelectorAll('.scene')].map(el => ({
+  el, mode: el.dataset.mode, start: +el.dataset.start, end: +el.dataset.end,
+  items: [...el.querySelectorAll('[data-t]')],
+}));
+
+function animItem(it, t) {
+  const t0 = +it.dataset.t, a = it.dataset.a, d = +(it.dataset.d || (a === 'draw' ? .5 : .42));
+  const k = prog(t, t0, d);
+  if (a === 'draw') { it.style.strokeDasharray = '1 1.02'; it.style.strokeDashoffset = (1 - eOut(k)).toFixed(4); return; }
+  if (a === 'up')   { it.style.opacity = eOut(k); it.style.transform = `translateY(${(1-eOut(k))*46}px)`; return; }
+  if (a === 'fade') { it.style.opacity = k; return; }
+  if (a === 'pop')  { const s = k <= 0 ? .5 : lerp(.5, 1, eBack(k)); it.style.opacity = clamp(k*2.5); it.style.transform = `scale(${s})`; if (it instanceof SVGElement) { it.style.transformBox = 'fill-box'; it.style.transformOrigin = 'center'; } return; }
+}
+
+function renderScene(sc, t) {
+  const el = sc.el;
+  // visible dentro de su tramo; al salir hacia otra animación A, sale hacia arriba
+  const next = SEG[segIndex(sc.end + .001)];
+  let op = 0, dy = 0;
+  if (t >= sc.start && t < sc.end) { op = 1; }
+  else if (t >= sc.end && t < sc.end + TR) {
+    if (next.m === 'A' && sc.mode === 'A') { const k = eOut(prog(t, sc.end, .28)); op = 1 - k; dy = -80 * k; }
+    else if (next.m === 'A' || next.m === 'P') { op = 1 - eOut(prog(t, sc.end, .16)); }   // cambia el contenido del papel
+    else op = 1;                         // la cortina se lleva la escena
+  }
+  // entrada A→A: subir desde abajo
+  const prev = SEG[segIndex(sc.start - .001)];
+  if (t >= sc.start && sc.start > 0 && prev.m === 'A' && sc.mode === 'A' && t < sc.start + .3) {
+    const k = eOut(prog(t, sc.start, .3)); op = k; dy = 90 * (1 - k);
+  }
+  el.style.opacity = op;
+  el.style.transform = `translateY(${dy}px)`;
+  if (op <= 0) return;
+  for (const it of sc.items) animItem(it, t);
+  // extras
+  el.querySelectorAll('[data-blink]').forEach(b => b.style.opacity = (Math.floor(t * 2.2) % 2) ? 0 : 1);
+  el.querySelectorAll('[data-pulse]').forEach(b => { const p = (Math.sin(t * 6) + 1) / 2; b.style.boxShadow = `0 0 0 ${p*10}px rgba(91,214,138,${.45 - p*.35})`; });
+  el.querySelectorAll('[data-bar]').forEach(b => {
+    const [a, z] = b.dataset.bar.split(',').map(Number); const k = eInOut(prog(t, a, z - a));
+    b.style.width = (k * 100).toFixed(1) + '%';
+    const card = b.closest('.card');
+    card.querySelector('[data-pct]').textContent = Math.round(k * 100) + '%';
+    const st = card.querySelector('[data-status]');
+    st.textContent = k >= 1 ? '✓ Listo para revisar' : 'Duet está trabajando…';
+    st.style.color = k >= 1 ? 'var(--green)' : 'var(--muted)';
+  });
+  el.querySelectorAll('[data-toggle]').forEach(tg => {
+    const k = eOut(prog(t, +tg.dataset.toggle, .25));
+    tg.style.background = k > .5 ? 'var(--green)' : '#D6D1C4';
+    tg.querySelector('b').style.transform = `translateX(${k * 52}px)`;
+  });
+  el.querySelectorAll('[data-approve]').forEach(b => {
+    const tc = +b.dataset.approve, k = prog(t, tc, .12), k2 = prog(t, tc + .12, .2);
+    b.style.transform = `scale(${1 - .06 * Math.sin(Math.PI * k)})`;
+    if (t >= tc + .1) { b.style.background = 'var(--green)'; b.textContent = '✓ Aprobado'; }
+    else { b.style.background = 'var(--ink)'; b.textContent = 'Aprobar'; }
+  });
+  el.querySelectorAll('[data-cursor]').forEach(c => {
+    const [a, z] = c.dataset.cursor.split(',').map(Number); const k = eInOut(prog(t, a, z - a));
+    const x = lerp(1000, 800, k), y = lerp(1300, 900, k) + (t > z && t < z + .15 ? 6 : 0);
+    c.setAttribute('transform', `translate(${x} ${y})`); c.style.opacity = clamp((t - a) * 5);
+  });
+  el.querySelectorAll('[data-lid]').forEach(l => {          // laptop que se apaga
+    const k = eInOut(prog(t, 13.1, .45));
+    l.parentNode.querySelector('[data-screen]').setAttribute('fill', k > .3 ? '#1E1D1B' : '#FFF8EC');
+  });
+}
+
+// ---------- subtítulos ----------
+const subsEl = document.getElementById('subs');
+let lastChunk = -1;
+function renderSubs(t) {
+  let idx = -1;
+  for (let i = 0; i < SUBS.length; i++) if (t >= SUBS[i].s && t < SUBS[i].e) { idx = i; break; }
+  if (t >= SRC_END) idx = -1;
+  if (idx !== lastChunk) {
+    subsEl.innerHTML = idx < 0 ? '' : SUBS[idx].w.map(w => `<span>${w.w}</span>`).join(' ');
+    lastChunk = idx;
+  }
+  if (idx < 0) return;
+  const c = SUBS[idx], k = eBack(prog(t, c.s, .14));
+  subsEl.style.transform = `translateY(-50%) scale(${lerp(.86, 1, k)})`;
+  [...subsEl.children].forEach((sp, i) => sp.classList.toggle('on', t >= c.w[i].s && (i === c.w.length - 1 || t < c.w[i+1].s)));
+}
+
+// ---------- render de un cuadro ----------
+const spk = document.getElementById('spk'), frame = document.getElementById('frame'), shade = document.getElementById('spkShade');
+const outro = document.getElementById('outro'), flash = document.getElementById('flash');
+
+function layoutAt(i, t) {
+  const seg = SEG[i];
+  return { top: paperTopFor(seg.m), y: spkYFor(seg.m), z: seg.m === 'S' ? zoomAt(seg, t) : (seg.m === 'P' ? 1.0 : 1.12) };
+}
+
+async function seek(t) {
+  const i = segIndex(t), seg = SEG[i], prev = SEG[Math.max(0, i - 1)];
+  const cur = layoutAt(i, t);
+  let top = cur.top, y = cur.y, z = cur.z, pScale = 1, pOp = 1;
+  const u = t - seg.s;
+  if (i > 0 && u < TR && seg.m !== 'O') {
+    const from = layoutAt(i - 1, seg.s);
+    const k = eInOut(u / TR);
+    if (prev.m === 'A' && seg.m === 'S') {            // "pop": el papel se agranda y desaparece, orador entra con zoom
+      top = 0; pScale = lerp(1, 1.12, eOut(u / TR)); pOp = 1 - eOut(u / TR);
+      z = lerp(cur.z + .25, cur.z, eOut(u / TR));
+    } else {                                           // cortina
+      top = lerp(from.top, cur.top, k); y = lerp(from.y, cur.y, k); z = lerp(from.z, cur.z, k);
+    }
+  }
+  // orador
+  const srcT = Math.min(t, SRC_END - 1/30);
+  const fi = Math.min(2661, Math.max(1, Math.round(srcT * 30) + 1));
+  const src = `work/f${String(fi).padStart(5, '0')}.jpg`;
+  if (!frame.src.endsWith(src)) { frame.src = src; try { await frame.decode(); } catch (e) {} }
+  spk.style.transform = `translateY(${y}px) scale(${z})`;
+  const spkVisible = top > 0 || pOp < 1;
+  spk.style.visibility = spkVisible ? 'visible' : 'hidden';
+  shade.style.top = (top - 260) + 'px'; shade.style.opacity = top < 1920 && top > 0 ? 1 : 0;
+  // papel
+  paperEl.style.top = top + 'px';
+  paperEl.style.transform = `scale(${pScale})`;
+  paperEl.style.opacity = pOp;
+  paperEl.style.borderRadius = top > 0 ? '54px 54px 0 0' : '0';
+  paperEl.style.visibility = top >= 1920 ? 'hidden' : 'visible';
+  for (const sc of scenes) renderScene(sc, t);
+  renderSubs(t);
+  // flash corto al entrar al bloque sin imagen y al volver
+  const fl = [13.97, 36.67].map(x => clamp(1 - Math.abs(t - x) / .12) * .35);
+  flash.style.opacity = Math.max(...fl);
+  // cierre
+  const ko = eOut(prog(t, SRC_END, .45));
+  outro.style.opacity = ko;
+  outro.querySelector('img').style.transform = `scale(${lerp(.85, 1, eBack(prog(t, SRC_END + .1, .6)))})`;
+  outro.querySelector('p').style.opacity = eOut(prog(t, SRC_END + .6, .5));
+  outro.querySelector('p').style.transform = `translateY(${(1 - eOut(prog(t, SRC_END + .6, .5))) * 30}px)`;
+}
+window.seek = seek;
+
+// vista previa en el navegador
+if (!location.search.includes('capture')) {
+  const t0 = performance.now(); const st = +(new URLSearchParams(location.search).get('t') || 0);
+  (async function loop() { await seek((st + (performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>
