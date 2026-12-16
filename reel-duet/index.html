@@ -31,7 +31,9 @@ html,body{background:#000}
 .label{position:absolute;left:70px;top:120px;display:flex;align-items:center;gap:16px;
   font:600 34px Inter;color:var(--muted);letter-spacing:.5px}
 .label i{width:16px;height:16px;border-radius:50%;background:var(--coral);display:block}
-.serif{font-family:'Source Serif 4',Georgia,serif;font-weight:600;letter-spacing:-1px}
+.cserif{font-family:'Source Serif 4',Georgia,serif;font-weight:600;letter-spacing:-1px}
+.serif{font-family:'Arial Black',Arial,sans-serif;letter-spacing:-2px;line-height:1.02;color:var(--ink)}
+.serif em{font-family:'Arial R',Arial,sans-serif;font-style:italic;font-weight:400;color:var(--blue);letter-spacing:-2px}
 .note{font-family:'Arial Black',Arial,sans-serif;color:var(--ink);letter-spacing:-.5px;line-height:1.05}
 .note em,.em{font-family:'Arial R',Arial,sans-serif;font-style:italic;font-weight:400;color:var(--blue);letter-spacing:-1px}
 .x{stroke:var(--red)!important}
@@ -48,7 +50,7 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
 .mk{fill:none;stroke:var(--marker);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 .ink{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .num{position:absolute;left:70px;top:210px;width:120px;height:120px;border-radius:6px;background:var(--ink);color:#fff;
-  font:700 72px 'Source Serif 4';display:flex;align-items:center;justify-content:center}
+  font:72px 'Arial Black';display:flex;align-items:center;justify-content:center}
 .toggle{width:120px;height:68px;border-radius:999px;background:#D6D1C4;position:relative;flex:none}
 .toggle b{position:absolute;left:6px;top:6px;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.2)}
 .btn{flex:1;height:110px;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 40px Inter}
@@ -100,7 +102,7 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
   <!-- ================= A3 · lee mails / meetings / calendario ================= -->
   <div class="scene" id="s_tareas" data-mode="A" data-start="7.75" data-end="11.70">
     <div class="abs" style="left:70px;top:180px;width:940px" >
-      <div class="serif" style="font-size:84px;line-height:1.02" data-t="7.80" data-a="up">Trabaja aunque<br>no le escribas</div>
+      <div class="serif" style="font-size:74px" data-t="7.80" data-a="up">Trabaja aunque<br><em>no le escribas.</em></div>
     </div>
     <div class="card" style="left:70px;top:420px;width:940px;height:160px;padding:0 40px" data-t="7.90" data-a="up">
       <div class="row" style="height:100%"><div class="ico">%I_MAIL%</div><div class="t1">Lee tus mails</div><div style="margin-left:auto">%CHECK:8.4%</div></div></div>
@@ -132,10 +134,10 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
 
   <!-- ================= A5 · 3 cosas ================= -->
   <div class="scene" id="s_tres" data-mode="A" data-start="13.97" data-end="16.95">
-    <div class="abs serif" style="left:0;width:1080px;top:180px;text-align:center;font-size:640px;line-height:1;color:var(--ink)" data-t="14.2" data-a="pop">3</div>
+    <div class="abs serif" style="left:0;width:1080px;top:180px;text-align:center;font-size:600px;line-height:1.05;color:var(--ink)" data-t="14.2" data-a="pop">3</div>
     <svg class="draw-layer" width="1080" height="1920"><path class="mk" pathLength="1" data-t="14.55" data-a="draw" data-d=".6"
       d="M560 250 C 330 240, 260 420, 300 640 C 340 860, 760 880, 810 640 C 850 440, 760 250, 520 262"/></svg>
-    <div class="abs serif" style="left:0;width:1080px;top:930px;text-align:center;font-size:82px" data-t="14.8" data-a="up">cosas importantes</div>
+    <div class="abs serif" style="left:0;width:1080px;top:930px;text-align:center;font-size:76px" data-t="14.8" data-a="up">cosas <em>importantes</em></div>
     <div class="abs row" style="left:0;width:1080px;top:1250px;justify-content:center;gap:40px">
       <div class="chip" style="background:var(--card);border:2px solid var(--line)" data-t="15.3" data-a="up">01 · Resumen</div>
       <div class="chip" style="background:var(--card);border:2px solid var(--line)" data-t="15.5" data-a="up">02 · Tareas</div>
@@ -148,7 +150,7 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
   <!-- ================= A6 · 1 resumen mañana ================= -->
   <div class="scene" id="s_resumen" data-mode="A" data-start="16.95" data-end="21.45">
     <div class="num" data-t="17.1" data-a="pop">1</div>
-    <div class="abs serif" style="left:230px;top:212px;font-size:76px;line-height:1.02" data-t="17.3" data-a="up">Resumen de<br>la mañana</div>
+    <div class="abs serif" style="left:230px;top:212px;font-size:66px" data-t="17.3" data-a="up">Resumen de<br><em>la mañana</em></div>
     <div class="card" style="left:70px;top:400px;width:940px;padding:40px 44px" data-t="18.4" data-a="up">
       <div class="row" style="justify-content:space-between;margin-bottom:34px">
         <div class="row" style="gap:20px"><div class="ico" style="background:#FCE7C8">%I_SUN%</div><div class="t1">Buenos días</div></div>
@@ -164,7 +166,7 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
   <!-- ================= A7 · 2 tareas ================= -->
   <div class="scene" id="s_delegar" data-mode="A" data-start="21.45" data-end="25.75">
     <div class="num" data-t="21.6" data-a="pop">2</div>
-    <div class="abs serif" style="left:230px;top:212px;font-size:76px;line-height:1.02" data-t="21.8" data-a="up">Le pasás<br>tareas</div>
+    <div class="abs serif" style="left:230px;top:212px;font-size:66px" data-t="21.8" data-a="up">Le pasás<br><em>tareas</em></div>
     <div class="card" style="left:70px;top:440px;width:940px;padding:40px 44px" data-t="22.5" data-a="up">
       <div class="t2" style="margin-bottom:12px">Tarea asignada a Duet</div>
       <div class="t1" style="margin-bottom:34px">Armar la propuesta para el cliente</div>
@@ -192,7 +194,7 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
   <!-- ================= A8 · 3 reglas ================= -->
   <div class="scene" id="s_reglas" data-mode="A" data-start="25.75" data-end="32.40">
     <div class="num" data-t="25.95" data-a="pop">3</div>
-    <div class="abs serif" style="left:230px;top:212px;font-size:76px;line-height:1.02" data-t="26.7" data-a="up">Vos ponés<br>las reglas</div>
+    <div class="abs serif" style="left:230px;top:212px;font-size:66px" data-t="26.7" data-a="up">Vos ponés<br><em>las reglas</em></div>
     <div class="card" style="left:70px;top:460px;width:940px;padding:40px 44px" data-t="28.0" data-a="up">
       <div class="row"><div class="ico">%I_BELL%</div>
         <div style="flex:1"><div class="t1" style="font-size:44px">“Avisame si cerramos tal venta”</div></div></div>
@@ -213,13 +215,13 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
         <div class="ico" style="width:78px;height:78px;border-radius:18px;background:var(--claude)">%SPARK_W%</div>
         <div style="font:700 38px Inter">Duet necesita tu aprobación</div></div>
       <div class="t2" style="margin-bottom:10px">Pago a proveedor</div>
-      <div class="serif" style="font-size:110px;margin-bottom:40px">US$ 1.250</div>
+      <div class="serif" style="font-size:100px;margin-bottom:40px">US$ 1.250</div>
       <div class="row" style="gap:24px">
         <div class="btn" style="background:#ECE6DA;color:var(--ink)">Rechazar</div>
         <div class="btn" style="background:var(--ink);color:#fff" data-approve="36.05">Aprobar</div></div>
     </div>
     <svg class="draw-layer" width="1080" height="1920">
-      <path class="mk" pathLength="1" data-t="35.1" data-a="draw" data-d=".55" d="M560 735 C 860 700, 1050 760, 1020 850 C 990 950, 600 950, 540 870 C 500 800, 640 745, 800 742"/>
+      <path class="mk" pathLength="1" data-t="35.1" data-a="draw" data-d=".55" d="M560 640 C 860 605, 1050 665, 1020 755 C 990 855, 600 855, 540 775 C 500 705, 640 650, 800 647"/>
       <g data-cursor="35.3,36.0"><path d="M0 0 L0 64 L17 48 L29 76 L41 70 L29 44 L52 44 Z" fill="#1A1917" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>
     </svg>
     <div class="abs note" style="left:0;width:1080px;top:1250px;text-align:center;font-size:64px" data-t="35.2" data-a="up">Te consulta <em>antes.</em></div>
@@ -245,7 +247,7 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
         <defs><clipPath id="cc"><circle cx="120" cy="120" r="112"/></clipPath></defs>
         <g clip-path="url(#cc)"><rect width="240" height="80" fill="#74ACDF"/><rect y="80" width="240" height="80" fill="#fff"/><rect y="160" width="240" height="80" fill="#74ACDF"/>
         <circle cx="120" cy="120" r="22" fill="#F6B40E"/></g><circle cx="120" cy="120" r="112" fill="none" stroke="#E2DDD1" stroke-width="4"/></svg>
-      <div class="serif" style="font-size:96px;margin-bottom:34px">Argentina</div>
+      <div class="serif" style="font-size:88px;margin-bottom:34px">Argentina</div>
       <div class="chip" style="background:#DDF0E3;color:var(--green);font-size:44px;padding:18px 36px" data-t="50.9" data-a="pop">✓ Ya disponible</div>
     </div>
     <div class="abs" style="left:0;width:1080px;top:1255px;text-align:center;font:600 64px Inter;color:var(--muted)" data-t="51.6" data-a="up">Lista de espera</div>
@@ -255,22 +257,22 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
   <!-- ================= P14 · créditos (split) ================= -->
   <div class="scene" id="s_creditos" data-mode="P" data-start="52.80" data-end="59.45">
     <div class="abs" style="left:70px;top:240px;width:560px;height:360px;border-radius:18px;background:var(--ink);color:#fff;padding:40px;overflow:hidden" data-t="55.8" data-a="pop">
-      <div style="position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:var(--blue)"></div>
+      <div style="position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:var(--claude)"></div>
       <div style="font:600 30px Inter;opacity:.7;margin-bottom:14px;position:relative">Perfiles seleccionados</div>
-      <div class="serif" style="font-size:66px;line-height:1.02;position:relative">Créditos<br>promocionales</div>
-      <div style="position:absolute;left:40px;bottom:34px;font:700 38px Inter;color:#6E9BFF">+ gratis</div>
+      <div class="cserif" style="font-size:66px;line-height:1.02;position:relative">Créditos<br>promocionales</div>
+      <div style="position:absolute;left:40px;bottom:34px;font:700 38px Inter;color:var(--claude)">+ gratis</div>
     </div>
     <div class="card" style="left:670px;top:250px;width:340px;height:340px;overflow:hidden;text-align:center" data-t="58.3" data-a="pop">
       <div style="background:var(--blue);color:#fff;font:700 40px Inter;padding:18px 0;letter-spacing:4px">ENE</div>
       <div class="t2" style="margin-top:14px">hasta el</div>
-      <div class="serif" style="font-size:150px;line-height:1">8</div>
+      <div class="serif" style="font-size:140px;line-height:1.05">8</div>
     </div>
     <svg class="draw-layer" width="1080" height="1000"><path class="mk" pathLength="1" data-t="58.85" data-a="draw" data-d=".5" d="M840 226 C 1040 226, 1062 420, 1042 560 C 1012 650, 692 650, 660 560 C 630 420, 660 236, 880 220"/></svg>
   </div>
 
   <!-- ================= A16 · gráfico ================= -->
   <div class="scene" id="s_grafico" data-mode="A" data-start="62.60" data-end="65.20">
-    <div class="abs serif" style="left:70px;top:200px;width:940px;font-size:76px;line-height:1.04" data-t="62.7" data-a="up">Un agente rinde según lo que sabe de vos</div>
+    <div class="abs serif" style="left:70px;top:200px;width:940px;font-size:66px" data-t="62.7" data-a="up">Un agente rinde según <em>lo que sabe de vos.</em></div>
     <svg class="draw-layer" width="1080" height="1920">
       <path class="ink" pathLength="1" data-t="62.9" data-a="draw" data-d=".35" d="M150 430 L150 960 L960 960" stroke-width="7"/>
       <path class="mk" pathLength="1" data-t="63.4" data-a="draw" data-d="1.1" d="M160 930 C 380 920, 520 870, 640 730 C 740 610, 820 510, 930 460" stroke-width="12"/>
@@ -282,7 +284,7 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
 
   <!-- ================= A18 · dirección equivocada ================= -->
   <div class="scene" id="s_direccion" data-mode="A" data-start="68.35" data-end="72.90">
-    <div class="abs serif" style="left:70px;top:200px;width:940px;font-size:76px;line-height:1.04" data-t="69.7" data-a="up">La IA trabaja por vos…</div>
+    <div class="abs serif" style="left:70px;top:200px;width:940px;font-size:66px" data-t="69.7" data-a="up">La IA trabaja <em>por vos…</em></div>
     <svg class="draw-layer" width="1080" height="1920">
       <g data-t="68.6" data-a="pop" style="transform-origin:800px 560px">
         <circle cx="800" cy="560" r="150" fill="#fff" stroke="var(--ink)" stroke-width="6"/>
@@ -313,13 +315,13 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
 
   <!-- ================= A21 · ordenar / delegar ================= -->
   <div class="scene" id="s_final" data-mode="P" data-start="86.05" data-end="88.20">
-    <div class="abs row" style="left:80px;top:235px;gap:28px" data-t="86.2" data-a="up"><div class="num" style="position:static;width:100px;height:100px;font-size:60px;background:var(--blue)">1</div><div class="serif" style="font-size:96px">Ordenar</div></div>
+    <div class="abs row" style="left:80px;top:235px;gap:28px" data-t="86.2" data-a="up"><div class="num" style="position:static;width:100px;height:100px;font-size:56px;background:var(--blue)">1</div><div class="serif" style="font-size:84px">Ordenar</div></div>
     <svg class="draw-layer" width="1080" height="1000">
       <path class="mk" pathLength="1" data-t="86.6" data-a="draw" data-d=".45" d="M210 352 C 360 340, 500 344, 612 356"/>
       <path class="ink" pathLength="1" data-t="87.05" data-a="draw" data-d=".3" stroke-width="7" d="M130 360 C 124 380, 126 395, 130 412"/>
       <path class="ink" pathLength="1" data-t="87.3" data-a="draw" data-d=".12" stroke-width="7" d="M112 394 L130 416 L148 394"/>
     </svg>
-    <div class="abs row" style="left:80px;top:430px;gap:28px" data-t="87.55" data-a="up"><div class="num" style="position:static;width:100px;height:100px;font-size:60px">2</div><div class="serif" style="font-size:96px">Delegar</div>
+    <div class="abs row" style="left:80px;top:430px;gap:28px" data-t="87.55" data-a="up"><div class="num" style="position:static;width:100px;height:100px;font-size:56px">2</div><div class="serif" style="font-size:84px">Delegar</div>
       <div class="em" style="font-size:80px;margin-left:6px" data-t="88.0" data-a="up">a la IA.</div></div>
   </div>
   </div><!-- /paper -->
@@ -469,7 +471,7 @@ function renderScene(sc, t) {
   });
   el.querySelectorAll('[data-cursor]').forEach(c => {
     const [a, z] = c.dataset.cursor.split(',').map(Number); const k = eInOut(prog(t, a, z - a));
-    const x = lerp(1000, 800, k), y = lerp(1300, 900, k) + (t > z && t < z + .15 ? 6 : 0);
+    const x = lerp(1000, 800, k), y = lerp(1200, 745, k) + (t > z && t < z + .15 ? 6 : 0);
     c.setAttribute('transform', `translate(${x} ${y})`); c.style.opacity = clamp((t - a) * 5);
   });
   el.querySelectorAll('[data-lid]').forEach(l => {          // laptop que se apaga

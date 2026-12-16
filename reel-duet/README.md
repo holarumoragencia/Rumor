@@ -12,7 +12,7 @@ Resultado: `out/reel-claude-duet.mp4`.
   (centro a 1110 px). El zoom se ancla en el mentón, así la cara nunca baja hasta los subtítulos.
   La palabra que se dice va en una pastilla azul Rumor.
 - Zona segura: el contenido de las animaciones queda arriba de 1580 px (abajo lo tapa la interfaz de Instagram).
-- Animaciones: fondo crema Rumor liso con esferas azules difuminadas detrás; tarjetas en vidrio (glass de la landing),
+- Animaciones: fondo crema Rumor liso con esferas azules difuminadas detrás; tarjetas en vidrio (glass de la landing). Títulos en Arial Black + itálica azul; la serif queda solo en la card de créditos (estilo Claude, con círculo naranja),
   radios de 6 y 18 px como la web. Notas en Arial Black + Arial Italic azul (como "con nosotros" de la landing).
   El logo de Duet queda en el naranja original. Cruces y tachados en rojo.
 - "Claude Duet" al inicio: más grande (96 px) y entra letra por letra.
