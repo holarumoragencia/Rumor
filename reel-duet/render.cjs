@@ -10,7 +10,7 @@ const argv = process.argv.slice(2), arg = k => { const i = argv.indexOf('--' + k
 const FPS = 30, WORKERS = Number(arg('workers') || 4);
 const DIR = __dirname, OUT = path.join(DIR, 'out'), FR = path.join(DIR, 'work', 'render');
 const VOICE = arg('voice') || path.join(DIR, 'work', 'source.mp4');
-const MUSIC = arg('music') || path.join(DIR, 'work', 'music.mp3');
+const MUSIC = arg('music') || path.join(DIR, 'work', 'music.wav');
 
 async function openPage(browser) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
@@ -41,6 +41,8 @@ const shot = (page, t, file, type = 'jpeg') => page.evaluate(t => window.seek(t)
   }
   const duration = await (await openPage(browser)).evaluate(() => window.DURATION);
   const total = Math.round(duration * FPS);
+  if (arg('audio-only')) await browser.close();   // reusa los cuadros ya renderizados en work/render
+  else {
   fs.rmSync(FR, { recursive: true, force: true }); fs.mkdirSync(FR, { recursive: true });
   let done = 0;
   await Promise.all([...Array(WORKERS)].map(async (_, w) => {
@@ -52,6 +54,7 @@ const shot = (page, t, file, type = 'jpeg') => page.evaluate(t => window.seek(t)
   }));
   await browser.close();
   console.log(`\r${total}/${total} cuadros`);
+  }
 
   // Audio: voz normalizada + música baja que además se "agacha" cuando habla (sidechain)
   const file = path.join(OUT, 'reel-claude-duet.mp4');

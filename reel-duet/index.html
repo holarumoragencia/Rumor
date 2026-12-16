@@ -314,15 +314,13 @@ svg.draw-layer{position:absolute;left:0;top:0;overflow:visible}
   </div>
 
   <!-- ================= A21 · ordenar / delegar ================= -->
-  <div class="scene" id="s_final" data-mode="P" data-start="86.05" data-end="88.20">
+  <div class="scene" id="s_final" data-mode="P" data-start="86.05" data-end="87.35">
     <div class="abs row" style="left:80px;top:235px;gap:28px" data-t="86.2" data-a="up"><div class="num" style="position:static;width:100px;height:100px;font-size:56px;background:var(--blue)">1</div><div class="serif" style="font-size:84px">Ordenar</div></div>
     <svg class="draw-layer" width="1080" height="1000">
       <path class="mk" pathLength="1" data-t="86.6" data-a="draw" data-d=".45" d="M210 352 C 360 340, 500 344, 612 356"/>
       <path class="ink" pathLength="1" data-t="87.05" data-a="draw" data-d=".3" stroke-width="7" d="M130 360 C 124 380, 126 395, 130 412"/>
       <path class="ink" pathLength="1" data-t="87.3" data-a="draw" data-d=".12" stroke-width="7" d="M112 394 L130 416 L148 394"/>
     </svg>
-    <div class="abs row" style="left:80px;top:430px;gap:28px" data-t="87.55" data-a="up"><div class="num" style="position:static;width:100px;height:100px;font-size:56px">2</div><div class="serif" style="font-size:84px">Delegar</div>
-      <div class="em" style="font-size:80px;margin-left:6px" data-t="88.0" data-a="up">a la IA.</div></div>
   </div>
   </div><!-- /paper -->
   </div><!-- /comp -->
@@ -368,8 +366,8 @@ const eBack = k => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3*Math.pow(k-1
 const prog = (t, a, d) => clamp((t - a) / d);
 
 const SRC_END = 88.667;           // fin del video original
-const DURATION = 90.9;            // + cierre con la R de Rumor
-const OUT0 = 88.55;               // arranca el cierre
+const DURATION = 89.6;            // + cierre con la R de Rumor
+const OUT0 = 87.98;               // arranca el cierre
 window.DURATION = DURATION;
 
 // ---------- timeline de layouts ----------
@@ -392,7 +390,7 @@ const SEG = [
   {s:72.90, m:'P'},
   {s:83.90, m:'S', z:[[83.9,1.04],[84.95,1.07],[85.05,1.27],[86.05,1.24]]},
   {s:86.05, m:'P'},
-  {s:88.20, m:'S', z:[[88.2,1.06],[90.9,1.14]]},
+  {s:87.35, m:'S', z:[[87.35,1.08],[87.74,1.1],[87.84,1.26],[89.6,1.45]]},
 ];
 const TR = 0.4;   // duración de las transiciones
 const paperTopFor = m => m === 'A' ? 0 : m === 'P' ? 960 : 1920;
@@ -529,9 +527,9 @@ function outroClip(t) {
   const u = t - OUT0, cx = 540, cy = BOX.y + 540;
   let pts, ang = 0, sc = 1;
   const SQ = P_SQ.map(toPx), RR = P_R.map(toPx);
-  if (u < .55) { const k = eInOut(u / .55); pts = FULL.map((p, i) => [lerp(p[0], SQ[i][0], k), lerp(p[1], SQ[i][1], k)]); ang = lerp(0, -6, k); }
-  else if (u < 1.2) { const k = eInOut((u - .55) / .65); pts = SQ.map((p, i) => [lerp(p[0], RR[i][0], k), lerp(p[1], RR[i][1], k)]); ang = lerp(-6, 0, k); }
-  else { pts = RR; const k = eInOut(prog(u, 1.5, .45)); sc = 1 - k; }
+  if (u < .32) { const k = eInOut(u / .32); pts = FULL.map((p, i) => [lerp(p[0], SQ[i][0], k), lerp(p[1], SQ[i][1], k)]); ang = lerp(0, -8, k); }
+  else if (u < .7) { const k = eInOut((u - .32) / .38); pts = SQ.map((p, i) => [lerp(p[0], RR[i][0], k), lerp(p[1], RR[i][1], k)]); ang = lerp(-8, 0, k); }
+  else { pts = RR; const k = eInOut(prog(u, .82, .3)); sc = 1 - k; }
   pts = pts.map(([x, y]) => rot([cx + (x - cx) * sc, cy + (y - cy) * sc], ang * Math.PI / 180, cx, cy));
   return 'polygon(' + pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',') + ')';
 }
@@ -590,7 +588,6 @@ async function seek(t) {
   const clip = outroClip(t);
   comp.style.clipPath = clip || 'none';
   stage.style.background = clip ? 'var(--blue)' : '#141413';
-  if (clip) subsEl.innerHTML = '', lastChunk = -2;
 }
 window.seek = seek;
 
