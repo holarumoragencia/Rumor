@@ -6,10 +6,14 @@ Resultado: `out/reel-claude-duet.mp4`.
 ## Edición
 - Tres layouts que se alternan: **orador en pantalla completa** (con viñeta y zooms de golpe en las frases clave),
   **animación en pantalla completa** (todo el tramo sin imagen 14–36,7 s) y **pantalla dividida** (orador arriba, animación abajo).
-- Transiciones: cortina de papel que sube o baja; de animación a orador, el papel se agranda y desaparece.
-- Subtítulos: Arial Black, mayúsculas, posición fija (centro a 1230 px, por debajo de la barba también con zoom),
-  palabra que se dice resaltada en coral.
-- Animaciones con estilo de tarjetas de producto + trazos a mano (Caveat) en rojo marcador.
+- Transiciones: cortina de papel que sube o baja hacia la pantalla dividida; entre orador y animación a pantalla completa,
+  zoom con desenfoque y fundido.
+- Subtítulos: Arial Black 55 px (equivale a 55 en Premiere con secuencia 1080×1920), en minúsculas, posición fija
+  (centro a 1110 px). El zoom se ancla en el mentón, así la cara nunca baja hasta los subtítulos.
+  La palabra que se dice va en una pastilla azul Rumor.
+- Zona segura: el contenido de las animaciones queda arriba de 1580 px (abajo lo tapa la interfaz de Instagram).
+- Animaciones: tarjetas tipo app sobre crema Rumor, acentos en azul Rumor, notas a mano (Caveat) en negro
+  con subrayados azules; las cruces y tachados en rojo.
 - Audio: voz normalizada a -14 LUFS; música de fondo baja que se reduce sola cuando él habla; cierre con logo Rumor.
 
 ## Rehacer

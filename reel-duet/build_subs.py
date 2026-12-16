@@ -10,15 +10,29 @@ words=[]
 for w in W:
     t=w['w'].strip(); t=byTime.get(round(w['s'],2),fix.get(t,t))
     words.append({'w':t,'s':round(w['s'],2),'e':round(w['e'],2),'f':w['first']})
-chunks=[];cur=[]
-def flush():
-    global cur
-    if cur: chunks.append(cur); cur=[]
-for i,w in enumerate(words):
-    if cur and (len(' '.join(x['w'] for x in cur+[w]))>16 or w['f'] or w['s']-cur[-1]['e']>0.35): flush()
+# 1) frases: se corta en puntuación o pausas > 0,35 s
+phrases=[];cur=[]
+for w in words:
+    if cur and w['s']-cur[-1]['e']>0.35: phrases.append(cur); cur=[]
     cur.append(w)
-    if w['w'][-1] in '.,:?' : flush()
-flush()
+    if w['w'][-1] in '.,:?': phrases.append(cur); cur=[]
+if cur: phrases.append(cur)
+# 2) cada frase en bloques parejos de hasta MAX caracteres
+MAX=22
+L=lambda ws: len(' '.join(x['w'] for x in ws))
+chunks=[]
+for p in phrases:
+    n=1
+    while True:
+        # partir p en n bloques lo más parejos posible (por caracteres)
+        tot=L(p); parts=[];c=[]
+        for w in p:
+            if c and L(c+[w])>tot/n+4 and len(parts)<n-1: parts.append(c); c=[]
+            c.append(w)
+        parts.append(c)
+        if all(L(x)<=MAX for x in parts) or n>6: break
+        n+=1
+    chunks+=parts
 # fusionar bloques de 1 palabra corta con el siguiente si entra
 out=[]
 for i,c in enumerate(chunks):
