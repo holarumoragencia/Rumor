@@ -497,16 +497,10 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
   font-family: var(--wide); font-weight: 700; text-transform: uppercase; font-size: clamp(22px, 2.6vw, 40px); letter-spacing: -.01em; line-height: 1.05; color: inherit; transition: color .3s; }
 .acc-item:not(.open):hover { background: var(--row-hover); }
 .acc-item:not(.open) button:hover { color: var(--blue); }
-.svc-ico { flex: none; width: clamp(26px, 2.6vw, 40px); height: auto; fill: currentColor; color: var(--blue); }
-.svc-ico circle { transform-box: fill-box; transform-origin: center; transition: transform .5s var(--ease); transition-delay: calc(var(--i) * 30ms); }
-.acc-item button:hover .svc-ico circle, .acc-item.open .svc-ico circle { transform: scale(.55); }
-.acc-item.open .svc-ico circle { animation: dotPulse 2.4s ease-in-out infinite; animation-delay: calc(var(--i) * 120ms); }
-@keyframes dotPulse { 0%, 100% { transform: scale(.55); } 50% { transform: scale(1.05); } }
 .chev { margin-left: auto; flex: none; width: clamp(20px, 1.8vw, 26px); color: currentColor; transition: transform .45s var(--ease), color .3s; }
 .chev svg { display: block; width: 100%; }
 .acc-item.open { background: #0d0d0f; color: var(--cream); border-radius: var(--r-l); border-bottom-color: transparent; margin: 10px 0; }
 .acc-item.open .chev { transform: rotate(180deg); color: #6f8fff; }
-.acc-item.open .svc-ico { color: #6f8fff; }
 .acc-item.open button { border-bottom: 1px solid rgba(255, 252, 241, .14); }
 .acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
 .acc-body > div { overflow: hidden; }
