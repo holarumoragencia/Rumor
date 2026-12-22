@@ -6,7 +6,7 @@ const FPS = +(fpsArg || 30);
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 540, height: 1080 } });
-  await p.goto('file://' + __dirname + '/' + escena, { waitUntil: 'load' });
+  await p.goto('file://' + __dirname + '/' + escena.replace(/#.*/, '') + (escena.includes('#') ? '#' + escena.split('#')[1] : ''), { waitUntil: 'load' });
   await p.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
   const dur = await p.evaluate(() => window.DUR);
   const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '24',

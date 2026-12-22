@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Presentación de cliente estilo Rumor (540x1080, 9 s en loop). Misma animación para todos; cambia logo y paleta.
+     Uso: presenta.html#ebert | #tourkess | #finteem -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:1080px;overflow:hidden;font-family:"Helvetica Neue",Arial,sans-serif}
+#bg{position:absolute;inset:0}
+.grain{position:absolute;inset:0;opacity:.28;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.rows{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:40px}
+.row{display:flex;gap:96px;white-space:nowrap;will-change:transform}
+.row img{flex:none;display:block}
+#shapeWrap{position:absolute;left:50%;top:50%;width:440px;height:440px;margin:-240px 0 0 -220px;will-change:transform}
+#shape{position:absolute;inset:0}
+#iso{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);will-change:transform,opacity}
+.cap{position:absolute;left:40px;right:40px;bottom:64px}
+.cap b{display:block;font-size:60px;font-weight:900;letter-spacing:-.03em;line-height:.95}
+.cap span{display:block;font-size:20px;margin-top:12px;opacity:.82}
+.by{position:absolute;left:40px;top:52px;font-size:14px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+</style></head><body>
+<div id="bg"></div><div class="grain"></div>
+<div class="by" id="by">Rumor × cliente</div>
+<div class="rows" id="rows"></div>
+<div id="shapeWrap"><div id="shape"></div><img id="iso"></div>
+<div class="cap" id="cap"><b id="name"></b><span id="rubro"></span></div>
+<script src="lib.js"></script>
+<script>
+const C = {
+  ebert: { bg: '#045034', shape: '#b77649', fg: '#f5e5d6', iso: 'l/ebert-iso-beige.png', isoH: 210, name: 'Ebert Prop', rubro: 'Inmobiliaria · Villa Carlos Paz',
+    rows: [['l/ebert-txt-beige.png', 70], ['l/ebert-txt-marron.png', 70], ['l/ebert-iso-beige.png', 110], ['l/ebert-txt-blanco.png', 70]] },
+  tourkess: { bg: '#162327', shape: '#004a92', fg: '#fffcf1', iso: 'l/tour-iso-crema.png', isoH: 300, name: 'Tourkess Travel', rubro: 'Turismo · IA aplicada',
+    rows: [['l/tour-logo-celeste.png', 120], ['l/tour-logo-crema.png', 120], ['l/tour-logo-celeste.png', 120]] },
+  finteem: { bg: '#0c1222', shape: '#c6ff3d', fg: '#fffcf1', iso: 'l/fin-iso-azul.png', isoH: 130, name: 'Finteem', rubro: 'Fintech · Finance partner · España',
+    rows: [['l/fin-logo-lima.png', 62], ['l/fin-logo-blanco.png', 62], ['l/fin-iso-lima.png', 90], ['l/fin-logo-lima.png', 62]] },
+}[location.hash.slice(1) || 'ebert'];
+
+// Formas de Rumor (15 puntos cada una para poder transformarse): cuadrado → hexágono → R → rombo
+const SQ = [[22,22],[41,22],[60,22],[78,22],[78,40],[78,60],[78,78],[64,78],[50,78],[36,78],[22,78],[22,64],[22,50],[22,36],[22,29]];
+const HX = [[34,16],[50,16],[66,16],[84,34],[84,50],[84,66],[66,84],[58,84],[50,84],[34,84],[16,66],[16,58],[16,50],[16,42],[16,34]];
+const R0 = [[0,0],[71.5,0],[100,24],[90,41.5],[50,68.5],[76,68.5],[100,98],[65,100],[46,72],[0,100],[0,74],[29,50],[54,33],[51,25],[0,25]];
+const RR = R0.map(([x, y]) => [25 + x * .5, 18 + y * .64]);
+const DM = [[50,14],[62,26],[74,38],[86,50],[74,62],[62,74],[50,86],[41,77],[32,68],[23,59],[14,50],[23,41],[32,32],[41,23],[46,18]];
+const lerpPts = (a, b, k) => a.map((p, i) => [p[0] + (b[i][0] - p[0]) * k, p[1] + (b[i][1] - p[1]) * k]);
+const poly = pts => 'polygon(' + pts.map(([x, y]) => x.toFixed(2) + '% ' + y.toFixed(2) + '%').join(',') + ')';
+
+document.body.style.color = C.fg;
+$('#bg').style.background = C.bg;
+$('#shape').style.background = C.shape;
+$('#iso').src = C.iso; $('#iso').style.height = C.isoH + 'px';
+$('#name').textContent = C.name; $('#rubro').textContent = C.rubro;
+$('#by').textContent = 'Rumor × ' + C.name;
+// filas de logos (se repiten para cubrir el ancho al desplazarse)
+const rows = C.rows.map(([src, h]) => {
+  const r = document.createElement('div'); r.className = 'row';
+  for (let i = 0; i < 8; i++) r.insertAdjacentHTML('beforeend', `<img src="${src}" style="height:${h}px">`);
+  $('#rows').appendChild(r); return r;
+});
+
+const T = 9; window.DUR = T;
+window.render = t => {
+  // forma: aparece, gira y se transforma; en el medio deja paso a la pasarela y vuelve
+  const show = Math.min(out(seg(t, .2, .9)), 1 - ease(seg(t, 3.1, 3.7))) + Math.min(out(seg(t, 5.9, 6.5)), 1 - ease(seg(t, 8.3, 8.9)));
+  const m = seg(t, .3, 3.2) * 3, m2 = seg(t, 6, 8.4);
+  let pts = m < 1 ? lerpPts(SQ, HX, ease(m)) : m < 2 ? lerpPts(HX, RR, ease(m - 1)) : RR;
+  if (t > 5.5) pts = m2 < .5 ? lerpPts(RR, DM, ease(m2 * 2)) : lerpPts(DM, SQ, ease(m2 * 2 - 1));
+  $('#shape').style.clipPath = poly(pts);
+  const rot = -8 + 14 * Math.sin(t / T * Math.PI * 2);
+  set($('#shapeWrap'), { opacity: show, transform: `rotate(${rot}deg) scale(${.7 + .3 * show})` });
+  const iv = Math.min(out(seg(t, .9, 1.6)), 1 - ease(seg(t, 2.9, 3.4))) + Math.min(out(seg(t, 6.4, 7)), 1 - ease(seg(t, 8.2, 8.7)));
+  set($('#iso'), { opacity: iv, transform: `translate(-50%,-50%) rotate(${-rot}deg) scale(${.85 + .15 * iv})` });
+  // pasarela de logos, filas en direcciones opuestas
+  const rv = Math.min(out(seg(t, 3.2, 3.8)), 1 - ease(seg(t, 5.6, 6.2)));
+  rows.forEach((r, k) => {
+    const dir = k % 2 ? 1 : -1, sp = 90 + k * 20;
+    const x = dir * (t * sp) - (dir > 0 ? 900 : 120) - k * 60;
+    set(r, { opacity: rv, transform: `translateX(${x}px) translateY(${(1 - rv) * (k % 2 ? 24 : -24)}px)` });
+  });
+  // nombre y rubro
+  const cv = Math.min(out(seg(t, 6.6, 7.2)), 1 - ease(seg(t, 8.4, 8.9)));
+  set($('#cap'), { opacity: cv, transform: `translateY(${(1 - cv) * 24}px)` });
+  set($('#by'), { opacity: Math.min(out(seg(t, .3, .9)), 1 - ease(seg(t, 8.4, 8.9))) });
+};
+render(0);
+</script></body></html>
