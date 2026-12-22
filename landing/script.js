@@ -459,11 +459,27 @@ $$('.place').forEach((p, k) => {
 });
 
 /* ================= Acordeón de servicios ================= */
-$$('#acc .acc-item').forEach(item => item.querySelector('button').addEventListener('click', () => {
-  const open = item.classList.contains('open');
-  $$('#acc .acc-item').forEach(x => { x.classList.remove('open'); x.querySelector('button').setAttribute('aria-expanded', 'false'); });
-  if (!open) { item.classList.add('open'); item.querySelector('button').setAttribute('aria-expanded', 'true'); }
-}));
+(function services() {
+  const items = $$('#acc .acc-item');
+  if (!items.length) return;
+  let inView = false;
+  const sync = () => items.forEach(it => {
+    const m = $('.acc-media', it); if (!m) return;
+    const [vs, vf] = $$('video', m), on = it.classList.contains('open') && inView && !reduce, full = m.matches(':hover');
+    [[vs, on && !full], [vf, on && full]].forEach(([v, play]) => { if (play) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
+  });
+  items.forEach(item => {
+    item.querySelector('button').addEventListener('click', () => {
+      const open = item.classList.contains('open');
+      items.forEach(x => { x.classList.remove('open'); x.querySelector('button').setAttribute('aria-expanded', 'false'); });
+      if (!open) { item.classList.add('open'); item.querySelector('button').setAttribute('aria-expanded', 'true'); }
+      sync();
+    });
+    const m = $('.acc-media', item);
+    if (m) { m.addEventListener('mouseenter', () => requestAnimationFrame(sync)); m.addEventListener('mouseleave', () => requestAnimationFrame(sync)); }
+  });
+  new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; sync(); }), { threshold: .1 }).observe($('#acc'));
+})();
 
 /* ================= Contadores del caso ================= */
 const cio = new IntersectionObserver(es => es.forEach(e => {
