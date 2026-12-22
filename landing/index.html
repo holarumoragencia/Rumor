@@ -194,7 +194,14 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="intro-on">
+<!-- Entrada (referencia: warmnfuzzy.tv): pantalla azul, la forma de Rumor pasa de cuadrado a R y se abre como ventana mostrando la web.
+     La anima script.js (intro). Se muestra una vez por pestaña; si el JS falla, se va sola a los 4 s. -->
+<div class="intro-screen" id="intro" aria-hidden="true">
+  <svg class="intro-svg" id="introSvg"><defs><mask id="introMask"><rect width="100%" height="100%" fill="#fff"/><path id="introHole" fill="#000"/></mask></defs>
+    <rect class="intro-bg" width="100%" height="100%" mask="url(#introMask)"/><path id="introShape" class="intro-shape"/></svg>
+  <div class="grain intro-grain"></div>
+</div>
 <!-- Filtros SVG del efecto "liquid glass".
      #lg-lens: lente tipo Apple (el fondo se curva en los bordes). El mapa lo genera script.js.
      #lg-distort-soft: ondulación suave para la barra y las cards grandes. -->

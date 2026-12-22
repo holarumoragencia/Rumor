@@ -701,7 +701,7 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 .place { outline: none; cursor: default; }
 .place-cell { position: relative; aspect-ratio: 1; border: 1px solid rgba(255, 252, 241, .22); overflow: hidden; }
 .place:nth-child(2) .place-cell::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(255, 252, 241, .22); }
-.place img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s var(--ease); }
+.place img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s var(--ease); }
 .place img.on { opacity: 1; }
 /* Forma que gira y se transforma (cuadrado → hexágono → R → rombo) */
 .place-spin { position: absolute; inset: 0; animation: placeSpin 14s ease-in-out infinite; animation-delay: var(--d, 0s); transition: opacity .5s var(--ease), transform .7s var(--ease); }
@@ -763,6 +763,18 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
   .work-head { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) { .wk .wk-shape, .wk .wk-spin { animation: none !important; } }
+
+/* ---------- Entrada (pantalla azul con la forma de Rumor que se abre) ---------- */
+.intro-screen { position: fixed; inset: 0; z-index: 200; pointer-events: none; animation: introFail .6s 4s forwards; }
+.intro-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro-bg { fill: var(--blue); }
+.intro-shape { fill: var(--cream); }
+.intro-grain { position: absolute; inset: 0; }
+.intro-screen.done { display: none; }
+body.intro-on { overflow: hidden; }
+body.intro-on .nav { transform: translateY(-100%); }
+.nav { transition: transform .6s var(--ease), border-color .4s; }
+@keyframes introFail { to { opacity: 0; visibility: hidden; } }
 
 /* ---------- Grano: textura sutil en los bloques de color plano ---------- */
 .grain { position: relative; isolation: isolate; }

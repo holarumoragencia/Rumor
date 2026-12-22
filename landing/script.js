@@ -226,7 +226,43 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
 }), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
 $$('.rv, .pack').forEach(el => io.observe(el));
-requestAnimationFrame(() => $$('.hero .rv').forEach((el, i) => setTimeout(() => el.classList.add('in'), 150 + i * 140)));
+const revealHero = () => $$('.hero .rv').forEach((el, i) => setTimeout(() => el.classList.add('in'), 150 + i * 140));
+
+/* ================= Entrada =================
+   Pantalla azul → aparece un cuadrado crema → se transforma en hexágono y en R → la R se abre como ventana y muestra la web. */
+(function intro() {
+  const box = $('#intro');
+  let seen = false; try { seen = sessionStorage.getItem('rumorIntro') === '1'; } catch (e) {}
+  const finish = () => { box.classList.add('done'); document.body.classList.remove('intro-on'); revealHero(); };
+  if (!box || reduce || seen) { finish(); return; }
+  try { sessionStorage.setItem('rumorIntro', '1'); } catch (e) {}
+  const SQ = [[22,22],[41,22],[60,22],[78,22],[78,40],[78,60],[78,78],[64,78],[50,78],[36,78],[22,78],[22,64],[22,50],[22,36],[22,29]];
+  const HX = [[34,16],[50,16],[66,16],[84,34],[84,50],[84,66],[66,84],[58,84],[50,84],[34,84],[16,66],[16,58],[16,50],[16,42],[16,34]];
+  const RR = [[0,0],[71.5,0],[100,24],[90,41.5],[50,68.5],[76,68.5],[100,98],[65,100],[46,72],[0,100],[0,74],[29,50],[54,33],[51,25],[0,25]].map(([x, y]) => [25 + x * .5, 18 + y * .64]);
+  const lerp = (a, b, k) => a.map((p, i) => [p[0] + (b[i][0] - p[0]) * k, p[1] + (b[i][1] - p[1]) * k]);
+  const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const seg = (t, a, b) => clamp01((t - a) / (b - a));
+  const hole = $('#introHole'), shape = $('#introShape');
+  const path = (pts, cx, cy, size, rot) => {
+    const r = rot * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+    return 'M' + pts.map(([x, y]) => { const dx = (x - 50) / 100 * size, dy = (y - 50) / 100 * size; return (cx + dx * c - dy * s).toFixed(1) + ' ' + (cy + dx * s + dy * c).toFixed(1); }).join('L') + 'Z';
+  };
+  const t0 = performance.now();
+  (function frame(now) {
+    const t = (now - t0) / 1000, W = innerWidth, H = innerHeight, base = Math.min(W, H) * .34;
+    const m = seg(t, .55, 1.45) * 2;
+    const pts = m < 1 ? lerp(SQ, HX, io(m)) : lerp(HX, RR, io(m - 1));
+    const rot = -8 * (1 - io(seg(t, .3, 1.45)));
+    const appear = io(seg(t, .15, .55));
+    const open = io(seg(t, 1.7, 2.6));                      // la R crece como ventana
+    const size = base * (.7 + .3 * appear) * (1 + open * (Math.hypot(W, H) / base * 3.2));
+    const d = path(pts, W / 2, H / 2, size, rot);
+    shape.setAttribute('d', d); shape.style.opacity = appear * (1 - io(seg(t, 1.6, 1.9)));
+    hole.setAttribute('d', t >= 1.6 ? d : '');
+    if (t > 1.95 && !box.dataset.hero) { box.dataset.hero = 1; document.body.classList.remove('intro-on'); revealHero(); }
+    if (t < 2.65) requestAnimationFrame(frame); else box.classList.add('done');
+  })(t0);
+})();
 
 /* ================= Scroll: nav, nosotros, reel, packs ================= */
 const nav = $('#nav');
@@ -455,7 +491,7 @@ $$('.place').forEach((p, k) => {
   setTimeout(() => setInterval(() => {
     i = (i + 1) % n;
     sets.forEach(imgs => imgs.forEach((im, j) => im.classList.toggle('on', j === i)));
-  }, 3000), k * 700);
+  }, 1600), k * 400);
 });
 
 /* ================= Acordeón de servicios ================= */
