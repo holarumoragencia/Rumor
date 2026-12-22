@@ -193,10 +193,10 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 .hero-inner, .chips { will-change: transform, opacity; }
 .about { position: relative; z-index: 2; background: var(--blue); color: var(--cream);
   padding: clamp(28px, 3vw, 44px) 0 clamp(36px, 4vw, 56px); box-shadow: 0 -24px 60px rgba(0, 20, 90, .18); }
-.about-inner { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(24px, 4vw, 64px); min-height: min(66svh, 660px); }
+.about-inner { display: grid; grid-template-columns: 1fr; gap: clamp(24px, 4vw, 64px); min-height: min(66svh, 660px); }
 .about-kicker { font-family: var(--wide); font-weight: 700; font-size: clamp(15px, 1.25vw, 19px); line-height: 1.15; letter-spacing: -.005em; text-transform: uppercase; max-width: 30ch; }
 .about-main { display: flex; flex-direction: column; align-items: flex-start; }
-.about-title { font-family: var(--display); font-weight: 900; font-size: clamp(32px, 4.3vw, 68px); line-height: 1.04; letter-spacing: -.02em; }
+.about-title { font-family: var(--display); font-weight: 900; font-size: clamp(30px, 4vw, 64px); line-height: 1.04; letter-spacing: -.02em; max-width: 24ch; }
 .about-text { max-width: 54ch; margin-top: 28px; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.5; color: rgba(255, 252, 241, .8); }
 .about-link { margin-top: auto; padding-top: 48px; font-family: var(--wide); font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .01em;
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; transition: opacity .3s; }
@@ -564,6 +564,16 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 .cs-list { list-style: none; margin-top: auto; border-top: 1px solid rgba(255, 252, 241, .22); }
 .cs-list li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 11px 0; border-bottom: 1px solid rgba(255, 252, 241, .22); font-size: 15px; }
 .cs-list small { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; opacity: .7; }
+.cs-head { display: grid; gap: 18px; }
+.cs-lead { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.45; color: var(--muted-l); max-width: 32ch; }
+.cs-nums { list-style: none; display: grid; border-top: 1px solid rgba(255, 252, 241, .22); }
+.cs-nums li { display: grid; grid-template-columns: minmax(96px, auto) 1fr; gap: 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid rgba(255, 252, 241, .22); }
+/* Si el "número" es una frase (Finteem), va arriba y la descripción debajo */
+.cs-nums.txt li { grid-template-columns: 1fr; gap: 2px; }
+.cs-nums b { font-family: var(--wide); font-weight: 800; font-size: 19px; letter-spacing: -.01em; white-space: nowrap; }
+.cs-nums span { font-size: 14px; line-height: 1.35; color: rgba(255, 252, 241, .78); }
+.cs-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.cs-tags span { font-size: 12px; padding: 5px 10px; border-radius: var(--r-tag); border: 1px solid rgba(255, 252, 241, .35); color: var(--cream); }
 .cs-cta { align-self: flex-start; margin-top: 18px; }
 @media (max-width: 1200px) { .cs-panel { grid-template-columns: 1fr; min-height: 0; } .cs-panel .case-visual { min-height: 300px; } }
 @media (max-width: 860px) {
