@@ -505,8 +505,9 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 .acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s var(--ease); }
 .acc-body > div { overflow: hidden; }
 .acc-item.open .acc-body { grid-template-rows: 1fr; }
-.acc-in { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(20px, 3vw, 48px); align-items: center; padding: clamp(22px, 3vw, 40px) clamp(16px, 2.4vw, 36px) clamp(26px, 3vw, 40px); }
-.acc-txt { display: grid; gap: 22px; justify-items: start; }
+.acc-in { display: grid; grid-template-columns: 1fr; padding: clamp(22px, 3vw, 40px) clamp(16px, 2.4vw, 36px) clamp(26px, 3vw, 40px); }
+.acc-txt { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px; }
+.acc-box { flex: 1 1 520px; max-width: 820px; }
 .acc-box { padding: clamp(20px, 2vw, 28px); border-radius: var(--r-l); background: #1c1c20; }
 .acc-box p { font-size: clamp(17px, 1.45vw, 21px); line-height: 1.45; color: rgba(255, 252, 241, .9); max-width: 46ch; }
 .acc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
@@ -518,21 +519,12 @@ h1.eyebrow, h2.brands-title { font-weight: 600; }
 .pm { margin-left: auto; width: 34px; height: 34px; flex: none; border-radius: var(--r-s); border: 1px solid var(--line-l); position: relative; transition: all .4s; }
 .pm::before, .pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); transition: transform .4s; }
 .pm::after { transform: translate(-50%, -50%) rotate(90deg); }
-/* Tarjeta del caso, con el color del cliente */
-.acc-case { display: grid; gap: 4px; padding: 18px; width: 100%; max-width: 420px; justify-self: end; border-radius: var(--r-l); background: var(--bg); color: var(--fg); transition: transform .5s var(--ease); }
-.acc-case:hover { transform: translateY(-4px); }
-.acc-case b { font-family: var(--wide); font-weight: 800; font-size: 22px; letter-spacing: -.01em; }
-.acc-case small { font-size: 14px; line-height: 1.35; opacity: .85; }
-.acc-case img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-s); margin: 12px 0 10px; }
-.acc-case span { font-size: 14px; font-weight: 700; }
 .acc-item.open .acc-in > * { animation: accIn .6s var(--ease) both; }
-.acc-item.open .acc-case { animation-delay: .12s; }
 @keyframes accIn { from { opacity: 0; transform: translateY(14px); } }
 @media (max-width: 860px) {
   .services { padding: 88px 0; }
   .services-head { flex-direction: column; align-items: flex-start; }
   .acc-in { grid-template-columns: 1fr; }
-  .acc-case { justify-self: stretch; max-width: none; }
 }
 
 /* ---------- Casos ---------- */
