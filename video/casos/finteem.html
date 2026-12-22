@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:1080px;overflow:hidden;background:#0c1222;font-family:"Helvetica Neue",Arial,sans-serif;color:#fffcf1}
+.glow{position:absolute;inset:-20%;background:radial-gradient(40% 30% at 75% 20%,rgba(198,255,61,.16),transparent 70%),radial-gradient(50% 40% at 15% 90%,rgba(0,87,255,.35),transparent 70%)}
+.logo{position:absolute;left:40px;top:50px;height:30px;filter:brightness(0) invert(1)}
+.head{position:absolute;left:40px;right:40px;top:120px;height:150px}
+.ch{position:absolute;inset:0}
+.ch small{display:block;font-size:16px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#c6ff3d}
+.ch b{display:block;font-size:38px;font-weight:900;letter-spacing:-.025em;line-height:1;margin-top:10px}
+.ch span{display:block;font-size:20px;line-height:1.3;color:rgba(255,252,241,.75);margin-top:10px}
+.stage{position:absolute;left:40px;right:40px;top:330px;bottom:100px}
+.card{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:#111a2e;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.card img{position:absolute;display:block}
+.chips{position:absolute;left:0;right:0;bottom:-6px;display:flex;justify-content:center;gap:10px}
+.chips i{font-style:normal;font-size:17px;font-weight:700;padding:10px 16px;border-radius:999px;background:#c6ff3d;color:#0c1222}
+.dots{position:absolute;left:40px;bottom:54px;display:flex;gap:8px}
+.dots i{width:28px;height:6px;border-radius:3px;background:rgba(255,252,241,.22)}
+.dots i.on{background:#c6ff3d}
+</style></head><body>
+<div class="glow"></div>
+<img class="logo" src="a/finteem.png">
+<div class="head">
+  <div class="ch" id="h0"><small>01 · Blog desde cero</small><b>Artículos que responden lo que buscan</b><span>Pensados para Google y para las respuestas de la IA.</span></div>
+  <div class="ch" id="h1"><small>02 · Una herramienta por sector</small><b>Recursos gratuitos que generan contactos</b><span>Para e-commerce, agencias y SaaS.</span></div>
+  <div class="ch" id="h2"><small>03 · El fundador al frente</small><b>Ramiro, la cara y la voz de la marca</b><span>Contenido con su nombre y su mirada.</span></div>
+</div>
+<div class="stage">
+  <div class="card" id="c0a"><img id="i0a" src="a/02-finteem-blog-caja.png"></div>
+  <div class="card" id="c0b"><img id="i0b" src="a/04-finteem-blog-odoo.png"></div>
+  <div class="card" id="c1" style="background:#fff"><img id="i1" src="a/07-finteem-newsletter.png"></div>
+  <div class="chips" id="chips"><i>E-commerce</i><i>Agencias</i><i>SaaS</i></div>
+  <div class="card" id="c2" style="background:#0b1020"><img id="i2" src="a/finteem-black-friday.jpg"></div>
+</div>
+<div class="dots"><i></i><i></i><i></i></div>
+<script src="lib.js"></script>
+<script>
+const T = 12; window.DUR = T;
+const W = 460, H = 650;                       // tamaño de la tarjeta
+const fit = (img, w, h) => { const k = Math.max(W / w, H / h); return [w * k, h * k]; };
+window.render = t => {
+  // capítulos: 0-4, 4-8, 8-12
+  const vis = [life(t, -1, 3.7, .4), life(t, 3.8, 7.7, .4), life(t, 7.8, 11.6, .4)];
+  vis.forEach((v, k) => set($('#h' + k), { opacity: v, transform: `translateY(${(1 - v) * 16}px)` }));
+  $$('.dots i').forEach((d, k) => d.classList.toggle('on', vis[k] > .5));
+  // 01: blog de la caja (paneo a lo ancho) y luego el de Odoo (de arriba abajo)
+  const a = life(t, -1, 2.0, .4), b = life(t, 1.9, 3.7, .4);
+  set($('#c0a'), { opacity: a }); set($('#c0b'), { opacity: b });
+  { const [w, h] = fit(0, 1797, 848); const i = $('#i0a'); set(i, { width: w + 'px', height: h + 'px', top: '0px', left: -ease(seg(t, 0, 2.2)) * (w - W) + 'px' }); }
+  { const [w, h] = fit(0, 710, 775); const i = $('#i0b'); set(i, { width: w + 'px', height: h + 'px', left: -(w - W) / 2 + 'px', top: -ease(seg(t, 1.9, 4)) * (h - H) + 'px' }); }
+  // 02: newsletter de la herramienta + sectores
+  const c = vis[1];
+  set($('#c1'), { opacity: c, transform: `scale(${.96 + .04 * out(seg(t, 3.8, 4.4))})` });
+  { const i = $('#i1'); const w = W, h = 520 * W / 670; set(i, { width: w + 'px', height: h + 'px', left: '0px', top: (H - h) / 2 - 60 + ease(seg(t, 4, 7.6)) * 30 + 'px' }); }
+  $$('#chips i').forEach((ch, k) => { const v = Math.min(out(seg(t, 4.9 + k * .35, 5.3 + k * .35)), 1 - ease(seg(t, 7.7, 8.1))); set(ch, { opacity: v, transform: `translateY(${(1 - v) * 20}px)` }); });
+  // 03: placa con Ramiro, zoom lento
+  set($('#c2'), { opacity: vis[2] });
+  { const z = 1 + .03 * ease(seg(t, 7.8, 12)); const w = W * z, h = W * 1.25 * z; const i = $('#i2');
+    set(i, { width: w + 'px', height: h + 'px', left: -(w - W) / 2 + 'px', top: (H - h) / 2 + 'px' }); }
+  document.body.style.opacity = Math.min(out(t / .4), 1 - ease(seg(t, 11.6, 12)));
+};
+render(0);
+</script></body></html>

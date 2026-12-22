@@ -406,7 +406,12 @@ onScroll();
   if (!tabs.length) return;
   const go = i => {
     tabs.forEach((t, k) => { t.classList.toggle('on', k === i); t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
-    panels.forEach((p, k) => { p.hidden = k !== i; p.classList.toggle('on', k === i); });
+    panels.forEach((p, k) => {
+      p.hidden = k !== i; p.classList.toggle('on', k === i);
+      const v = $('video', p);
+      if (!v) return;
+      if (k === i) { v.preload = 'auto'; v.currentTime = 0; if (!reduce && caseInView) v.play().catch(() => {}); } else v.pause();
+    });
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => go(i));
@@ -418,6 +423,13 @@ onScroll();
       go(n); tabs[n].focus();
     });
   });
+  // el video del caso abierto corre solo mientras el bloque está en pantalla
+  let caseInView = false;
+  new IntersectionObserver(es => es.forEach(e => {
+    caseInView = e.isIntersecting;
+    const v = $('.cs-panel.on video');
+    if (v) caseInView && !reduce ? v.play().catch(() => {}) : v.pause();
+  }), { threshold: .2 }).observe($('#casos'));
   go(0);
 })();
 
