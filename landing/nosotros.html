@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- BORRADOR: página Nosotros. Usa styles.css, servicios.css y script.js, y suma nosotros.css.
+<!-- BORRADOR: página Nosotros. Usa styles.css, servicios.css y script.js, y suma nosotros.css y nosotros.js.
      Al publicarla: poner las fotos del equipo, sacar "noindex", sumarla a sitemap.xml y linkearla desde el menú del home y de servicios. -->
-<title>Nosotros: quiénes hacemos Rumor | Rumor Agencia</title>
-<meta name="claude:search" content="Página Nosotros de una agencia de marketing: equipo de tres socios, historia, forma de acompañar, proceso en seis pasos y para quién es. Quiénes somos, sobre la agencia.">
-<meta name="description" content="Somos Ezequiel Audissio, Ezequiel Reta y Juanma Crosio. Trabajamos como el departamento de marketing externo de marcas de Argentina y España.">
+<title>Nosotros | Rumor Agencia</title>
+<meta name="claude:search" content="Página Nosotros de una agencia de marketing: header negro con el reel de trabajos dentro de una R que se abre al bajar, quiénes somos en tres datos con formas animadas, equipo, marcas y contacto. Quiénes somos, sobre la agencia.">
+<meta name="description" content="Rumor es el equipo de estrategia, creatividad y tecnología detrás de más de 60 marcas de Argentina, España, México y Estados Unidos.">
 <link rel="canonical" href="https://rumoragencia.com/nosotros.html">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#003afe">
@@ -32,7 +32,7 @@
 
 
 <!-- ================= NAV ================= -->
-<header class="nav lg" id="nav">
+<header class="nav lg on-dark" id="nav">
   <a href="index.html" class="nav-logo" aria-label="Rumor agencia, inicio"><img src="assets/logotipo-blanco.svg" alt="rumor" class="nav-logo-img"></a>
   <nav class="nav-links" aria-label="Secciones">
     <a href="#top" aria-current="page">Nosotros</a>
@@ -45,125 +45,65 @@
 <main id="top">
 
 <!-- ================= HEADER ================= -->
-<section class="nos-hero">
-  <canvas class="fx-bg" data-variant="hero"></canvas>
-  <div class="hero-shade"></div>
-  <div class="wrap nos-hero-in">
-    <div>
-      <h1 class="nos-title">Somos tu departamento de marketing <em>externo.</em></h1>
-      <p class="nos-sub">Tres socios de Córdoba que toman cada proyecto como propio. Estamos cerca, proponemos y crecemos junto a nuestros clientes.</p>
-      <div class="hero-cta">
-        <a href="#equipo" class="btn btn-blue">Conocé al equipo <span class="arr">→</span></a>
-        <a href="#historia" class="btn btn-ghost">Nuestra historia</a>
-      </div>
+<section class="nh dark">
+  <div class="nh-pin">
+    <canvas class="fx-bg" data-variant="reel"></canvas>
+    <div class="nh-win" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="assets/nosotros-poster.jpg"><source src="assets/reel-trabajos.mp4" type="video/mp4"></video></div>
+    <div class="wrap nh-copy">
+      <h1>Hacemos que tu marca <em>dé que hablar.</em></h1>
+      <p class="nh-sub">Somos Rumor, el equipo de estrategia, creatividad y tecnología detrás de más de 60 marcas.</p>
     </div>
-    <!-- Córdoba y las ciudades de España donde empezó Rumor, dentro de la forma que pasa a R (la alterna script.js) -->
-    <div class="place nos-shape" aria-hidden="true">
-      <div class="place-spin"><div class="place-shape"><img src="assets/ciudades/cordoba.webp" alt="" class="on"><img src="assets/ciudades/barcelona.webp" alt=""><img src="assets/ciudades/madrid.webp" alt=""></div></div>
+  </div>
+</section>
+
+<!-- ================= QUIÉNES SOMOS ================= -->
+<section class="who dark grain" id="quienes-somos">
+  <div class="wrap">
+    <div class="who-top">
+      <h2 class="rv">Tu departamento de marketing, sin tener que armarlo.</h2>
+      <p class="rv">Nos integramos a tu negocio y conectamos marca, web, contenido, pauta e IA en un mismo sistema. Trabajamos cerca, proponemos y medimos lo que impacta en ventas.</p>
     </div>
+    <ul class="trio">
+      <li>
+        <div class="trio-fig fg-row" aria-hidden="true"><span class="fg"></span><span class="fg" style="--d:-4s"></span><span class="fg" style="--d:-8s"></span></div>
+        <div class="trio-txt"><h3>Más de 60 marcas confían en Rumor</h3><p>Turismo, inmobiliarias, finanzas, automotor y bienestar. El 70% de los clientes nuevos llega por recomendación.</p></div>
+      </li>
+      <li>
+        <div class="trio-fig" aria-hidden="true"><div class="fg-sys"><span class="fg"></span><span class="fg-orb"><i></i><i></i><i></i><i></i></span></div></div>
+        <div class="trio-txt"><h3>Vamos más allá del contenido</h3><p>Creamos agentes, automatizaciones y herramientas a medida. Si un proceso se puede mejorar, llevamos la solución.</p></div>
+      </li>
+      <li>
+        <div class="trio-fig" aria-hidden="true"><div class="fg-sea"><b></b><b></b><i></i></div></div>
+        <div class="trio-txt"><h3>Base en Córdoba, clientes en cuatro países</h3><p>Trabajamos con marcas de Argentina, España, México y Estados Unidos.</p></div>
+      </li>
+    </ul>
   </div>
 </section>
 
 <!-- ================= EQUIPO ================= -->
 <!-- Fotos: blanco y negro, fondo oscuro, de frente, 4:5 (1200×1500). Guardarlas en assets/equipo/ y reemplazar cada .tm-falta por
-     <img src="assets/equipo/ezequiel-reta.webp" alt="Ezequiel Reta" loading="lazy"> -->
-<section class="team light nos-sec" id="equipo">
+     <img src="assets/equipo/exequiel-reta.webp" alt="Exequiel Reta" loading="lazy"> -->
+<section class="team light" id="equipo">
   <div class="wrap">
-    <div class="team-head">
-      <h2 class="h2 rv">Las personas<br><em>detrás de Rumor.</em></h2>
-      <p class="lead rv">Cada socio dirige un área y trabaja directo con vos.</p>
-    </div>
+    <h2 class="h2 rv">El equipo<em>.</em></h2>
     <ul class="team-grid">
-      <li>
-        <div class="tm-photo"><div class="tm-falta"><img src="assets/isotipo-blanco.svg" alt="">Foto pendiente</div></div>
-        <h3>Ezequiel Audissio</h3>
-        <p class="tm-role">Clientes y pauta</p>
-        <p class="tm-txt">Entiende el negocio, define la estrategia con vos y dirige las campañas en Meta y Google.</p>
-      </li>
-      <li>
-        <div class="tm-photo"><div class="tm-falta"><img src="assets/isotipo-blanco.svg" alt="">Foto pendiente</div></div>
-        <h3>Ezequiel Reta</h3>
-        <p class="tm-role">Dirección creativa</p>
-        <p class="tm-txt">Diseñador industrial. Lleva la identidad de cada marca al contenido: concepto, diseño, video y animación.</p>
-      </li>
-      <li>
-        <div class="tm-photo"><div class="tm-falta"><img src="assets/isotipo-blanco.svg" alt="">Foto pendiente</div></div>
-        <h3>Juanma Crosio</h3>
-        <p class="tm-role">Web y automatizaciones</p>
-        <p class="tm-txt">Diseña y desarrolla los sitios, y conecta las herramientas para que los procesos repetitivos funcionen solos.</p>
-      </li>
+      <li><div class="tm-photo"><div class="tm-falta"><img src="assets/isotipo-blanco.svg" alt="">Foto pendiente</div></div><h3>Ezequiel Audissio</h3><p class="tm-role">Dirección de clientes y pauta</p></li>
+      <li><div class="tm-photo"><div class="tm-falta"><img src="assets/isotipo-blanco.svg" alt="">Foto pendiente</div></div><h3>Exequiel Reta</h3><p class="tm-role">Dirección creativa y de contenido</p></li>
+      <li><div class="tm-photo"><div class="tm-falta"><img src="assets/isotipo-blanco.svg" alt="">Foto pendiente</div></div><h3>Juanma Crosio</h3><p class="tm-role">Dirección web y automatizaciones</p></li>
     </ul>
   </div>
 </section>
 
-<!-- ================= HISTORIA ================= -->
-<section class="story dark grain nos-sec" id="historia">
-  <div class="wrap">
-    <h2 class="h2 rv">Empezamos dos Ezequieles <em>escribiendo blogs.</em></h2>
-    <ol class="story-list">
-      <li class="rv"><h3>Septiembre de 2024</h3><p>Rumor empieza a tomar forma con Ezequiel Audissio y Ezequiel Reta, a partir de una visión que Audissio trajo de Europa.</p></li>
-      <li class="rv"><h3>Los primeros clientes</h3><p>Eran empresas de España. Escribíamos sus blogs para que las encontraran en Google.</p></li>
-      <li class="rv"><h3>El equipo crece</h3><p>Los clientes empezaron a necesitar más y sumamos marketing digital, pauta y páginas web. También se sumó Juanma.</p></li>
-      <li class="rv"><h3>Hoy</h3><p>Lo que nos mueve son nuestros clientes. Nos hace felices ver que lo que hacemos les sirve, y ellos también nos hacen crecer a nosotros.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ================= MÁS ALLÁ DEL CONTENIDO ================= -->
-<section class="light nos-sec" id="como-acompanamos">
-  <div class="wrap more-grid">
-    <div class="more-copy">
-      <h2 class="h2 rv">Vamos más allá <em>del contenido.</em></h2>
-      <p class="lead rv">Si vemos que un proceso de tu negocio se puede mejorar, lo charlamos con vos y te traemos una solución.</p>
+<!-- ================= MARCAS ================= -->
+<section class="brands">
+  <h2 class="brands-title">Marcas que trabajan con Rumor</h2>
+  <div class="marquee">
+    <div class="marquee-track">
+      <!-- Logos en assets/clientes/ (oscuros, se ven grises por la opacidad). Texto alternativo: "Logo + nombre".
+           La fila va dos veces para que el loop no tenga cortes. -->
+      <img src="assets/clientes/biconic.png" alt="Logo biconic" style="--h:26px" loading="lazy"><img src="assets/clientes/gemini-travel.png" alt="Logo Gemini Travel" style="--h:44px" loading="lazy"><img src="assets/clientes/finteem.png" alt="Logo Finteem" style="--h:26px" loading="lazy"><img src="assets/clientes/jubenial.png" alt="Logo Jubenial" style="--h:28px" loading="lazy"><img src="assets/clientes/tourkess-travel.png" alt="Logo Tourkess Travel" style="--h:66px" loading="lazy"><img src="assets/clientes/lafinca-smart.png" alt="Logo La Finca Smart" style="--h:50px" loading="lazy"><img src="assets/clientes/ebert-prop.png" alt="Logo Ebert Prop" style="--h:34px" loading="lazy"><img src="assets/clientes/ml-reprosport.png" alt="Logo ML Reprosport" style="--h:32px" loading="lazy"><img src="assets/clientes/aqui-tu-reforma.png" alt="Logo Aquí Tu Reforma" style="--h:44px" loading="lazy"><img src="assets/clientes/umami.png" alt="Logo Umami Projects" style="--h:40px" loading="lazy"><img src="assets/clientes/chattyhiring.png" alt="Logo ChattyHiring" style="--h:32px" loading="lazy"><img src="assets/clientes/performanze.png" alt="Logo Performanze" style="--h:22px" loading="lazy">
+      <img src="assets/clientes/biconic.png" alt="Logo biconic" style="--h:26px" loading="lazy" aria-hidden="true"><img src="assets/clientes/gemini-travel.png" alt="Logo Gemini Travel" style="--h:44px" loading="lazy" aria-hidden="true"><img src="assets/clientes/finteem.png" alt="Logo Finteem" style="--h:26px" loading="lazy" aria-hidden="true"><img src="assets/clientes/jubenial.png" alt="Logo Jubenial" style="--h:28px" loading="lazy" aria-hidden="true"><img src="assets/clientes/tourkess-travel.png" alt="Logo Tourkess Travel" style="--h:66px" loading="lazy" aria-hidden="true"><img src="assets/clientes/lafinca-smart.png" alt="Logo La Finca Smart" style="--h:50px" loading="lazy" aria-hidden="true"><img src="assets/clientes/ebert-prop.png" alt="Logo Ebert Prop" style="--h:34px" loading="lazy" aria-hidden="true"><img src="assets/clientes/ml-reprosport.png" alt="Logo ML Reprosport" style="--h:32px" loading="lazy" aria-hidden="true"><img src="assets/clientes/aqui-tu-reforma.png" alt="Logo Aquí Tu Reforma" style="--h:44px" loading="lazy" aria-hidden="true"><img src="assets/clientes/umami.png" alt="Logo Umami Projects" style="--h:40px" loading="lazy" aria-hidden="true"><img src="assets/clientes/chattyhiring.png" alt="Logo ChattyHiring" style="--h:32px" loading="lazy" aria-hidden="true"><img src="assets/clientes/performanze.png" alt="Logo Performanze" style="--h:22px" loading="lazy" aria-hidden="true">
     </div>
-    <ul class="more-list">
-      <li class="rv"><h3>Estructura para crecer</h3><p>Miramos cómo comunica tu marca, cómo llegan las consultas, cómo las gestionás y cómo se convierten en ventas.</p></li>
-      <li class="rv"><h3>IA puesta a trabajar</h3><p>Agentes, automatizaciones y herramientas a medida. Con Tourkess Travel, armar una propuesta de viaje pasó de 20 a 5 minutos.</p></li>
-      <li class="rv"><h3>Cercanía de verdad</h3><p>Estamos cuando nos necesitás. Hablás directo con los socios, sin intermediarios.</p></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ================= PROCESO ================= -->
-<section class="proc light nos-sec" id="proceso">
-  <div class="wrap">
-    <h2 class="h2 rv">El proceso no varía.<br><em>Cambia el punto de partida.</em></h2>
-    <ol class="proc-grid">
-      <li class="rv"><span class="proc-n" aria-hidden="true">01</span><h3>Diagnóstico</h3><p>Entendemos dónde está el negocio, qué tiene funcionando y qué le falta. No asumimos: preguntamos.</p></li>
-      <li class="rv"><span class="proc-n" aria-hidden="true">02</span><h3>Estructura</h3><p>Si no hay una marca sólida, la construimos. Si no hay una web orientada a conversión, la desarrollamos.</p></li>
-      <li class="rv"><span class="proc-n" aria-hidden="true">03</span><h3>Contenido orgánico</h3><p>El feed de cada red tiene que generar confianza y acompañar la estrategia publicitaria.</p></li>
-      <li class="rv"><span class="proc-n" aria-hidden="true">04</span><h3>Paid media</h3><p>Cuando el destino está listo, activamos las campañas. Meta Ads como base y Google Ads en planes avanzados.</p></li>
-      <li class="rv"><span class="proc-n" aria-hidden="true">05</span><h3>Medición</h3><p>Reportamos lo que necesitás ver: costo por lead, tasa de conversión y retorno.</p></li>
-      <li class="rv"><span class="proc-n" aria-hidden="true">06</span><h3>Escalado</h3><p>Solo cuando algo está validado. Más presupuesto en algo que no funciona aumenta la pérdida.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ================= SÍ / NO ================= -->
-<section class="fit dark nos-sec" id="para-quien">
-  <div class="wrap">
-    <div class="fit-grid">
-      <div>
-        <h2 class="rv">Esto te va a sonar familiar si</h2>
-        <ul>
-          <li>Invertís en publicidad, pero las consultas no terminan en ventas.</li>
-          <li>Tu negocio depende solo de referidos o recomendaciones.</li>
-          <li>Generás movimiento, pero no tenés previsibilidad comercial.</li>
-          <li>Tu equipo recibe consultas, pero el seguimiento no siempre es consistente.</li>
-          <li>Sabés que podrías vender más, pero te falta un sistema claro para escalar.</li>
-        </ul>
-      </div>
-      <div class="fit-no">
-        <h2 class="rv">Probablemente hoy no sea tu momento si</h2>
-        <ul>
-          <li>Solo querés probar anuncios aislados.</li>
-          <li>Esperás resultados sin una oferta clara o un proceso comercial definido.</li>
-          <li>Querés delegar el crecimiento sin involucrarte en las decisiones estratégicas.</li>
-          <li>Medís el éxito por alcance, likes o métricas que no impactan en ventas.</li>
-        </ul>
-      </div>
-    </div>
-    <p class="fit-end rv">Construimos un sistema comercial para que crecer deje de depender de la suerte.</p>
   </div>
 </section>
 
@@ -219,5 +159,6 @@
 
 
 <script src="script.js"></script>
+<script src="nosotros.js"></script>
 </body>
 </html>

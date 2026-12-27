@@ -25,8 +25,9 @@ Orden pensado para conversión: primero quién somos y qué hacemos, después c�
 - Todavía no está linkeada desde el home y tiene `noindex`. Al publicarla: sacar `noindex`, sumarla a `sitemap.xml` y linkearla en el menú.
 
 ## Página Nosotros (borrador)
-`nosotros.html` + `nosotros.css`. Usa también `styles.css`, `servicios.css` y `script.js`.
-- Header · equipo · historia · más allá del contenido · proceso en 6 pasos · para quién sí y para quién no · Hablemos.
+`nosotros.html` + `nosotros.css` + `nosotros.js`. Usa también `styles.css`, `servicios.css` y `script.js`.
+- Header (reel de trabajos dentro de la R, que se abre al scrollear) · quiénes somos con tres datos · equipo · marcas · Hablemos.
+- Tono: corto y de empresa. Se habla del equipo, no de "tres socios", y no se cuenta la historia.
 - Fotos del equipo: blanco y negro, fondo oscuro, de frente, 4:5 (1200×1500), en `assets/equipo/`. Reemplazan a cada `.tm-falta`.
 - Todavía no está linkeada desde el home ni desde servicios, y tiene `noindex`.
 
