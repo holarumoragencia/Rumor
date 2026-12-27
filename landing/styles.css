@@ -804,6 +804,7 @@ body.intro-on .nav { transform: translateY(-100%); }
 .foot-platforms { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .pf-meta { height: 22px; width: auto; } .pf-gads { height: 44px; width: auto; }
 .foot-bottom { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line-l); display: flex; justify-content: space-between; font-size: 13px; color: var(--muted-l); }
+.foot-bottom a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1000px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } .foot-bottom { flex-direction: column; gap: 8px; } }
 

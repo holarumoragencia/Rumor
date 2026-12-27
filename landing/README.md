@@ -31,6 +31,12 @@ Orden pensado para conversión: primero quién somos y qué hacemos, después c�
 - Fotos del equipo: blanco y negro, fondo oscuro, de frente, 4:5 (1200×1500), en `assets/equipo/`. Reemplazan a cada `.tm-falta`.
 - Todavía no está linkeada desde el home ni desde servicios, y tiene `noindex`.
 
+## Políticas (borrador) y 404
+`politicas.html` (privacidad, cookies y aviso legal) y `404.html` comparten `legal.css`, además de `styles.css` y `script.js`.
+- **Políticas:** está linkeada en el pie de todas las páginas. Antes de publicar: completar titular, CUIT y domicilio (buscar `class="falta"`), sacar `noindex` y sumarla a `sitemap.xml`.
+- **Cookies:** el texto dice que el sitio no usa cookies ni medición. Si se suma Meta Pixel, Google Analytics o similar, hay que reescribir esa sección y el resumen del header, y pedir permiso antes de cargarlos. Lo mismo si se agrega un formulario (sección Privacidad).
+- **404:** el servidor la muestra en cualquier dirección que no exista, por eso sus rutas empiezan con `/`. El cero es la forma de Rumor (`placeShape`).
+
 ## Editar
 - Tarjetas del hero: lista `#heroMsgs` en `index.html` (texto real en el HTML). Cada una define tamaño (`data-size` lg/sm), color (`data-tone` light/dark/blue), si muestra "escribiendo…" (`data-typing`) y el avatar (`data-avatar` + `data-by`).
 - Colores: variables en `:root` de `styles.css`.
@@ -43,7 +49,7 @@ Orden pensado para conversión: primero quién somos y qué hacemos, después c�
 - `index.html`: título y descripción para Google, URL canónica, vista previa al compartir (Open Graph / X con `og-image.jpg`), favicon y datos estructurados (schema.org) con teléfono, mail y redes.
 - `robots.txt` y `sitemap.xml`: para que Google rastree el sitio. Dar de alta el sitemap en Google Search Console.
 - `.htaccess`: fuerza HTTPS y dominio sin `www`, cabeceras de seguridad, compresión y caché. Incluye una CSP comentada para activar cuando estén definidos los scripts externos (Pixel, GA…).
-- `404.html`: página de error con la marca.
+- `404.html`: página de error con la marca (ver "Políticas y 404").
 - **Dominio:** todo apunta a `https://rumoragencia.com/`. Si el dominio es otro, reemplazarlo en `index.html`, `robots.txt` y `sitemap.xml`.
 
 ## Liquid glass
