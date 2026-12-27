@@ -20,7 +20,7 @@ Orden pensado para conversión: primero quién somos y qué hacemos, después c�
 
 ## Página de servicios (borrador)
 `servicios.html` + `servicios.css` + `servicios.js`. Usa también `styles.css` y `script.js` del home, así que un cambio de estilo general impacta en las dos.
-- Orden: header (seis piezas que se unen en la R) · acordeón de servicios · método (animación de pasos) · plataformas · marcas · Hablemos con dos caminos.
+- Orden: header (niebla azul donde aparecen y se van los servicios, de a tres) · acordeón de servicios · método (animación de pasos) · plataformas · marcas · Hablemos con dos caminos.
 - Se puede linkear a un servicio puntual: `servicios.html#marca`, `#web`, `#social`, `#paid`, `#ia`, `#inbound`.
 - Todavía no está linkeada desde el home y tiene `noindex`. Al publicarla: sacar `noindex`, sumarla a `sitemap.xml` y linkearla en el menú.
 

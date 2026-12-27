@@ -12,6 +12,7 @@ const VS = 'attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }';
 const FS = `
 precision highp float;
 uniform vec2 res; uniform float t; uniform float mode;
+uniform vec4 cl[3]; // nubes del header de Servicios: x, y, ancho, fuerza (las mueve servicios.js)
 vec3 hex(float r,float g,float b){ return vec3(r,g,b)/255.; }
 float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
@@ -46,6 +47,26 @@ void main(){
     c = mix(c, hex(205.,216.,255.), g*.55);
     c += (r.x-.5)*.05;
     c += (h(gl_FragCoord.xy + fract(t*24.)*91.7) - .5)*.035;
+    gl_FragColor = vec4(clamp(c,0.,1.),1.);
+    return;
+  } else if (mode > 2.5) {
+    // servicios: la misma niebla del hero pero con azul dominante; las sombras se condensan donde aparece cada servicio
+    float y = uv.y*.75 + (1.-uv.x)*.45 + (w-.5)*.6 + .04*sin(t*.3+uv.x*3.);
+    c = mix(blue2, blue, smoothstep(.55,1.,y));
+    c = mix(c, hex(70.,120.,255.), smoothstep(.62,.40,y)*.8);
+    c = mix(c, hex(150.,175.,255.), smoothstep(.42,.20,y)*.85);
+    c = mix(c, hex(226.,232.,255.), smoothstep(.20,-.06,y)*.6);
+    c = mix(c, deep*.75, smoothstep(.52,.85,w+r.y*.25)*.45);
+    float sh = 0.;
+    for (int i=0;i<3;i++) {
+      vec2 d = (uv-cl[i].xy)*vec2(res.x/res.y,1.);
+      d += (r-.47)*.24 + (q-.47)*.10;                       // borde deshilachado, como vapor
+      d.x /= (cl[i].z*res.x/res.y + .05);  d.y /= .17;
+      sh = max(sh, smoothstep(1.4,.25,length(d))*cl[i].w);
+    }
+    c = mix(c, mix(hex(4.,18.,120.), hex(10.,12.,34.), smoothstep(.3,.7,w)), sh*.93);
+    c += (r.x-.5)*.05;
+    c += (h(gl_FragCoord.xy + fract(t*24.)*91.7) - .5)*.045;
     gl_FragColor = vec4(clamp(c,0.,1.),1.);
     return;
   } else if (mode > 1.5) {
@@ -84,7 +105,7 @@ function fxBg(canvas) {
   const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const uRes = gl.getUniformLocation(prog, 'res'), uT = gl.getUniformLocation(prog, 't');
-  gl.uniform1f(gl.getUniformLocation(prog, 'mode'), { hero: 0, talk: 1, reel: 2 }[canvas.dataset.variant] ?? 0);
+  gl.uniform1f(gl.getUniformLocation(prog, 'mode'), { hero: 0, talk: 1, reel: 2, servicios: 3 }[canvas.dataset.variant] ?? 0);
 
   // Render a media resolución: es niebla, no necesita nitidez y ahorra GPU
   const resize = () => {
@@ -94,7 +115,8 @@ function fxBg(canvas) {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(uRes, canvas.width, canvas.height);
   };
-  const draw = t => { gl.uniform1f(uT, t); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+  const uCl = gl.getUniformLocation(prog, 'cl');
+  const draw = t => { gl.uniform1f(uT, t); if (canvas.clouds) gl.uniform4fv(uCl, canvas.clouds); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
   new ResizeObserver(() => { resize(); draw(4); }).observe(canvas);
   resize();
   loopWhenVisible(canvas, t => draw(t + 4));
@@ -140,7 +162,8 @@ function fxRibbon(canvas) {
     const p = pts(t), d = reduce ? 1 : ease(clamp01(t / 3));
     ctx.lineCap = ctx.lineJoin = 'round';
     const g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, 'rgba(0,58,254,1)'); g.addColorStop(.5, 'rgba(125,155,255,1)'); g.addColorStop(1, 'rgba(0,87,255,1)');
+    const col = canvas.dataset.tone === 'light' ? ['143,168,255', '255,252,241', '143,168,255'] : ['0,58,254', '125,155,255', '0,87,255'];
+    col.forEach((c, i) => g.addColorStop(i / 2, `rgba(${c},1)`));
     ctx.strokeStyle = g;
     ctx.globalAlpha = .35; ctx.lineWidth = 16; ctx.filter = 'blur(12px)'; stroke(p, d);
     ctx.globalAlpha = .5; ctx.lineWidth = 4; ctx.filter = 'blur(2.5px)'; stroke(p, d);
