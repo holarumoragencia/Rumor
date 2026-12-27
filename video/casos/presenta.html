@@ -1,83 +1,155 @@
 <!doctype html><html><head><meta charset="utf-8">
-<!-- Presentación de cliente estilo Rumor (540x1080, 9 s en loop). Misma animación para todos; cambia logo y paleta.
-     Uso: presenta.html#ebert | #tourkess | #finteem -->
+<!-- Presentación de cliente estilo Rumor, versión tech (540x1080, 9 s en loop). Misma animación para todos; cambia logo y paleta.
+     La forma de Rumor (cuadrado → hexágono → R → rombo) se arma con píxeles que se encienden. Uso: presenta.html#ebert | #tourkess | #finteem -->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:540px;height:1080px;overflow:hidden;font-family:"Helvetica Neue",Arial,sans-serif}
+.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Courier New",monospace}
 #bg{position:absolute;inset:0}
-.grain{position:absolute;inset:0;opacity:.28;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.rows{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:40px}
-.row{display:flex;gap:96px;white-space:nowrap;will-change:transform}
+#dots{position:absolute;inset:0}
+.grain{position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#px{position:absolute;left:50px;top:300px;width:440px;height:440px}
+#scan{position:absolute;left:0;right:0;height:2px}
+.iso{position:absolute;left:50%;top:520px;transform:translate(-50%,-50%)}
+.iso img{display:block;position:absolute;left:0;top:0}
+.iso img.base{position:relative}
+.hud{position:absolute;width:26px;height:26px;border-color:currentColor;border-style:solid;opacity:.7}
+.tl{left:22px;top:22px;border-width:2px 0 0 2px}.tr{right:22px;top:22px;border-width:2px 2px 0 0}
+.bl{left:22px;bottom:22px;border-width:0 0 2px 2px}.br{right:22px;bottom:22px;border-width:0 2px 2px 0}
+.top{position:absolute;left:44px;right:44px;top:56px;display:flex;justify-content:space-between;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.meta{position:absolute;left:44px;right:44px;top:240px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em;opacity:.55}
+.rows{position:absolute;left:0;right:0;top:300px;height:440px;display:flex;flex-direction:column;justify-content:center;gap:34px;overflow:hidden}
+.row{display:flex;gap:96px;white-space:nowrap}
 .row img{flex:none;display:block}
-#shapeWrap{position:absolute;left:50%;top:50%;width:440px;height:440px;margin:-240px 0 0 -220px;will-change:transform}
-#shape{position:absolute;inset:0}
-#iso{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);will-change:transform,opacity}
-.cap{position:absolute;left:40px;right:40px;bottom:64px}
-.cap b{display:block;font-size:60px;font-weight:900;letter-spacing:-.03em;line-height:.95}
-.cap span{display:block;font-size:20px;margin-top:12px;opacity:.82}
-.by{position:absolute;left:40px;top:52px;font-size:14px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.cap{position:absolute;left:44px;right:44px;bottom:70px}
+.cap b{display:block;font-size:58px;font-weight:900;letter-spacing:-.03em;line-height:.95;min-height:56px}
+.cap span{display:block;font-size:15px;letter-spacing:.06em;margin-top:14px;opacity:.82}
+.bar{margin-top:20px;height:3px;background:currentColor;opacity:.2;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--acc)}
+.caret{display:inline-block;width:.5em;height:.8em;margin-left:4px;vertical-align:-.05em;background:var(--acc)}
 </style></head><body>
-<div id="bg"></div><div class="grain"></div>
-<div class="by" id="by">Rumor × cliente</div>
+<div id="bg"></div><canvas id="dots" width="540" height="1080"></canvas><div class="grain"></div>
+<i class="hud tl"></i><i class="hud tr"></i><i class="hud bl"></i><i class="hud br"></i>
+<div class="top mono"><span id="tag"></span><span id="idx"></span></div>
+<div class="meta mono"><span id="coord"></span><span id="sys">SHAPE · R</span></div>
+<canvas id="px" width="440" height="440"></canvas>
 <div class="rows" id="rows"></div>
-<div id="shapeWrap"><div id="shape"></div><img id="iso"></div>
-<div class="cap" id="cap"><b id="name"></b><span id="rubro"></span></div>
+<div class="iso" id="iso"></div>
+<div id="scan"></div>
+<div class="cap"><b id="name"></b><span class="mono" id="rubro"></span><div class="bar"><i id="barI"></i></div></div>
 <script src="lib.js"></script>
 <script>
+const KEY = location.hash.slice(1) || 'ebert';
 const C = {
-  ebert: { bg: '#045034', shape: '#b77649', fg: '#f5e5d6', iso: 'l/ebert-iso-beige.png', isoH: 210, name: 'Ebert Prop', rubro: 'Inmobiliaria · Villa Carlos Paz',
-    rows: [['l/ebert-txt-beige.png', 70], ['l/ebert-txt-marron.png', 70], ['l/ebert-iso-beige.png', 110], ['l/ebert-txt-blanco.png', 70]] },
-  tourkess: { bg: '#162327', shape: '#004a92', fg: '#fffcf1', iso: 'l/tour-iso-crema.png', isoH: 300, name: 'Tourkess Travel', rubro: 'Turismo · IA aplicada',
-    rows: [['l/tour-logo-celeste.png', 120], ['l/tour-logo-crema.png', 120], ['l/tour-logo-celeste.png', 120]] },
-  finteem: { bg: '#0c1222', shape: '#c6ff3d', fg: '#fffcf1', iso: 'l/fin-iso-azul.png', isoH: 130, name: 'Finteem', rubro: 'Fintech · Finance partner · España',
-    rows: [['l/fin-logo-lima.png', 62], ['l/fin-logo-blanco.png', 62], ['l/fin-iso-lima.png', 90], ['l/fin-logo-lima.png', 62]] },
-}[location.hash.slice(1) || 'ebert'];
+  ebert: { n: '01', bg: '#045034', shape: '#b77649', alt: '#f5e5d6', fg: '#f5e5d6', acc: '#b77649', iso: 'ebert-iso', isoC: ['beige', 'marron', 'blanco'], isoH: 200, name: 'Ebert Prop', rubro: 'INMOBILIARIA · VILLA CARLOS PAZ',
+    rows: [['l/ebert-txt-beige.png', 66], ['l/ebert-txt-marron.png', 66], ['l/ebert-iso-beige.png', 104], ['l/ebert-txt-blanco.png', 66]] },
+  tourkess: { n: '02', bg: '#162327', shape: '#004a92', alt: '#24a3c6', fg: '#fffcf1', acc: '#24a3c6', iso: 'tour-iso', isoC: ['crema', 'celeste', 'azul'], isoH: 300, name: 'Tourkess Travel', rubro: 'TURISMO · IA APLICADA',
+    rows: [['l/tour-logo-celeste.png', 116], ['l/tour-logo-crema.png', 116], ['l/tour-logo-celeste.png', 116]] },
+  finteem: { n: '03', bg: '#0c1222', shape: '#c6ff3d', alt: '#fffcf1', fg: '#fffcf1', acc: '#c6ff3d', iso: 'fin-iso', isoC: ['azul', 'blanco', 'lima'], isoH: 120, name: 'Finteem', rubro: 'FINTECH · FINANCE PARTNER · ESPAÑA',
+    rows: [['l/fin-logo-lima.png', 60], ['l/fin-logo-blanco.png', 60], ['l/fin-iso-lima.png', 86], ['l/fin-logo-lima.png', 60]] },
+}[KEY];
 
-// Formas de Rumor (15 puntos cada una para poder transformarse): cuadrado → hexágono → R → rombo
+// Formas de Rumor (15 puntos cada una): cuadrado → hexágono → R → rombo
 const SQ = [[22,22],[41,22],[60,22],[78,22],[78,40],[78,60],[78,78],[64,78],[50,78],[36,78],[22,78],[22,64],[22,50],[22,36],[22,29]];
 const HX = [[34,16],[50,16],[66,16],[84,34],[84,50],[84,66],[66,84],[58,84],[50,84],[34,84],[16,66],[16,58],[16,50],[16,42],[16,34]];
-const R0 = [[0,0],[71.5,0],[100,24],[90,41.5],[50,68.5],[76,68.5],[100,98],[65,100],[46,72],[0,100],[0,74],[29,50],[54,33],[51,25],[0,25]];
-const RR = R0.map(([x, y]) => [25 + x * .5, 18 + y * .64]);
+const RR = [[0,0],[71.5,0],[100,24],[90,41.5],[50,68.5],[76,68.5],[100,98],[65,100],[46,72],[0,100],[0,74],[29,50],[54,33],[51,25],[0,25]].map(([x, y]) => [12 + x * .76, 8 + y * .84]);
 const DM = [[50,14],[62,26],[74,38],[86,50],[74,62],[62,74],[50,86],[41,77],[32,68],[23,59],[14,50],[23,41],[32,32],[41,23],[46,18]];
 const lerpPts = (a, b, k) => a.map((p, i) => [p[0] + (b[i][0] - p[0]) * k, p[1] + (b[i][1] - p[1]) * k]);
-const poly = pts => 'polygon(' + pts.map(([x, y]) => x.toFixed(2) + '% ' + y.toFixed(2) + '%').join(',') + ')';
+const inside = (x, y, pts) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+const rnd = (i, s = 1) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
 
 document.body.style.color = C.fg;
+document.body.style.setProperty('--acc', C.acc);
 $('#bg').style.background = C.bg;
-$('#shape').style.background = C.shape;
-$('#iso').src = C.iso; $('#iso').style.height = C.isoH + 'px';
-$('#name').textContent = C.name; $('#rubro').textContent = C.rubro;
-$('#by').textContent = 'Rumor × ' + C.name;
-// filas de logos (se repiten para cubrir el ancho al desplazarse)
+$('#scan').style.background = `linear-gradient(90deg,transparent,${C.acc},transparent)`;
+$('#idx').textContent = 'CASO ' + C.n + ' / 03';
+// isotipo con tres copias para el glitch
+const iso = $('#iso');
+C.isoC.forEach((c, k) => iso.insertAdjacentHTML('beforeend', `<img class="${k ? 'g' : 'base'}" src="l/${C.iso}-${c}.png" style="height:${C.isoH}px">`));
+const isoImgs = $$('#iso img');
 const rows = C.rows.map(([src, h]) => {
   const r = document.createElement('div'); r.className = 'row';
   for (let i = 0; i < 8; i++) r.insertAdjacentHTML('beforeend', `<img src="${src}" style="height:${h}px">`);
   $('#rows').appendChild(r); return r;
 });
 
+// grilla de puntos de fondo
+const dc = $('#dots').getContext('2d');
+const drawDots = (t, a) => {
+  dc.clearRect(0, 0, 540, 1080);
+  for (let y = 18; y < 1080; y += 24) for (let x = 18; x < 540; x += 24) {
+    const k = (x * 7 + y * 3) % 101;
+    const on = rnd(k + Math.floor(t * 6), 3) > .985;
+    dc.fillStyle = on ? C.acc : C.fg;
+    dc.globalAlpha = a * (on ? .9 : .12);
+    dc.fillRect(x - 1.5, y - 1.5, on ? 4 : 3, on ? 4 : 3);
+  }
+  dc.globalAlpha = 1;
+};
+// la forma armada con píxeles
+const pc = $('#px').getContext('2d'), N = 22, CELL = 440 / N;
+const drawShape = (pts, fill, scanY, t) => {
+  pc.clearRect(0, 0, 440, 440);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const x = (i + .5) / N * 100, y = (j + .5) / N * 100, id = j * N + i;
+    if (!inside(x, y, pts)) continue;
+    const order = (j / N) * .75 + rnd(id) * .25;          // se enciende de arriba hacia abajo, con algo de azar
+    if (order > fill) continue;
+    const flick = rnd(id, Math.floor(t * 10)) > .93;
+    pc.fillStyle = flick ? C.alt : C.shape;
+    const g = 2;
+    pc.fillRect(i * CELL + g / 2, j * CELL + g / 2, CELL - g, CELL - g);
+  }
+};
+const type = (txt, k) => txt.slice(0, Math.round(txt.length * cl(k)));
+
 const T = 9; window.DUR = T;
 window.render = t => {
-  // forma: aparece, gira y se transforma; en el medio deja paso a la pasarela y vuelve
-  const show = Math.min(out(seg(t, .2, .9)), 1 - ease(seg(t, 3.1, 3.7))) + Math.min(out(seg(t, 5.9, 6.5)), 1 - ease(seg(t, 8.3, 8.9)));
-  const m = seg(t, .3, 3.2) * 3, m2 = seg(t, 6, 8.4);
-  let pts = m < 1 ? lerpPts(SQ, HX, ease(m)) : m < 2 ? lerpPts(HX, RR, ease(m - 1)) : RR;
-  if (t > 5.5) pts = m2 < .5 ? lerpPts(RR, DM, ease(m2 * 2)) : lerpPts(DM, SQ, ease(m2 * 2 - 1));
-  $('#shape').style.clipPath = poly(pts);
-  const rot = -8 + 14 * Math.sin(t / T * Math.PI * 2);
-  set($('#shapeWrap'), { opacity: show, transform: `rotate(${rot}deg) scale(${.7 + .3 * show})` });
-  const iv = Math.min(out(seg(t, .9, 1.6)), 1 - ease(seg(t, 2.9, 3.4))) + Math.min(out(seg(t, 6.4, 7)), 1 - ease(seg(t, 8.2, 8.7)));
-  set($('#iso'), { opacity: iv, transform: `translate(-50%,-50%) rotate(${-rot}deg) scale(${.85 + .15 * iv})` });
-  // pasarela de logos, filas en direcciones opuestas
-  const rv = Math.min(out(seg(t, 3.2, 3.8)), 1 - ease(seg(t, 5.6, 6.2)));
-  rows.forEach((r, k) => {
-    const dir = k % 2 ? 1 : -1, sp = 90 + k * 20;
-    const x = dir * (t * sp) - (dir > 0 ? 900 : 120) - k * 60;
-    set(r, { opacity: rv, transform: `translateX(${x}px) translateY(${(1 - rv) * (k % 2 ? 24 : -24)}px)` });
+  const intro = out(seg(t, 0, .5)), outro = 1 - ease(seg(t, 8.45, 8.95));
+  drawDots(t, intro * outro);
+  $$('.hud').forEach(h => h.style.opacity = .7 * out(seg(t, .2, .7)) * outro);
+  $('#tag').textContent = type('RUMOR × ' + C.name.toUpperCase(), seg(t, .3, 1.3));
+  set($('.top'), { opacity: outro }); set($('#idx'), { opacity: out(seg(t, 1, 1.4)) });
+  const cx = (260 + 60 * Math.sin(t)).toFixed(0), cy = (520 + 40 * Math.cos(t * .7)).toFixed(0);
+  $('#coord').textContent = `X ${cx}  Y ${cy}  ·  ${String(Math.floor(t * 30) % 1000).padStart(3, '0')}`;
+  set($('.meta'), { opacity: .55 * intro * outro });
+  // fase 1: la forma se enciende y se transforma; fase 3: vuelve, R → rombo → cuadrado, y se apaga
+  let pts, fill, vis;
+  if (t < 3.4) {
+    const m = seg(t, .8, 2.2) * 2;
+    pts = m < 1 ? lerpPts(SQ, HX, ease(m)) : lerpPts(HX, RR, ease(m - 1));
+    fill = out(seg(t, .3, 1.3)); vis = 1 - ease(seg(t, 3.0, 3.4));
+  } else {
+    const m = seg(t, 6.2, 8.2) * 2;
+    pts = m < 1 ? lerpPts(RR, DM, ease(m)) : lerpPts(DM, SQ, ease(m - 1));
+    fill = out(seg(t, 5.8, 6.4)) * (1 - ease(seg(t, 8.1, 8.6))); vis = 1;
+  }
+  $('#sys').textContent = 'SHAPE · ' + (t < 1.3 ? 'SQUARE' : t < 1.9 ? 'HEX' : t < 6.6 ? 'R' : t < 7.4 ? 'DIAMOND' : 'SQUARE');
+  drawShape(pts, fill, 0, t);
+  set($('#px'), { opacity: vis });
+  // línea de escaneo que recorre la forma
+  const sc = t < 3.4 ? seg(t, .3, 1.6) : seg(t, 5.8, 7);
+  set($('#scan'), { top: (300 + sc * 440) + 'px', opacity: (sc > 0 && sc < 1) ? .9 : 0 });
+  // isotipo con glitch
+  const iv = Math.min(out(seg(t, 2.5, 2.9)), 1 - ease(seg(t, 3.0, 3.3))) + Math.min(out(seg(t, 6.6, 7.0)), 1 - ease(seg(t, 8.1, 8.5)));
+  const gl = (seg(t, 2.5, 2.85) > 0 && seg(t, 2.5, 2.85) < 1) || (seg(t, 6.6, 6.95) > 0 && seg(t, 6.6, 6.95) < 1) || (rnd(Math.floor(t * 12), 9) > .9 && iv > .9);
+  isoImgs.forEach((im, k) => {
+    if (!k) { set(im, { opacity: iv }); return; }
+    const dx = gl ? (rnd(Math.floor(t * 24), k) - .5) * 26 : 0, top = rnd(Math.floor(t * 24), k + 5) * 70;
+    set(im, { opacity: gl ? .85 * iv : 0, transform: `translateX(${dx}px)`, clipPath: `inset(${top}% 0 ${Math.max(0, 90 - top - 18)}% 0)` });
   });
-  // nombre y rubro
-  const cv = Math.min(out(seg(t, 6.6, 7.2)), 1 - ease(seg(t, 8.4, 8.9)));
-  set($('#cap'), { opacity: cv, transform: `translateY(${(1 - cv) * 24}px)` });
-  set($('#by'), { opacity: Math.min(out(seg(t, .3, .9)), 1 - ease(seg(t, 8.4, 8.9))) });
+  // fase 2: pasarela de logos
+  const rv = Math.min(out(seg(t, 3.3, 3.8)), 1 - ease(seg(t, 5.6, 6.0)));
+  rows.forEach((r, k) => {
+    const dir = k % 2 ? 1 : -1, sp = 110 + k * 25;
+    set(r, { opacity: rv, transform: `translateX(${dir * t * sp - (dir > 0 ? 900 : 120) - k * 60}px)` });
+  });
+  // nombre escrito como terminal + barra de carga
+  const nk = seg(t, 6.0, 6.9);
+  $('#name').innerHTML = type(C.name, nk) + (t > 5.9 && t < 8.4 && (nk < 1 || Math.floor(t * 3) % 2) ? '<i class="caret"></i>' : '');
+  $('#rubro').textContent = type(C.rubro, seg(t, 6.8, 7.6));
+  $('#barI').style.width = (100 * ease(seg(t, .3, 8.2))) + '%';
+  set($('.cap'), { opacity: (t < 5.9 ? 0 : 1) * outro });
 };
 render(0);
 </script></body></html>
