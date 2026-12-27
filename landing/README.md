@@ -24,6 +24,12 @@ Orden pensado para conversión: primero quién somos y qué hacemos, después c�
 - Se puede linkear a un servicio puntual: `servicios.html#marca`, `#web`, `#social`, `#paid`, `#ia`, `#inbound`.
 - Todavía no está linkeada desde el home y tiene `noindex`. Al publicarla: sacar `noindex`, sumarla a `sitemap.xml` y linkearla en el menú.
 
+## Página Nosotros (borrador)
+`nosotros.html` + `nosotros.css`. Usa también `styles.css`, `servicios.css` y `script.js`.
+- Header · equipo · historia · más allá del contenido · proceso en 6 pasos · para quién sí y para quién no · Hablemos.
+- Fotos del equipo: blanco y negro, fondo oscuro, de frente, 4:5 (1200×1500), en `assets/equipo/`. Reemplazan a cada `.tm-falta`.
+- Todavía no está linkeada desde el home ni desde servicios, y tiene `noindex`.
+
 ## Editar
 - Tarjetas del hero: lista `#heroMsgs` en `index.html` (texto real en el HTML). Cada una define tamaño (`data-size` lg/sm), color (`data-tone` light/dark/blue), si muestra "escribiendo…" (`data-typing`) y el avatar (`data-avatar` + `data-by`).
 - Colores: variables en `:root` de `styles.css`.
