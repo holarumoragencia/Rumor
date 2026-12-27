@@ -18,6 +18,12 @@ Orden pensado para conversión: primero quién somos y qué hacemos, después c�
 10. **Preguntas frecuentes** – acordeón cerrado por defecto (`<details>`). Las respuestas tienen que coincidir con el schema FAQPage del `<head>`.
 11. **Hablemos** – bloque CTA con botón a WhatsApp (+54 9 3541 54-9822).
 
+## Página de servicios (borrador)
+`servicios.html` + `servicios.css` + `servicios.js`. Usa también `styles.css` y `script.js` del home, así que un cambio de estilo general impacta en las dos.
+- Orden: header (seis piezas que se unen en la R) · acordeón de servicios · método (animación de pasos) · plataformas · marcas · Hablemos con dos caminos.
+- Se puede linkear a un servicio puntual: `servicios.html#marca`, `#web`, `#social`, `#paid`, `#ia`, `#inbound`.
+- Todavía no está linkeada desde el home y tiene `noindex`. Al publicarla: sacar `noindex`, sumarla a `sitemap.xml` y linkearla en el menú.
+
 ## Editar
 - Tarjetas del hero: lista `#heroMsgs` en `index.html` (texto real en el HTML). Cada una define tamaño (`data-size` lg/sm), color (`data-tone` light/dark/blue), si muestra "escribiendo…" (`data-typing`) y el avatar (`data-avatar` + `data-by`).
 - Colores: variables en `:root` de `styles.css`.

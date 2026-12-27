@@ -233,7 +233,7 @@ const revealHero = () => $$('.hero .rv').forEach((el, i) => setTimeout(() => el.
 (function intro() {
   const box = $('#intro');
   let seen = false; try { seen = sessionStorage.getItem('rumorIntro') === '1'; } catch (e) {}
-  const finish = () => { box.classList.add('done'); document.body.classList.remove('intro-on'); revealHero(); };
+  const finish = () => { box?.classList.add('done'); document.body.classList.remove('intro-on'); revealHero(); };
   if (!box || reduce || seen) { finish(); return; }
   try { sessionStorage.setItem('rumorIntro', '1'); } catch (e) {}
   const SQ = [[22,22],[41,22],[60,22],[78,22],[78,40],[78,60],[78,78],[64,78],[50,78],[36,78],[22,78],[22,64],[22,50],[22,36],[22,29]];
@@ -282,15 +282,19 @@ function onScroll() {
   heroFade.forEach(el => { el.style.opacity = 1 - hk * .7; el.style.transform = `translate3d(0,${-hk * 8}vh,0) scale(${1 - hk * .06})`; });
 
   // Nosotros: las tres cifras aparecen juntas cuando entran en pantalla
-  const on = glassRow.getBoundingClientRect().top < vh * .9;
-  glass.forEach(g => g.classList.toggle('on', on));
+  if (glassRow) {
+    const on = glassRow.getBoundingClientRect().top < vh * .9;
+    glass.forEach(g => g.classList.toggle('on', on));
+  }
 
 
   // Reel: el marco se expande al entrar en pantalla
-  const rr = reelFrame.getBoundingClientRect();
-  const k = ease(clamp01((vh - rr.top) / (vh * .9)));
-  reelFrame.style.width = (innerWidth < 760 ? 92 : 82) + k * (innerWidth < 760 ? 8 : 18) + '%';
-  reelFrame.style.borderRadius = 18 - k * 18 + 'px';
+  if (reelFrame) {
+    const rr = reelFrame.getBoundingClientRect();
+    const k = ease(clamp01((vh - rr.top) / (vh * .9)));
+    reelFrame.style.width = (innerWidth < 760 ? 92 : 82) + k * (innerWidth < 760 ? 8 : 18) + '%';
+    reelFrame.style.borderRadius = 18 - k * 18 + 'px';
+  }
 
   // Packs: la card de atrás se achica cuando la siguiente se apila encima
   packs.forEach((pk, i) => {
@@ -309,6 +313,7 @@ onScroll();
 /* ================= Reel ================= */
 (function reel() {
   const v = $('#reelVideo'), ph = $('#reelPh');
+  if (!v) return;
   // el placeholder animado queda solo por si el video no carga
   v.addEventListener('loadeddata', () => ph.classList.add('hide'));
   new IntersectionObserver(([e]) => {
@@ -320,7 +325,7 @@ onScroll();
 
 /* ================= Flujo "cómo trabajamos" ================= */
 (function flow() {
-  if (!$('#flow')) return; // el bloque vive en bloques/como-trabajamos.html hasta que tenga su página
+  if (!$('#flow')) return; // el bloque está en servicios.html (#metodo)
   const steps = $$('#flow .flow-steps li'), res = $('#flowResult'), st = $('#flowStatus');
   if (reduce) { steps.forEach(s => s.classList.add('done')); res.classList.add('on'); st.textContent = 'Completado'; st.classList.add('done'); return; }
   let i = -1, timer = 0, running = false;
@@ -534,7 +539,9 @@ $$('[data-count]').forEach(el => cio.observe(el));
 
 /* ================= Testimonios en video ================= */
 (function lightbox() {
-  const lb = $('#lightbox'), v = $('video', lb);
+  const lb = $('#lightbox');
+  if (!lb) return;
+  const v = $('video', lb);
   const close = () => { v.pause(); v.removeAttribute('src'); lb.hidden = true; };
   $$('.t-card').forEach(c => c.addEventListener('click', () => {
     if (!c.dataset.video) return;
