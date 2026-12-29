@@ -28,10 +28,10 @@ def fit(a, s=1., dx=0., dy=0.):
     h, w = a.shape[:2]; vw, vh = w/s, h/s; x, y = (w-vw)/2+dx*w/W, (h-vh)/2+dy*h/H
     return np.asarray(Image.fromarray(np.clip(a, 0, 255).astype('u1')).resize((W, H), Image.LANCZOS, box=(max(0, x), max(0, y), min(w, x+vw), min(h, y+vh)))).astype('f4')
 sm = lambda x: (lambda c: c*c*(3-2*c))(min(1, max(0, x)))
-logo = Image.open(TMP/'logo_fin.png'); logo = logo.resize((500, round(logo.height*500/logo.width)), Image.LANCZOS)
+logo = Image.open(TMP/'logo_fin.png'); logo = logo.resize((460, round(logo.height*460/logo.width)), Image.LANCZOS)
 def overlay(a, t):
     im = Image.fromarray(np.clip(a, 0, 255).astype('u1')); k = sm((t-lcd.FIN-1.05)/.5); k2 = sm((t-lcd.FIN-1.6)/.5)
-    L = Image.new('RGBA', (W, H), (0, 58, 254, 0)); LY = 1425
+    L = Image.new('RGBA', (W, H), (0, 58, 254, 0)); LY = 1405
     if k: g = logo.copy(); g.putalpha(g.getchannel('A').point(lambda v: int(v*k))); L.paste(g, ((W-g.width)//2, int(LY+24*(1-k))))
     if k2:
         d = ImageDraw.Draw(L); F = '/usr/share/fonts/truetype/liberation/LiberationSans-'

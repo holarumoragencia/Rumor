@@ -118,7 +118,7 @@ if SHOT == 'final':
         me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o)
         b = o.modifiers.new('b', 'BEVEL'); b.width = .06; b.segments = 4; b.limit_method = 'ANGLE'
         m, nt, p = mat(name, Roughness=.32, Coat_Weight=.25); t = img(nt, f'{TMP}/{tex}.png'); t.extension = 'EXTEND'; nt.links.new(t.outputs[0], p.inputs['Base Color']); me.materials.append(m); return o
-    ITEMS = [(slab('web', 12.4, 9.92, .45, .35, 'web'), (-.9, 7.0, .5), .07, 0), (slab('ad', 7.0, 9.8, .5, .35, 'ad'), (2.7, .1, 1.7), -.06, 5), (slab('wa', 7.6, 2.28, .6, .35, 'wa'), (-3.9, -5.0, 2.2), .05, 10)]
+    ITEMS = [(slab('web', 12.4, 9.92, .45, .35, 'web'), (-.9, 7.7, .4), .07, 0), (slab('ad', 7.0, 9.8, .5, .35, 'ad'), (2.9, .9, 1.3), -.06, 5), (slab('wa', 6.6, 1.98, .55, .35, 'wa'), (-4.6, -3.9, .5), .05, 10)]
     look(0, 0, 17.5)
     for i in frames(28):
         for o, (x, y, z), rot, d in ITEMS:

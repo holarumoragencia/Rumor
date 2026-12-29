@@ -55,7 +55,7 @@ def ink(t):
                 if left > 0:
                     text(d, X0, y, l[:left]); cur = (X0+min(left, len(l))*CW+1, y)
                 left -= len(l)+3; y += 15
-            if left < 0 or int(t/.3) % 2 == 0: d.rectangle([cur[0], cur[1], cur[0]+4, cur[1]+6], fill=255)
+            if cur[0]+4 < LW-3 and (left < 0 or int(t/.3) % 2 == 0): d.rectangle([cur[0], cur[1], cur[0]+4, cur[1]+6], fill=255)
     return im
 
 if __name__ == '__main__':
