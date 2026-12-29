@@ -55,7 +55,7 @@ def height(x, y):
     for k in KEYDEF:
         ca, sa = np.cos(k['a']), np.sin(k['a']); X, Y = x-k['c'][0], y-k['c'][1]
         e = ell(X*ca+Y*sa, -X*sa+Y*ca, 0, 0, 4.9, 2.85); t = np.clip(-e/2.85, 0, 1)
-        z += np.where(e < 0, 2.0*np.sqrt(np.clip(1-(1-np.minimum(t*1.25, 1))**2, 0, 1)), 0)+groove(e-.16, .22, .7)
+        z += np.where(e < 0, 1.15*np.sqrt(np.clip(1-(1-np.minimum(t*1.25, 1))**2, 0, 1)), 0)+groove(e-.16, .22, .7)
     m = ell(x, y, 7.6, -49.3, 2.3, 1.15); z += groove(m, .18, .5)-.35*ss(.1, -.6, m)
     return z
 
